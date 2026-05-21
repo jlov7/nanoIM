@@ -1,0 +1,90 @@
+## Purpose / Big Picture
+
+nanoIM should demonstrate a narrow scientific claim: when two time-aligned interaction streams flatten to the same final transcript but require different actions, transcript-only systems cannot separate the pair, while a model with native micro-turn features can. The repository should be small enough to inspect like nanoGPT, but complete enough to generate data, train from scratch, evaluate baselines, render qualitative traces, and support a public launch.
+
+Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tests pass, machine-readable scorecards show the transcript baseline's structural ceiling, and the README/paper report the result without overclaiming.
+
+## Progress
+
+- [x] Read project instructions and spec.
+- [x] Create `GOAL_RUN_LOG.md`.
+- [x] Create `RELATED_WORK_MAP.md`.
+- [x] Create `paper/temporal_aliasing.md`.
+- [x] Create Python package and CLI entry points.
+- [x] Implement generator for at least 10 temporal-aliasing task families.
+- [x] Add anti-leakage and generator tests.
+- [x] Implement transcript-only and rule-harness baselines.
+- [x] Implement tiny micro-turn model and training loop.
+- [x] Implement eval scorecards with required metrics.
+- [x] Implement timeline HTML renderer.
+- [x] Create README and `paper/the_interaction_bottleneck.md`.
+- [x] Run required commands and update final evidence.
+- [x] Add per-timestep sequence supervision so the trained model predicts action trajectories, not only the final critical action.
+- [x] Replace proxy-only latency claims with machine-readable trajectory metrics: action latency, premature action rate, trajectory accuracy, interruption stop latency.
+- [x] Add a seeded noisy suite with distractor visual/background/policy/audio events while preserving alias-pair transcript equality.
+- [x] Refresh scorecards, visualizer traces, reproducibility manifest, README, and paper around hard + noisy evidence.
+- [ ] Run final tests, local CI-equivalent commands, and adversarial review before declaring release candidate status.
+
+## Surprises & Discoveries
+
+- Date: 2026-05-21
+  Discovery: The repo initially contained only `AGENTS.md` and `NANOIM_SPEC.md`.
+  Impact: This is a full build, not a modification of an existing package.
+
+- Date: 2026-05-21
+  Discovery: `python` is not on PATH in the active shell, while `python3` and `uv` are available.
+  Impact: Verification will prefer `uv run python ...` unless a project-local environment exposes `python`.
+
+- Date: 2026-05-21
+  Discovery: Concurrent work added train/model/viz files while the data/eval slice was being implemented.
+  Impact: The data serializer now writes both `turns` and `timesteps` so generated examples remain compatible across modules without editing the unowned train/viz code.
+
+- Date: 2026-05-21
+  Discovery: The local machine has Apple M4 Max hardware with 48 GB RAM and MPS available.
+  Impact: Training used MPS while the project remains CPU-runnable.
+
+## Decision Log
+
+- Date: 2026-05-21
+  Decision: Use symbolic 200 ms micro-turn traces for v0.
+  Rationale: The spec prioritizes temporal aliasing and from-scratch trainability over real audio/video ingestion.
+  Alternatives considered: real speech/video assets, API wrappers, external datasets.
+
+- Date: 2026-05-21
+  Decision: Keep example metadata out of model features and test that paired transcript features are identical.
+  Rationale: The thesis fails if task IDs, pair IDs, timestamps, or event labels leak into the transcript baseline.
+  Alternatives considered: richer transcript annotations, template IDs, explicit event tags.
+
+- Date: 2026-05-21
+  Decision: Use held-out split-specific transcript templates for the mini suite.
+  Rationale: This preserves alias equality within each pair while preventing train/test exact transcript memorization where possible.
+  Alternatives considered: one global transcript template per task family.
+
+## Outcomes & Retrospective
+
+- Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
+- Completed in current pass: per-timestep sequence loss, causal per-timestep evaluation, noisy fixed-prefix suite, timing-only aliases, critical-turn categorical shortcut release audit, release verification command, noisy sweep evidence, and docs/paper refresh.
+- Risks left: Remote GitHub CI cannot be proven until a remote exists; public claims must distinguish controlled symbolic proof from real audio/video competence.
+- Follow-ups: Replace this section with final release-candidate outcomes after final review and commit.
+
+## Verification Evidence
+
+- Commands run:
+  - `sed -n '1,240p' AGENTS.md`
+  - `sed -n '1,520p' NANOIM_SPEC.md`
+  - `rg --files`
+  - `python --version` failed because `python` is not on PATH.
+  - `python3 --version` returned Python 3.14.5.
+  - `uv --version` returned uv 0.11.15.
+- Tests run:
+  - `uv run pytest` passed 13 tests.
+  - `uvx pytest tests/test_aliasing.py tests/test_eval_metrics.py` passed 9 tests.
+  - `PATH="$PWD/.venv/bin:$PATH" pytest` passed 13 tests.
+- Manual checks:
+  - `reports/transcript_scorecard.json`: temporal_aliasing_accuracy `0.30`, paired_separation_rate `0.00`.
+  - `reports/rule_scorecard.json`: temporal_aliasing_accuracy `1.00`, paired_separation_rate `1.00`, turn_based_baseline_delta `+0.70`.
+  - `reports/scorecard.json`: microturn_tiny temporal_aliasing_accuracy `1.00`, paired_separation_rate `1.00`, turn_based_baseline_delta `+0.70`.
+  - `reports/hard_sweep.json`: hard full temporal_aliasing_accuracy `0.9556 +/- 0.0079`, paired_separation_rate `0.9111 +/- 0.0157`, delta_vs_transcript_oracle `0.4556 +/- 0.0079`.
+  - `reports/noisy_sweep.json`: noisy full temporal_aliasing_accuracy `0.9458 +/- 0.0128`, paired_separation_rate `0.8917 +/- 0.0257`, no_timing temporal_aliasing_accuracy `0.6500 +/- 0.0000`.
+  - `reports/release_verification.json`: release gate status `pass`.
+  - Runtime: Python 3.12.10, PyTorch 2.12.0, macOS 26.5, Apple M4 Max, 48 GB RAM, MPS available.

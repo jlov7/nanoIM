@@ -1,0 +1,86 @@
+{
+  "headline_metrics": {
+    "hard_delta_vs_transcript_oracle": 0.44999999999999996,
+    "hard_sequence_action_accuracy": 0.9946996466431095,
+    "hard_small_model_temporal_aliasing_accuracy": 0.95,
+    "hard_temporal_aliasing_accuracy": 0.95,
+    "noisy_delta_vs_transcript_oracle": 0.4625,
+    "noisy_sequence_action_accuracy": 0.995,
+    "noisy_temporal_aliasing_accuracy": 0.9625,
+    "noisy_timing_drop": 0.2958333333333333
+  },
+  "max_score": 100,
+  "missing_artifacts": [],
+  "ready": true,
+  "score": 100,
+  "sections": {
+    "ablations_robustness": {
+      "checks": [
+        "hard full sweep TAA mean=0.9556",
+        "hard small-model TAA mean=0.9500",
+        "noisy full sweep TAA mean=0.9458",
+        "noisy no-timing drop=0.2958"
+      ],
+      "max_score": 10,
+      "score": 10
+    },
+    "anti_leakage_rigor": {
+      "checks": [
+        "hard/noisy alias contracts regenerate from source",
+        "transcript baseline pair separation remains zero",
+        "noisy critical categorical shortcut purity stays below threshold"
+      ],
+      "max_score": 15,
+      "score": 15
+    },
+    "code_reproducibility": {
+      "checks": [
+        "canonical artifacts exist",
+        "reproducibility manifest hashes all canonical evidence",
+        "tiny/hard/noisy configs are committed"
+      ],
+      "max_score": 10,
+      "score": 10
+    },
+    "empirical_result": {
+      "checks": [
+        "hard TAA=0.9500, delta_vs_oracle=0.4500",
+        "noisy TAA=0.9625, delta_vs_oracle=0.4625"
+      ],
+      "max_score": 20,
+      "score": 20
+    },
+    "paper_quality": {
+      "checks": [
+        "paper contains the expected research sections"
+      ],
+      "max_score": 10,
+      "score": 10
+    },
+    "readme_launch_readiness": {
+      "checks": [
+        "README has thesis and quickstart",
+        "hostile review and author response are present"
+      ],
+      "max_score": 5,
+      "score": 5
+    },
+    "scientific_spine": {
+      "checks": [
+        "release verifier passes",
+        "transcript pair separation is exactly zero",
+        "formal temporal-aliasing note states the balanced-pair bound"
+      ],
+      "max_score": 20,
+      "score": 20
+    },
+    "visual_proof": {
+      "checks": [
+        "timeline HTML exists and is non-trivial",
+        "example trace contains target and prediction fields"
+      ],
+      "max_score": 10,
+      "score": 10
+    }
+  }
+}

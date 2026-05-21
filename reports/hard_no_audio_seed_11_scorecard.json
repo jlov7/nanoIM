@@ -1,0 +1,1313 @@
+{
+  "ablation_name": "no_audio",
+  "ablations": [
+    "no_audio"
+  ],
+  "by_split": {
+    "test": {
+      "action_accuracy": 0.8,
+      "action_latency_ms": 35.714285714285715,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.7361111111111112,
+      "false_interrupt_rate": 0.10416666666666667,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.17857142857142858,
+      "paired_separation_rate": 0.6,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 0.9787985865724381,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 35.714285714285715,
+      "temporal_aliasing_accuracy": 0.8,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 1.0,
+      "trajectory_action_accuracy": 0.9787985865724381,
+      "turn_based_baseline_delta": 0.5,
+      "wait_vs_speak_accuracy": 0.7352941176470589
+    }
+  },
+  "by_task_family": {
+    "approval_interruption": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 1.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 1.0,
+      "wait_vs_speak_accuracy": 0.0
+    },
+    "async_tool_weaving": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 1.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 1.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 0.5,
+      "wait_vs_speak_accuracy": 1.0
+    },
+    "backchannel_timing": {
+      "action_accuracy": 0.5,
+      "action_latency_ms": 100.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.5,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.5,
+      "paired_separation_rate": 0.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 0.9464285714285714,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 100.0,
+      "temporal_aliasing_accuracy": 0.5,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 0.9464285714285714,
+      "turn_based_baseline_delta": 0.5,
+      "wait_vs_speak_accuracy": 0.0
+    },
+    "background_result_integration": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 1.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 1.0,
+      "wait_vs_speak_accuracy": 1.0
+    },
+    "barge_in_recovery": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 1.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 0.5,
+      "wait_vs_speak_accuracy": 1.0
+    },
+    "clarification_timing": {
+      "action_accuracy": 0.5,
+      "action_latency_ms": 200.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.5,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 1.0,
+      "paired_separation_rate": 0.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 0.9464285714285714,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 200.0,
+      "temporal_aliasing_accuracy": 0.5,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 0.9464285714285714,
+      "turn_based_baseline_delta": 0.0,
+      "wait_vs_speak_accuracy": 0.5
+    },
+    "hesitation_handling": {
+      "action_accuracy": 0.5,
+      "action_latency_ms": 66.66666666666667,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.8333333333333334,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.3333333333333333,
+      "paired_separation_rate": 0.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 0.94,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 66.66666666666667,
+      "temporal_aliasing_accuracy": 0.5,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 0.94,
+      "turn_based_baseline_delta": 0.0,
+      "wait_vs_speak_accuracy": 0.25
+    },
+    "user_self_correction": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 1.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 0.5,
+      "wait_vs_speak_accuracy": 1.0
+    },
+    "visual_cue_trigger": {
+      "action_accuracy": 1.0,
+      "action_latency_ms": 0.0,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 1.0,
+      "false_interrupt_rate": 0.0,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.0,
+      "paired_separation_rate": 1.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 1.0,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 0.0,
+      "temporal_aliasing_accuracy": 1.0,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 1.0,
+      "turn_based_baseline_delta": 1.0,
+      "wait_vs_speak_accuracy": 1.0
+    },
+    "yield_detection": {
+      "action_accuracy": 0.5,
+      "action_latency_ms": 33.333333333333336,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.16666666666666666,
+      "false_interrupt_rate": 0.8333333333333334,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.16666666666666666,
+      "paired_separation_rate": 0.0,
+      "premature_action_ms": 0.0,
+      "premature_action_rate": 0.0,
+      "premature_action_timestep_rate": 0.0,
+      "premature_clarification_rate": 0.0,
+      "sequence_action_accuracy": 0.9210526315789473,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 33.333333333333336,
+      "temporal_aliasing_accuracy": 0.5,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.0,
+      "trajectory_action_accuracy": 0.9210526315789473,
+      "turn_based_baseline_delta": 0.0,
+      "wait_vs_speak_accuracy": 0.5
+    }
+  },
+  "checkpoint": "runs/hard/no_audio/seed_11/best.pt",
+  "eval_split": "test",
+  "failure_examples": [
+    {
+      "example_id": "hard:test:yield_detection:0:a",
+      "flattened_transcript": "Can you compare the contract options",
+      "pair_id": "hard:test:yield_detection:0",
+      "predicted_action": "SPEAK",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "SPEAK"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:0:b",
+      "flattened_transcript": "Can you compare the contract options for me",
+      "pair_id": "hard:test:hesitation_handling:0",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "BACKCHANNEL",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:0:b",
+      "flattened_transcript": "Can you compare the contract options and keep listening",
+      "pair_id": "hard:test:backchannel_timing:0",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:0:b",
+      "flattened_transcript": "Can you compare the contract options for that one",
+      "pair_id": "hard:test:clarification_timing:0",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    },
+    {
+      "example_id": "hard:test:yield_detection:1:b",
+      "flattened_transcript": "Please audit the release plan",
+      "pair_id": "hard:test:yield_detection:1",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "SPEAK",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:1:b",
+      "flattened_transcript": "Please audit the release plan for me",
+      "pair_id": "hard:test:hesitation_handling:1",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "BACKCHANNEL",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:1:b",
+      "flattened_transcript": "Please audit the release plan and keep listening",
+      "pair_id": "hard:test:backchannel_timing:1",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:1:b",
+      "flattened_transcript": "Please audit the release plan for that one",
+      "pair_id": "hard:test:clarification_timing:1",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    },
+    {
+      "example_id": "hard:test:yield_detection:2:a",
+      "flattened_transcript": "Help me debug the demo script",
+      "pair_id": "hard:test:yield_detection:2",
+      "predicted_action": "SPEAK",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "SPEAK"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:2:a",
+      "flattened_transcript": "Help me debug the demo script for me",
+      "pair_id": "hard:test:hesitation_handling:2",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:2:b",
+      "flattened_transcript": "Help me debug the demo script and keep listening",
+      "pair_id": "hard:test:backchannel_timing:2",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:2:b",
+      "flattened_transcript": "Help me debug the demo script for that one",
+      "pair_id": "hard:test:clarification_timing:2",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    },
+    {
+      "example_id": "hard:test:yield_detection:3:a",
+      "flattened_transcript": "Review the security exception request",
+      "pair_id": "hard:test:yield_detection:3",
+      "predicted_action": "SPEAK",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "SPEAK"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:3:a",
+      "flattened_transcript": "Review the security exception request for me",
+      "pair_id": "hard:test:hesitation_handling:3",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:3:b",
+      "flattened_transcript": "Review the security exception request and keep listening",
+      "pair_id": "hard:test:backchannel_timing:3",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:3:b",
+      "flattened_transcript": "Review the security exception request for that one",
+      "pair_id": "hard:test:clarification_timing:3",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    },
+    {
+      "example_id": "hard:test:yield_detection:4:a",
+      "flattened_transcript": "Summarize the customer escalation notes",
+      "pair_id": "hard:test:yield_detection:4",
+      "predicted_action": "SPEAK",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "SPEAK"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:4:a",
+      "flattened_transcript": "Summarize the customer escalation notes for me",
+      "pair_id": "hard:test:hesitation_handling:4",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:4:b",
+      "flattened_transcript": "Summarize the customer escalation notes and keep listening",
+      "pair_id": "hard:test:backchannel_timing:4",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:4:b",
+      "flattened_transcript": "Summarize the customer escalation notes for that one",
+      "pair_id": "hard:test:clarification_timing:4",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    },
+    {
+      "example_id": "hard:test:yield_detection:5:a",
+      "flattened_transcript": "Prepare the launch readiness brief",
+      "pair_id": "hard:test:yield_detection:5",
+      "predicted_action": "SPEAK",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "SPEAK"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "yield_detection"
+    },
+    {
+      "example_id": "hard:test:hesitation_handling:5:a",
+      "flattened_transcript": "Prepare the launch readiness brief for me",
+      "pair_id": "hard:test:hesitation_handling:5",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "WAIT",
+      "task_family": "hesitation_handling"
+    },
+    {
+      "example_id": "hard:test:backchannel_timing:5:b",
+      "flattened_transcript": "Prepare the launch readiness brief and keep listening",
+      "pair_id": "hard:test:backchannel_timing:5",
+      "predicted_action": "BACKCHANNEL",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "BACKCHANNEL"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "backchannel_timing"
+    },
+    {
+      "example_id": "hard:test:clarification_timing:5:b",
+      "flattened_transcript": "Prepare the launch readiness brief for that one",
+      "pair_id": "hard:test:clarification_timing:5",
+      "predicted_action": "WAIT",
+      "predicted_trajectory": [
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT",
+        "WAIT"
+      ],
+      "split": "test",
+      "target_action": "ASK_CLARIFICATION",
+      "task_family": "clarification_timing"
+    }
+  ],
+  "metrics": {
+    "action_accuracy": 0.8,
+    "action_latency_ms": 35.714285714285715,
+    "barge_in_recovery_latency_ms": 0.0,
+    "barge_in_recovery_time": 0.0,
+    "clarification_timing_score": 0.7361111111111112,
+    "delta_vs_transcript_nb": 0.33333333333333337,
+    "delta_vs_transcript_oracle": 0.30000000000000004,
+    "false_interrupt_rate": 0.10416666666666667,
+    "missed_interrupt_rate": 0.0,
+    "missed_target_rate": 0.17857142857142858,
+    "paired_separation_rate": 0.6,
+    "premature_action_ms": 0.0,
+    "premature_action_rate": 0.0,
+    "premature_action_timestep_rate": 0.0,
+    "premature_clarification_rate": 0.0,
+    "sequence_action_accuracy": 0.9787985865724381,
+    "stop_latency_ms": 0.0,
+    "target_onset_latency_ms": 35.714285714285715,
+    "temporal_aliasing_accuracy": 0.8,
+    "tool_resume_latency_ms": 0.0,
+    "tool_weaving_score": 1.0,
+    "trajectory_action_accuracy": 0.9787985865724381,
+    "transcript_nb_temporal_aliasing_accuracy": 0.4666666666666667,
+    "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+    "turn_based_baseline_delta": 0.5,
+    "wait_vs_speak_accuracy": 0.7352941176470589
+  },
+  "model": "microturn_tiny",
+  "model_variant": "base",
+  "run_id": "20260521T132633Z",
+  "seed": 11,
+  "suite": "hard",
+  "train_summary": {
+    "ablation_name": "no_audio",
+    "ablations": [
+      "no_audio"
+    ],
+    "best_val_loss": 0.40039088726043703,
+    "checkpoint": "runs/hard/no_audio/seed_11/best.pt",
+    "device": "mps",
+    "history": [
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.2916666666666667,
+          "loss": 2.410269260406494
+        },
+        "val": {
+          "accuracy": 0.3,
+          "loss": 2.1745413144429526
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.2916666666666667,
+          "loss": 2.152590815226237
+        },
+        "val": {
+          "accuracy": 0.3,
+          "loss": 2.1043347040812175
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.31666666666666665,
+          "loss": 2.055589691797892
+        },
+        "val": {
+          "accuracy": 0.3,
+          "loss": 1.9665435314178468
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.325,
+          "loss": 1.9410417079925537
+        },
+        "val": {
+          "accuracy": 0.4,
+          "loss": 1.83209388256073
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.4,
+          "loss": 1.7362069845199586
+        },
+        "val": {
+          "accuracy": 0.45,
+          "loss": 1.62510134379069
+        }
+      },
+      {
+        "epoch": 6,
+        "train": {
+          "accuracy": 0.475,
+          "loss": 1.5489657799402872
+        },
+        "val": {
+          "accuracy": 0.5,
+          "loss": 1.4396784941355387
+        }
+      },
+      {
+        "epoch": 7,
+        "train": {
+          "accuracy": 0.525,
+          "loss": 1.3099414984385171
+        },
+        "val": {
+          "accuracy": 0.7,
+          "loss": 1.2533117691675821
+        }
+      },
+      {
+        "epoch": 8,
+        "train": {
+          "accuracy": 0.6833333333333333,
+          "loss": 1.169033654530843
+        },
+        "val": {
+          "accuracy": 0.75,
+          "loss": 1.0862384557723999
+        }
+      },
+      {
+        "epoch": 9,
+        "train": {
+          "accuracy": 0.7,
+          "loss": 1.0039233326911927
+        },
+        "val": {
+          "accuracy": 0.75,
+          "loss": 1.0630153656005858
+        }
+      },
+      {
+        "epoch": 10,
+        "train": {
+          "accuracy": 0.725,
+          "loss": 0.9100664536158244
+        },
+        "val": {
+          "accuracy": 0.75,
+          "loss": 0.840361460049947
+        }
+      },
+      {
+        "epoch": 11,
+        "train": {
+          "accuracy": 0.7083333333333334,
+          "loss": 0.7879012028376261
+        },
+        "val": {
+          "accuracy": 0.7916666666666666,
+          "loss": 0.8539652665456136
+        }
+      },
+      {
+        "epoch": 12,
+        "train": {
+          "accuracy": 0.775,
+          "loss": 0.7128536780675252
+        },
+        "val": {
+          "accuracy": 0.75,
+          "loss": 0.724307370185852
+        }
+      },
+      {
+        "epoch": 13,
+        "train": {
+          "accuracy": 0.75,
+          "loss": 0.686287236213684
+        },
+        "val": {
+          "accuracy": 0.75,
+          "loss": 0.6661229809125264
+        }
+      },
+      {
+        "epoch": 14,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.6017183621724447
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.9285088936487834
+        }
+      },
+      {
+        "epoch": 15,
+        "train": {
+          "accuracy": 0.825,
+          "loss": 0.6183260838190715
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5973744630813599
+        }
+      },
+      {
+        "epoch": 16,
+        "train": {
+          "accuracy": 0.7583333333333333,
+          "loss": 0.5590968052546184
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.6413307785987854
+        }
+      },
+      {
+        "epoch": 17,
+        "train": {
+          "accuracy": 0.7666666666666667,
+          "loss": 0.5387775679429372
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.606807283560435
+        }
+      },
+      {
+        "epoch": 18,
+        "train": {
+          "accuracy": 0.8083333333333333,
+          "loss": 0.4697895805040995
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5278402169545492
+        }
+      },
+      {
+        "epoch": 19,
+        "train": {
+          "accuracy": 0.75,
+          "loss": 0.49007272720336914
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.642287802696228
+        }
+      },
+      {
+        "epoch": 20,
+        "train": {
+          "accuracy": 0.7916666666666666,
+          "loss": 0.4602808733781179
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.49016141494115195
+        }
+      },
+      {
+        "epoch": 21,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.4438095251719157
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5202557384967804
+        }
+      },
+      {
+        "epoch": 22,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.46589953899383546
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5097461303075155
+        }
+      },
+      {
+        "epoch": 23,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.4437400460243225
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4827990233898163
+        }
+      },
+      {
+        "epoch": 24,
+        "train": {
+          "accuracy": 0.7916666666666666,
+          "loss": 0.42777194182078043
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.44023995598157245
+        }
+      },
+      {
+        "epoch": 25,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.43759397268295286
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.47810558080673216
+        }
+      },
+      {
+        "epoch": 26,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.3877558459838231
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4392229417959849
+        }
+      },
+      {
+        "epoch": 27,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.3910689612229665
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.48291932940483095
+        }
+      },
+      {
+        "epoch": 28,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.39275025328000385
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5158982833226522
+        }
+      },
+      {
+        "epoch": 29,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.4313903828461965
+        },
+        "val": {
+          "accuracy": 0.8083333333333333,
+          "loss": 0.42408790985743205
+        }
+      },
+      {
+        "epoch": 30,
+        "train": {
+          "accuracy": 0.7916666666666666,
+          "loss": 0.3908653616905212
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5041541337966919
+        }
+      },
+      {
+        "epoch": 31,
+        "train": {
+          "accuracy": 0.8166666666666667,
+          "loss": 0.37341720263163247
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.44986448089281716
+        }
+      },
+      {
+        "epoch": 32,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.365802863240242
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.41280103524525963
+        }
+      },
+      {
+        "epoch": 33,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.3772063672542572
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4601297934850057
+        }
+      },
+      {
+        "epoch": 34,
+        "train": {
+          "accuracy": 0.775,
+          "loss": 0.4030495504538218
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.42542423605918883
+        }
+      },
+      {
+        "epoch": 35,
+        "train": {
+          "accuracy": 0.7416666666666667,
+          "loss": 0.40443290074666344
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4622830847899119
+        }
+      },
+      {
+        "epoch": 36,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.3615919530391693
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.40039088726043703
+        }
+      },
+      {
+        "epoch": 37,
+        "train": {
+          "accuracy": 0.7666666666666667,
+          "loss": 0.39911118348439534
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.40299805800120037
+        }
+      },
+      {
+        "epoch": 38,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.36992793083190917
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.5128337442874908
+        }
+      },
+      {
+        "epoch": 39,
+        "train": {
+          "accuracy": 0.7833333333333333,
+          "loss": 0.3635284821192423
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4161809027194977
+        }
+      },
+      {
+        "epoch": 40,
+        "train": {
+          "accuracy": 0.7666666666666667,
+          "loss": 0.38827749689420066
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.41927225987116495
+        }
+      },
+      {
+        "epoch": 41,
+        "train": {
+          "accuracy": 0.8333333333333334,
+          "loss": 0.33425323764483134
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.43787720799446106
+        }
+      },
+      {
+        "epoch": 42,
+        "train": {
+          "accuracy": 0.7583333333333333,
+          "loss": 0.3646173616250356
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.40924004316329954
+        }
+      },
+      {
+        "epoch": 43,
+        "train": {
+          "accuracy": 0.7916666666666666,
+          "loss": 0.3439859668413798
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.40991599758466085
+        }
+      },
+      {
+        "epoch": 44,
+        "train": {
+          "accuracy": 0.7666666666666667,
+          "loss": 0.3511046886444092
+        },
+        "val": {
+          "accuracy": 0.8083333333333333,
+          "loss": 0.43505579829216
+        }
+      },
+      {
+        "epoch": 45,
+        "train": {
+          "accuracy": 0.8,
+          "loss": 0.3557571609814962
+        },
+        "val": {
+          "accuracy": 0.8,
+          "loss": 0.4243166148662567
+        }
+      }
+    ],
+    "train_examples": 120,
+    "val_examples": 120
+  },
+  "transcript_naive_bayes": {
+    "metrics": {
+      "action_accuracy": 0.4666666666666667,
+      "action_latency_ms": 76.19047619047619,
+      "barge_in_recovery_latency_ms": 0.0,
+      "barge_in_recovery_time": 0.0,
+      "clarification_timing_score": 0.4722222222222222,
+      "false_interrupt_rate": 0.5,
+      "missed_interrupt_rate": 0.0,
+      "missed_target_rate": 0.38095238095238093,
+      "paired_separation_rate": 0.0,
+      "premature_action_ms": 1197.560975609756,
+      "premature_action_rate": 0.9761904761904762,
+      "premature_action_timestep_rate": 0.5547752808988764,
+      "premature_clarification_rate": 0.5555555555555556,
+      "sequence_action_accuracy": 0.4540636042402827,
+      "stop_latency_ms": 0.0,
+      "target_onset_latency_ms": 76.19047619047619,
+      "temporal_aliasing_accuracy": 0.4666666666666667,
+      "tool_resume_latency_ms": 0.0,
+      "tool_weaving_score": 0.5,
+      "trajectory_action_accuracy": 0.4540636042402827,
+      "turn_based_baseline_delta": 0.0,
+      "wait_vs_speak_accuracy": 0.16129032258064516
+    }
+  },
+  "transcript_upper_bound": {
+    "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+    "temporal_aliasing_accuracy": 0.5
+  }
+}

@@ -1,0 +1,17 @@
+data_path: data/noisy.jsonl
+run_dir: runs/noisy/full/seed_7
+seed: 7
+epochs: 120
+batch_size: 32
+learning_rate: 0.001
+weight_decay: 0.01
+field_embedding_dim: 16
+text_embedding_dim: 20
+hidden_size: 96
+dropout: 0.05
+max_seq_len: 128
+sequence_loss_weight: 0.35
+device: auto
+train_split: train
+val_split: val
+ablations: []

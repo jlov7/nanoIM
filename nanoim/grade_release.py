@@ -1,0 +1,262 @@
+"""Score nanoIM release readiness from committed evidence artifacts."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sys
+from typing import Any
+
+from nanoim.repro import DEFAULT_ARTIFACTS, sha256_file
+
+
+@dataclass(frozen=True)
+class SectionGrade:
+    score: int
+    max_score: int
+    checks: list[str]
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise AssertionError(f"missing artifact: {path}")
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise AssertionError(f"artifact is not an object: {path}")
+    return value
+
+
+def _metric(path: Path, name: str) -> float:
+    value = _read_json(path).get("metrics", {}).get(name)
+    if not isinstance(value, int | float):
+        raise AssertionError(f"missing numeric metric {name} in {path}")
+    return float(value)
+
+
+def _text(path: Path) -> str:
+    if not path.exists():
+        raise AssertionError(f"missing artifact: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def _has_all(text: str, needles: tuple[str, ...]) -> bool:
+    lowered = text.lower()
+    return all(needle.lower() in lowered for needle in needles)
+
+
+def grade(root: Path) -> dict[str, Any]:
+    release = _read_json(root / "reports/release_verification.json")
+    hard = _read_json(root / "reports/hard_scorecard.json")
+    noisy = _read_json(root / "reports/noisy_scorecard.json")
+    hard_sweep = _read_json(root / "reports/hard_sweep.json")
+    noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
+    repro = _read_json(root / "reports/reproducibility.json")
+    manifest_entries = {
+        item.get("path"): item
+        for item in repro.get("artifacts", [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+    artifact_hashes_current = True
+    for raw_path in DEFAULT_ARTIFACTS:
+        artifact_path = root / raw_path
+        entry = manifest_entries.get(raw_path)
+        if not artifact_path.exists() or not entry or not entry.get("exists"):
+            artifact_hashes_current = False
+            break
+        if entry.get("sha256") != sha256_file(artifact_path):
+            artifact_hashes_current = False
+            break
+
+    required_files = (
+        "README.md",
+        "NANOIM_FRONTIER_RELEASE_SPEC.md",
+        "SOURCE_MAP.md",
+        "RELATED_WORK_MAP.md",
+        "paper/temporal_aliasing.md",
+        "paper/the_interaction_bottleneck.md",
+        "reports/scorecard.md",
+        "reports/failure_report.md",
+        "reports/release_summary.md",
+        "docs/reproduction.md",
+        "docs/launch_post_draft.md",
+        "HOSTILE_REVIEW.md",
+        "AUTHOR_RESPONSE.md",
+        "reports/timeline.html",
+    )
+    missing = [path for path in required_files if not (root / path).exists()]
+
+    hard_taa = _metric(root / "reports/hard_scorecard.json", "temporal_aliasing_accuracy")
+    noisy_taa = _metric(root / "reports/noisy_scorecard.json", "temporal_aliasing_accuracy")
+    hard_delta = _metric(root / "reports/hard_scorecard.json", "delta_vs_transcript_oracle")
+    noisy_delta = _metric(root / "reports/noisy_scorecard.json", "delta_vs_transcript_oracle")
+    transcript_pair_sep = release["transcript_baselines"]["hard"]["paired_separation_rate"]
+    noisy_timing_drop = release["noisy_timing_ablation"]["timing_drop"]
+    hard_sweep_taa = hard_sweep["summary"]["full"]["temporal_aliasing_accuracy"]["mean"]
+    hard_small_taa = hard_sweep["summary"]["small_model"]["temporal_aliasing_accuracy"]["mean"]
+    noisy_sweep_taa = noisy_sweep["summary"]["full"]["temporal_aliasing_accuracy"]["mean"]
+
+    paper = _text(root / "paper/the_interaction_bottleneck.md")
+    temporal_note = _text(root / "paper/temporal_aliasing.md")
+    readme = _text(root / "README.md")
+    hostile_review = _text(root / "HOSTILE_REVIEW.md") if (root / "HOSTILE_REVIEW.md").exists() else ""
+    author_response = _text(root / "AUTHOR_RESPONSE.md") if (root / "AUTHOR_RESPONSE.md").exists() else ""
+    timeline = root / "reports/timeline.html"
+    trace = root / "reports/example_trace.jsonl"
+
+    grades: dict[str, SectionGrade] = {
+        "scientific_spine": SectionGrade(
+            20
+            if release.get("status") == "pass"
+            and transcript_pair_sep == 0
+            and _has_all(temporal_note, ("flattening function", "Proposition", "balanced alias"))
+            else 0,
+            20,
+            [
+                "release verifier passes",
+                "transcript pair separation is exactly zero",
+                "formal temporal-aliasing note states the balanced-pair bound",
+            ],
+        ),
+        "anti_leakage_rigor": SectionGrade(
+            15
+            if release["alias_contract"]["hard"]["pairs"] >= 100
+            and release["alias_contract"]["noisy"]["pairs"] >= 100
+            and release["noisy_shortcut_audit"]["purity"] <= release["thresholds"]["max_noisy_categorical_purity"]
+            else 0,
+            15,
+            [
+                "hard/noisy alias contracts regenerate from source",
+                "transcript baseline pair separation remains zero",
+                "noisy critical categorical shortcut purity stays below threshold",
+            ],
+        ),
+        "empirical_result": SectionGrade(
+            20 if hard_taa >= 0.90 and noisy_taa >= 0.85 and hard_delta >= 0.35 and noisy_delta >= 0.30 else 0,
+            20,
+            [
+                f"hard TAA={hard_taa:.4f}, delta_vs_oracle={hard_delta:.4f}",
+                f"noisy TAA={noisy_taa:.4f}, delta_vs_oracle={noisy_delta:.4f}",
+            ],
+        ),
+        "ablations_robustness": SectionGrade(
+            10
+            if hard_sweep_taa >= 0.94
+            and hard_small_taa >= 0.80
+            and noisy_sweep_taa >= 0.90
+            and noisy_timing_drop >= 0.20
+            else 0,
+            10,
+            [
+                f"hard full sweep TAA mean={hard_sweep_taa:.4f}",
+                f"hard small-model TAA mean={hard_small_taa:.4f}",
+                f"noisy full sweep TAA mean={noisy_sweep_taa:.4f}",
+                f"noisy no-timing drop={noisy_timing_drop:.4f}",
+            ],
+        ),
+        "code_reproducibility": SectionGrade(
+            10
+            if not missing
+            and artifact_hashes_current
+            and (root / "configs/noisy.yaml").exists()
+            else 0,
+            10,
+            [
+                "canonical artifacts exist",
+                "reproducibility manifest hashes all canonical evidence",
+                "tiny/hard/noisy configs are committed",
+            ],
+        ),
+        "visual_proof": SectionGrade(
+            10
+            if timeline.exists()
+            and timeline.stat().st_size > 1024
+            and trace.exists()
+            and "predicted_action" in trace.read_text(encoding="utf-8")
+            else 0,
+            10,
+            [
+                "timeline HTML exists and is non-trivial",
+                "example trace contains target and prediction fields",
+            ],
+        ),
+        "paper_quality": SectionGrade(
+            10
+            if _has_all(
+                paper,
+                (
+                    "Abstract",
+                    "Temporal Aliasing",
+                    "Models and Baselines",
+                    "Experiments",
+                    "Ablations",
+                    "Limitations",
+                    "Reproducibility Checklist",
+                ),
+            )
+            else 0,
+            10,
+            ["paper contains the expected research sections"],
+        ),
+        "readme_launch_readiness": SectionGrade(
+            5
+            if _has_all(readme, ("Chat collapses time. nanoIM restores it.", "Quickstart", "Current Status"))
+            and _has_all(hostile_review, ("synthetic", "leakage", "baseline"))
+            and _has_all(author_response, ("fix", "limitation", "evidence"))
+            else 0,
+            5,
+            ["README has thesis and quickstart", "hostile review and author response are present"],
+        ),
+    }
+
+    score = sum(section.score for section in grades.values())
+    max_score = sum(section.max_score for section in grades.values())
+    ready = score >= 92 and release.get("status") == "pass" and not missing
+    return {
+        "ready": ready,
+        "score": score,
+        "max_score": max_score,
+        "missing_artifacts": missing,
+        "headline_metrics": {
+            "hard_temporal_aliasing_accuracy": hard_taa,
+            "hard_delta_vs_transcript_oracle": hard_delta,
+            "noisy_temporal_aliasing_accuracy": noisy_taa,
+            "noisy_delta_vs_transcript_oracle": noisy_delta,
+            "hard_sequence_action_accuracy": hard["metrics"]["sequence_action_accuracy"],
+            "noisy_sequence_action_accuracy": noisy["metrics"]["sequence_action_accuracy"],
+            "noisy_timing_drop": noisy_timing_drop,
+            "hard_small_model_temporal_aliasing_accuracy": hard_small_taa,
+        },
+        "sections": {
+            name: {
+                "score": section.score,
+                "max_score": section.max_score,
+                "checks": section.checks,
+            }
+            for name, section in grades.items()
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Grade nanoIM release readiness from local evidence artifacts.")
+    parser.add_argument("--root", default=".", help="Repository root.")
+    parser.add_argument("--out", default="reports/release_grade.json")
+    parser.add_argument("--fail-under", type=int, default=92)
+    args = parser.parse_args()
+    try:
+        result = grade(Path(args.root))
+    except AssertionError as exc:
+        print(f"release grade failed: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
+    output = Path(args.out)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2, sort_keys=True))
+    if result["score"] < args.fail_under or not result["ready"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

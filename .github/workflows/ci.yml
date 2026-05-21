@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+      - name: Install dependencies
+        run: uv sync --dev
+      - name: Generate mini suite
+        run: uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
+      - name: Generate hard suite
+        run: uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
+      - name: Generate noisy suite
+        run: uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
+      - name: Run tests
+        run: uv run pytest
+      - name: Train tiny model
+        run: uv run python -m nanoim.train --config configs/tiny.yaml
+      - name: Evaluate tiny model
+        run: uv run python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
+      - name: Train hard model
+        run: uv run python -m nanoim.train --config configs/hard.yaml
+      - name: Evaluate hard model
+        run: uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/hard_scorecard.json
+      - name: Evaluate hard transcript baseline
+        run: uv run python -m nanoim.eval --baseline transcript --suite hard --data data/hard.jsonl --out reports/hard_transcript_scorecard.json
+      - name: Evaluate hard transcript naive Bayes baseline
+        run: uv run python -m nanoim.eval --baseline transcript_nb --suite hard --data data/hard.jsonl --out reports/hard_transcript_nb_scorecard.json
+      - name: Evaluate hard rule baseline
+        run: uv run python -m nanoim.eval --baseline rule --suite hard --data data/hard.jsonl --out reports/hard_rule_scorecard.json
+      - name: Run hard multi-seed sweep
+        run: uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
+      - name: Train noisy model
+        run: uv run python -m nanoim.train --config configs/noisy.yaml
+      - name: Evaluate noisy model
+        run: uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/noisy_scorecard.json
+      - name: Evaluate noisy transcript baseline
+        run: uv run python -m nanoim.eval --baseline transcript --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_scorecard.json
+      - name: Evaluate noisy transcript naive Bayes baseline
+        run: uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_nb_scorecard.json
+      - name: Evaluate noisy rule baseline
+        run: uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
+      - name: Run noisy multi-seed sweep
+        run: uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+      - name: Render timeline
+        run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
+      - name: Render timeline gallery
+        run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
+      - name: Verify release evidence
+        run: uv run python -m nanoim.verify_release --out reports/release_verification.json
+      - name: Hash release artifacts
+        run: uv run python -m nanoim.repro --out reports/reproducibility.json
+      - name: Grade release evidence
+        run: uv run python -m nanoim.grade_release --out reports/release_grade.json
