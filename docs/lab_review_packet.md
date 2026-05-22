@@ -57,6 +57,7 @@ Then inspect:
 | Noisy stream-mismatch drop | `0.6250` |
 | Noisy label-permutation drop | `0.7494` |
 | Symbolic release judgement | `100/100`, `frontier_ready=true` |
+| World-class scrutiny sidecar | `52/100`, `world_class_ready=false` |
 | External validity sidecar | `0/1`, `natural_human_event_corpus_present=false` |
 
 ## How To Attack It

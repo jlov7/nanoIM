@@ -26,11 +26,6 @@
       "pass": true
     },
     {
-      "detail": "ready=True score=100/100",
-      "name": "release_grade_ready",
-      "pass": true
-    },
-    {
       "detail": "security_audit.status=pass",
       "name": "release_security_audit_passes",
       "pass": true

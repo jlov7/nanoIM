@@ -773,3 +773,73 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: Resolve the GitHub account billing/spending-limit issue, then rerun the `ci` and `security` workflows for the current commit.
 - Blockers: Hosted CI is externally blocked by GitHub account billing/spending-limit configuration; local gates remain green.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
+
+## Loop 21 - World-class rubric tightening
+
+- Milestone: Split the previous too-soft `100/100` into a scoped symbolic-release gate and a much harsher world-class scrutiny sidecar that answers the real frontier-lab question without pretending recognition is repo-controllable.
+- Commands run:
+  - `sed -n '1,260p' nanoim/frontier_judge.py`
+  - `sed -n '1,240p' tests/test_frontier_judge.py`
+  - `sed -n '1,240p' FRONTIER_REVIEW_RUBRIC.md`
+  - `tail -n 120 GOAL_RUN_LOG.md`
+  - `sed -n '260,620p' nanoim/frontier_judge.py`
+  - `sed -n '620,920p' nanoim/frontier_judge.py`
+  - `sed -n '1,180p' reports/frontier_judgement.md`
+  - `jq '{score, max_score, frontier_ready, verdict, external_validity, remaining_risks}' reports/frontier_judgement.json`
+  - `rg -n "frontier_ready|frontier_judgement|world_class|elite_bar|STATUS: READY" nanoim tests reports *.md docs .github`
+  - `uv run python -m py_compile nanoim/frontier_judge.py`
+  - `uv run pytest tests/test_frontier_judge.py`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.security_audit --out reports/security_audit.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `sed -n '1,260p' tests/test_audit_release.py`
+  - `sed -n '1,260p' tests/test_release_grade.py`
+  - `rg -n "release_grade_ready|audit_release|release_grade" tests nanoim docs README.md GOAL_RUN_LOG.md`
+  - `uv run python -m py_compile nanoim/frontier_judge.py nanoim/audit_release.py`
+  - `uv run pytest tests/test_audit_release.py tests/test_frontier_judge.py`
+  - `sed -n '320,355p' README.md`
+  - `sed -n '1,26p' CLAIM_LEDGER.md`
+  - `sed -n '48,68p' docs/lab_review_packet.md`
+  - `sed -n '36,50p' reports/release_summary.md`
+  - `rg -n "Symbolic release judgement|frontier_ready=true|100/100|world_class|world-class" README.md docs reports/*.md CLAIM_LEDGER.md FRONTIER_REVIEW_RUBRIC.md`
+  - `uv build`
+  - `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `uv run python -m nanoim.security_audit --out reports/security_audit.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv run pytest`
+  - `uv lock --check`
+  - `git diff --check`
+  - `git status --short --branch`
+- Scores:
+  - Symbolic release judgement after stabilization: `frontier_ready=true`, `score=100/100`, `verdict=symbolic-release-gate-passed`, `hard_blockers=[]`.
+  - World-class scrutiny sidecar: `world_class_ready=false`, `score=52/100`, `bar=95`, `verdict=not-world-class-ready`.
+  - Release grade after fixing the audit/grader cycle: `ready=true`, `score=100/100`.
+  - Targeted tests after the fix: `tests/test_audit_release.py tests/test_frontier_judge.py` passed 7 tests.
+  - Full tests: `pytest` passed 41 tests.
+  - Lockfile check: `uv lock --check` passed.
+  - Package build: `uv build` produced the wheel and sdist.
+- Failures:
+  - The earlier rubric was too lenient for the user's actual bar. It let a scoped symbolic release read like a claim of world-class external validation.
+  - The first targeted judge test correctly failed after source/rubric edits because reproducibility hashes were stale: symbolic score dropped from `100/100` to `97/100`.
+  - A parallel regeneration attempt raced audit/security artifacts against `reports/reproducibility.json`; `grade_release` reported `ready=false`, `90/100`.
+  - A deeper release-engineering flaw surfaced: `audit_release` depended on `release_grade.ready`, while `grade_release` depended on `audit_release.status=pass`, so stale false artifacts could deadlock the reports.
+  - `uv build` and `uv lock --check` briefly hit the previous filesystem sandbox's uv-cache restriction. After the environment switched to full-access/no-approval mode, both commands ran directly.
+- Fixes:
+  - Added a separate `world_class_ready`, `world_class_score`, `world_class_sections`, `world_class_blockers`, and `true_100_definition` sidecar to `nanoim.frontier_judge`.
+  - Rewrote `FRONTIER_REVIEW_RUBRIC.md` to define true `100/100` as external-science readiness: natural event data, confidence intervals, leave-one-family-out results, stronger symbolic baselines, causal counterfactual controls, fresh-clone reproduction, hosted CI, public Hugging Face validation, and independent review.
+  - Updated tests so the symbolic gate still passes while the world-class sidecar must fail honestly at the current evidence level.
+  - Removed the audit/grader circular dependency by making `audit_release` stop consuming `reports/release_grade.json`; added a regression test that guards this.
+  - Updated README, claim ledger, reviewer guide, lab review packet, launch packet, and release summary so public surfaces show `world_class_ready=false` instead of letting `100/100` overclaim.
+- Design changes:
+  - `frontier_ready=true` now explicitly means scoped symbolic-release readiness only.
+  - `world_class_ready=false` is the authoritative answer to the user's harder "would this survive frontier-lab scrutiny?" question.
+  - The CLI still exits successfully when the symbolic release gate passes; the harsher sidecar is reported, not used to break the scoped release command.
+- Next experiment: Implement the highest-value missing world-class gates in order: field-lookup/symbolic-oracle baseline, causal counterfactual controls, bootstrap confidence intervals, leave-one-family-out scorecard, fresh-clone replay, hosted CI proof after billing is fixed, public HF validation, independent review packet, and finally a consented natural human-event corpus.
+- Blockers: Hosted CI remains blocked by GitHub account billing/spending-limit configuration. Natural human-event data and independent review cannot be fabricated and must remain blockers until collected or obtained honestly.
+- STATUS: READY FOR HUMAN RELEASE REVIEW

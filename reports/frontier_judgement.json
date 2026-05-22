@@ -388,6 +388,9 @@
       "score": 8
     }
   },
+  "symbolic_release_max_score": 100.0,
+  "symbolic_release_ready": true,
+  "symbolic_release_score": 100.0,
   "top_strengths": [
     "Formal temporal-aliasing claim is paired with executable alias contracts.",
     "Transcript-only baselines are structurally bounded and anti-leakage tested.",
@@ -395,5 +398,236 @@
     "Negative controls and ablations make shortcut explanations harder.",
     "Public docs and HF cards explicitly distinguish controlled symbolic evidence from real audio/video competence."
   ],
-  "verdict": "symbolic-release-gate-passed"
+  "true_100_definition": [
+    "A formal temporal-aliasing claim tied to executable balanced-pair contracts and anti-leakage tests.",
+    "Strong micro-turn results across model families, seeds, confidence intervals, leave-one-family-out splits, and non-straw transcript/symbolic baselines.",
+    "Counterfactual controls that prove the result depends on timing and stream structure rather than direct symbolic shortcuts.",
+    "A consented natural human-event corpus and a separate transfer scorecard, or an explicitly labeled negative result if transfer fails.",
+    "Fresh-clone reproduction, hosted CI green on the published commit, release bundle checksums, and public Hugging Face validation.",
+    "Public writing that makes the claim legible without implying unsupported frontier-model, natural audio/video, or personal-recognition guarantees."
+  ],
+  "verdict": "symbolic-release-gate-passed",
+  "world_class_bar": 95,
+  "world_class_blockers": [
+    "Bootstrap confidence intervals are committed",
+    "Leave-one-family-out generalization is committed",
+    "Field-lookup or symbolic-oracle baseline is implemented",
+    "Valid causal counterfactual controls are implemented",
+    "Consented natural human-event corpus is committed",
+    "Human-event transfer scorecard clears a declared threshold",
+    "Hosted CI is green for a current pushed commit",
+    "Fresh-clone reproduction has been run outside the working tree",
+    "Public Hugging Face upload has been validated",
+    "Independent reviewer or replication packet exists",
+    "Hosted CI is account-blocked by GitHub billing or spending-limit configuration."
+  ],
+  "world_class_max_score": 100,
+  "world_class_ready": false,
+  "world_class_scope": "Strict frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate.",
+  "world_class_score": 52,
+  "world_class_sections": {
+    "anti_shortcut_rigor": {
+      "checks": [
+        {
+          "evidence": "hard_sep=0.0000, noisy_sep=0.0000",
+          "label": "Transcript aliasing bound is structurally enforced",
+          "pass": true,
+          "points": 6
+        },
+        {
+          "evidence": "Tests name the fields that transcript baselines must not see.",
+          "label": "Anti-leakage tests guard forbidden transcript fields",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "Required artifact: reports/field_oracle_scorecard.json with pass status.",
+          "label": "Field-lookup or symbolic-oracle baseline is implemented",
+          "pass": false,
+          "points": 5
+        },
+        {
+          "evidence": "Required artifact: reports/causal_counterfactual_controls.json with pass status.",
+          "label": "Valid causal counterfactual controls are implemented",
+          "pass": false,
+          "points": 5
+        }
+      ],
+      "max_score": 20,
+      "misses": [
+        "Field-lookup or symbolic-oracle baseline is implemented",
+        "Valid causal counterfactual controls are implemented"
+      ],
+      "score": 10
+    },
+    "empirical_robustness": {
+      "checks": [
+        {
+          "evidence": "hard=0.4500, noisy=0.4625, transformer=0.4500",
+          "label": "Multiple model families clear +40pp over transcript oracle",
+          "pass": true,
+          "points": 8
+        },
+        {
+          "evidence": "hard_sweep=0.9556, noisy_sweep=0.9458",
+          "label": "Seed sweeps preserve the headline effect",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "Required artifact: reports/bootstrap_confidence_intervals.json with pass status.",
+          "label": "Bootstrap confidence intervals are committed",
+          "pass": false,
+          "points": 5
+        },
+        {
+          "evidence": "Required artifact: reports/leave_one_family_out.json with pass status.",
+          "label": "Leave-one-family-out generalization is committed",
+          "pass": false,
+          "points": 5
+        }
+      ],
+      "max_score": 22,
+      "misses": [
+        "Bootstrap confidence intervals are committed",
+        "Leave-one-family-out generalization is committed"
+      ],
+      "score": 12
+    },
+    "external_validity": {
+      "checks": [
+        {
+          "evidence": "External validity requires real event logs collected under the documented protocol.",
+          "label": "Consented natural human-event corpus is committed",
+          "pass": false,
+          "points": 8
+        },
+        {
+          "evidence": "Required artifact: reports/human_event_transfer_scorecard.json with pass status.",
+          "label": "Human-event transfer scorecard clears a declared threshold",
+          "pass": false,
+          "points": 4
+        },
+        {
+          "evidence": "Consent, redaction, withdrawal, and schema requirements are already specified.",
+          "label": "Human-event protocol is audit-ready before collection",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 14,
+      "misses": [
+        "Consented natural human-event corpus is committed",
+        "Human-event transfer scorecard clears a declared threshold"
+      ],
+      "score": 2
+    },
+    "independent_reproducibility": {
+      "checks": [
+        {
+          "evidence": "release_grade=100/100",
+          "label": "Local release/test/security gates are green",
+          "pass": true,
+          "points": 5
+        },
+        {
+          "evidence": "Required artifact: reports/hosted_ci_status.json with conclusion=success and head_sha.",
+          "label": "Hosted CI is green for a current pushed commit",
+          "pass": false,
+          "points": 5
+        },
+        {
+          "evidence": "Required artifact: reports/fresh_clone_reproduction.json with pass status and head_sha.",
+          "label": "Fresh-clone reproduction has been run outside the working tree",
+          "pass": false,
+          "points": 4
+        },
+        {
+          "evidence": "Required artifact: reports/huggingface_public_validation.json with public_urls and pass status.",
+          "label": "Public Hugging Face upload has been validated",
+          "pass": false,
+          "points": 4
+        }
+      ],
+      "max_score": 18,
+      "misses": [
+        "Hosted CI is green for a current pushed commit",
+        "Fresh-clone reproduction has been run outside the working tree",
+        "Public Hugging Face upload has been validated"
+      ],
+      "score": 5
+    },
+    "minimal_engineering_taste": {
+      "checks": [
+        {
+          "evidence": "runtime_dependencies=3",
+          "label": "The implementation remains small and from-scratch",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 2,
+      "misses": [],
+      "score": 2
+    },
+    "reviewer_credibility": {
+      "checks": [
+        {
+          "evidence": "The repo includes criticism and response, not only launch prose.",
+          "label": "Hostile review and author response are substantive",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "The judge and claim ledger distinguish evidence from recognition predictions.",
+          "label": "Public materials reject unsupported prestige claims",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Required artifact: reports/independent_review_packet.json with pass status.",
+          "label": "Independent reviewer or replication packet exists",
+          "pass": false,
+          "points": 3
+        },
+        {
+          "evidence": "The gallery lets reviewers inspect same-transcript, different-timing pairs.",
+          "label": "Visual proof gallery is inspectable",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 10,
+      "misses": [
+        "Independent reviewer or replication packet exists"
+      ],
+      "score": 7
+    },
+    "scientific_spine": {
+      "checks": [
+        {
+          "evidence": "The formal note and verifier connect the impossibility claim to generated paired examples.",
+          "label": "Formal aliasing theorem is explicit and executable",
+          "pass": true,
+          "points": 6
+        },
+        {
+          "evidence": "The map positions nanoIM against interaction timing, dialogue, and multimodal systems.",
+          "label": "Related work frames the contribution without pretending novelty is settled",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "The claim ledger and hostile review make attack surfaces visible.",
+          "label": "Claims are falsifiable and scoped",
+          "pass": true,
+          "points": 4
+        }
+      ],
+      "max_score": 14,
+      "misses": [],
+      "score": 14
+    }
+  },
+  "world_class_verdict": "not-world-class-ready"
 }

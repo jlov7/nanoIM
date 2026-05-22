@@ -19,7 +19,7 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Release verifier | `reports/release_verification.json` |
 | Public artifact audit | `reports/audit_release.json` |
 | Release grade | `reports/release_grade.json` |
-| Symbolic release judgement | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
+| Symbolic release judgement and world-class sidecar | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
 | Reproducibility hashes | `reports/reproducibility.json` |
 | Release-security audit | `reports/security_audit.json` |
 | Hugging Face release kit | `reports/huggingface_release_manifest.json`, `docs/huggingface_release.md` |
@@ -39,6 +39,8 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Noisy GRU TAA, seeds 3/7/11 | `0.946 +/- 0.0128` |
 | Noisy no-timing TAA | `0.650 +/- 0.0000` |
 | Transcript paired separation | `0.00` |
+| Symbolic release judgement | `100/100`, `frontier_ready=true` |
+| World-class scrutiny sidecar | `52/100`, `world_class_ready=false` |
 
 ## Negative Controls
 
@@ -60,6 +62,7 @@ These controls are release-gated. If timing or non-transcript stream information
 
 - nanoIM is a symbolic interaction-model lab, not a speech model, video model, or production assistant.
 - The symbolic release judgement score is a harsh local proxy for evidence quality inside the declared scope; it cannot guarantee that any specific researcher will be impressed.
+- The world-class scrutiny sidecar intentionally fails until the release has natural event data, stronger controls, independent reproduction, hosted CI, public Hugging Face validation, and independent review evidence.
 - Hosted CI is configured on the private repository; public confidence still requires independent reviewers rerunning the commands after publication.
 
 ## Reviewer Path

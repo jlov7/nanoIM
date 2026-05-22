@@ -340,11 +340,14 @@ The current committed release artifacts report:
 | Hugging Face bundle | `reports/huggingface_release_manifest.json` | dataset/model/static Space package |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
 | Symbolic release judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `100/100` |
+| World-class scrutiny sidecar | `reports/frontier_judgement.json` | `world_class_ready=false`, `52/100` |
 | Recognition readiness | `reports/frontier_judgement.json` | `recognition_ready=true`, `10/10` |
 | Human-event protocol | `reports/human_event_protocol_audit.json` | `status=pass`, `corpus_present=false` |
 | External validity sidecar | `reports/frontier_judgement.json` | `natural_human_event_corpus_present=false`, `0/1` |
 
 The symbolic release judgement is a harsh local proxy for evidence quality inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic release score.
+
+The world-class scrutiny sidecar is deliberately harsher. It requires evidence that this release does not yet have: consented natural human-event data, bootstrap intervals, leave-one-family-out results, a field-lookup or symbolic-oracle baseline, causal counterfactual controls, hosted CI green on the published commit, fresh-clone reproduction, public Hugging Face validation, and an independent review packet.
 
 ## Human Event Bridge
 

@@ -42,6 +42,7 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - release-security audit: `status=pass`.
 - Hugging Face bundle manifest: dataset/model/static Space package present.
 - symbolic release judgement: `frontier_ready=true`, `100/100`, no hard blockers.
+- world-class scrutiny sidecar: `world_class_ready=false`, `52/100`; missing gates include natural data, stronger controls, independent reproduction, hosted CI, public HF validation, and independent review evidence.
 - external-validity sidecar: `natural_human_event_corpus_present=false`, `0/1`; natural data is not claimed in this symbolic release.
 
 ## Scope Boundary

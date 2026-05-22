@@ -27,6 +27,7 @@ Expected result:
 - release audit reports `status=pass`;
 - release grader reports `ready=true`.
 - symbolic release judgement reports `frontier_ready=true` at or above the elite bar.
+- world-class scrutiny sidecar reports `world_class_ready=false`; this is expected until external-validation artifacts exist.
 
 ## What To Inspect First
 
@@ -37,7 +38,7 @@ Expected result:
 5. `reports/release_verification.json`: machine-readable scientific gate.
 6. `reports/failure_report.md`: preserved failures and interpretation.
 7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
-8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher symbolic-release score.
+8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the symbolic-release score and stricter world-class sidecar.
 9. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
 10. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
 11. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.

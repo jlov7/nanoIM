@@ -1,18 +1,59 @@
-# Symbolic Release Judgement
+# Symbolic Release and World-Class Judgement
 
-Verdict: `symbolic-release-gate-passed`
-Score: `100.0/100.0`
+Symbolic verdict: `symbolic-release-gate-passed`
+Symbolic score: `100.0/100.0`
+World-class verdict: `not-world-class-ready`
+World-class score: `52/100`
 Recognition readiness: `10/10`
 Human event protocol: `10/10`
 External validity sidecar: `0/1`
-Elite bar: `96`
-Frontier ready: `true`
+Symbolic elite bar: `96`
+World-class bar: `95`
+Symbolic release ready: `true`
+World-class ready: `false`
 Recognition ready: `true`
 Human event protocol ready: `true`
 
 Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.
 
-## Section Scores
+Strict frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate.
+
+## True 100/100 Definition
+
+- A formal temporal-aliasing claim tied to executable balanced-pair contracts and anti-leakage tests.
+- Strong micro-turn results across model families, seeds, confidence intervals, leave-one-family-out splits, and non-straw transcript/symbolic baselines.
+- Counterfactual controls that prove the result depends on timing and stream structure rather than direct symbolic shortcuts.
+- A consented natural human-event corpus and a separate transfer scorecard, or an explicitly labeled negative result if transfer fails.
+- Fresh-clone reproduction, hosted CI green on the published commit, release bundle checksums, and public Hugging Face validation.
+- Public writing that makes the claim legible without implying unsupported frontier-model, natural audio/video, or personal-recognition guarantees.
+
+## World-Class Frontier-Lab Readiness
+
+| Section | Score | Misses |
+| --- | ---: | --- |
+| `scientific_spine` | `14/14` | none |
+| `empirical_robustness` | `12/22` | Bootstrap confidence intervals are committed, Leave-one-family-out generalization is committed |
+| `anti_shortcut_rigor` | `10/20` | Field-lookup or symbolic-oracle baseline is implemented, Valid causal counterfactual controls are implemented |
+| `external_validity` | `2/14` | Consented natural human-event corpus is committed, Human-event transfer scorecard clears a declared threshold |
+| `independent_reproducibility` | `5/18` | Hosted CI is green for a current pushed commit, Fresh-clone reproduction has been run outside the working tree, Public Hugging Face upload has been validated |
+| `reviewer_credibility` | `7/10` | Independent reviewer or replication packet exists |
+| `minimal_engineering_taste` | `2/2` | none |
+
+## World-Class Blockers
+
+- Bootstrap confidence intervals are committed
+- Leave-one-family-out generalization is committed
+- Field-lookup or symbolic-oracle baseline is implemented
+- Valid causal counterfactual controls are implemented
+- Consented natural human-event corpus is committed
+- Human-event transfer scorecard clears a declared threshold
+- Hosted CI is green for a current pushed commit
+- Fresh-clone reproduction has been run outside the working tree
+- Public Hugging Face upload has been validated
+- Independent reviewer or replication packet exists
+- Hosted CI is account-blocked by GitHub billing or spending-limit configuration.
+
+## Symbolic Section Scores
 
 | Section | Score | Misses |
 | --- | ---: | --- |

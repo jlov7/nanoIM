@@ -125,17 +125,9 @@ def audit(root: Path) -> dict[str, Any]:
     checks.append(_check(not forbidden_hits, "no_placeholders", f"hits={forbidden_hits[:20]}"))
 
     release = _read_json(root / "reports/release_verification.json")
-    grade = _read_json(root / "reports/release_grade.json")
     security = _read_json(root / "reports/security_audit.json")
     hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
     checks.append(_check(release.get("status") == "pass", "release_verifier_passes", "release_verification.status"))
-    checks.append(
-        _check(
-            grade.get("ready") is True and float(grade.get("score", 0)) >= 92,
-            "release_grade_ready",
-            f"ready={grade.get('ready')} score={grade.get('score')}/{grade.get('max_score')}",
-        )
-    )
     checks.append(
         _check(
             security.get("status") == "pass",

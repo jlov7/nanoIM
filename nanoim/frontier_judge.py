@@ -14,6 +14,7 @@ from nanoim.repro import DEFAULT_ARTIFACTS, sha256_file
 
 
 ELITE_BAR = 96
+WORLD_CLASS_BAR = 95
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,15 @@ def _runtime_dependency_count(root: Path) -> int:
 
 def _ci_contains(root: Path, phrase: str) -> bool:
     return phrase in _text(root / ".github/workflows/ci.yml")
+
+
+def _optional_json(path: Path) -> dict[str, Any] | None:
+    if not path.exists():
+        return None
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise AssertionError(f"artifact is not a JSON object: {path}")
+    return value
 
 
 def _count_task_families(card: dict[str, Any]) -> int:
@@ -536,6 +546,10 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     verdict = "symbolic-release-gate-passed" if frontier_ready else "not-symbolic-release-ready"
     if frontier_ready and score >= 99:
         verdict = "symbolic-release-gate-passed"
+    scope_text = (
+        "Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; "
+        "not a prediction of any person's reaction."
+    )
 
     recognition_checks = [
         Check(
@@ -608,10 +622,237 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     ]
     human_protocol_score = _section(human_protocol_checks)
 
+    hosted_ci = _optional_json(root / "reports/hosted_ci_status.json")
+    fresh_clone = _optional_json(root / "reports/fresh_clone_reproduction.json")
+    hf_public = _optional_json(root / "reports/huggingface_public_validation.json")
+    bootstrap = _optional_json(root / "reports/bootstrap_confidence_intervals.json")
+    lofo = _optional_json(root / "reports/leave_one_family_out.json")
+    field_oracle = _optional_json(root / "reports/field_oracle_scorecard.json")
+    causal_controls = _optional_json(root / "reports/causal_counterfactual_controls.json")
+    external_transfer = _optional_json(root / "reports/human_event_transfer_scorecard.json")
+    independent_review = _optional_json(root / "reports/independent_review_packet.json")
+    run_log = _text(root / "GOAL_RUN_LOG.md")
+
+    hosted_ci_green = bool(hosted_ci and hosted_ci.get("conclusion") == "success" and hosted_ci.get("head_sha"))
+    fresh_clone_green = bool(fresh_clone and fresh_clone.get("status") == "pass" and fresh_clone.get("head_sha"))
+    hf_public_validated = bool(hf_public and hf_public.get("status") == "pass" and hf_public.get("public_urls"))
+    bootstrap_green = bool(bootstrap and bootstrap.get("status") == "pass")
+    lofo_green = bool(lofo and lofo.get("status") == "pass")
+    field_oracle_green = bool(field_oracle and field_oracle.get("status") == "pass")
+    causal_controls_green = bool(causal_controls and causal_controls.get("status") == "pass")
+    external_transfer_green = bool(external_transfer and external_transfer.get("status") == "pass")
+    independent_review_green = bool(independent_review and independent_review.get("status") == "pass")
+
+    world_class_sections = {
+        "scientific_spine": _section(
+            [
+                Check(
+                    "Formal aliasing theorem is explicit and executable",
+                    6,
+                    _has_all(temporal_note, ("flattening function", "Proposition", "balanced alias"))
+                    and release.get("status") == "pass",
+                    "The formal note and verifier connect the impossibility claim to generated paired examples.",
+                ),
+                Check(
+                    "Related work frames the contribution without pretending novelty is settled",
+                    4,
+                    _has_all(related_work, ("turn-taking", "full-duplex", "temporal", "multimodal")),
+                    "The map positions nanoIM against interaction timing, dialogue, and multimodal systems.",
+                ),
+                Check(
+                    "Claims are falsifiable and scoped",
+                    4,
+                    _has_all(claim_ledger, ("Public Claim", "Reviewer Attack", "Claims Not Made"))
+                    and _has_all(hostile, ("synthetic", "leakage", "baseline", "negative controls")),
+                    "The claim ledger and hostile review make attack surfaces visible.",
+                ),
+            ]
+        ),
+        "empirical_robustness": _section(
+            [
+                Check(
+                    "Multiple model families clear +40pp over transcript oracle",
+                    8,
+                    min(hard_delta, noisy_delta, transformer_delta) >= 0.40,
+                    f"hard={hard_delta:.4f}, noisy={noisy_delta:.4f}, transformer={transformer_delta:.4f}",
+                ),
+                Check(
+                    "Seed sweeps preserve the headline effect",
+                    4,
+                    hard_sweep_taa >= 0.94 and noisy_sweep_taa >= 0.94,
+                    f"hard_sweep={hard_sweep_taa:.4f}, noisy_sweep={noisy_sweep_taa:.4f}",
+                ),
+                Check(
+                    "Bootstrap confidence intervals are committed",
+                    5,
+                    bootstrap_green,
+                    "Required artifact: reports/bootstrap_confidence_intervals.json with pass status.",
+                ),
+                Check(
+                    "Leave-one-family-out generalization is committed",
+                    5,
+                    lofo_green,
+                    "Required artifact: reports/leave_one_family_out.json with pass status.",
+                ),
+            ]
+        ),
+        "anti_shortcut_rigor": _section(
+            [
+                Check(
+                    "Transcript aliasing bound is structurally enforced",
+                    6,
+                    transcript_hard_sep == 0.0
+                    and transcript_noisy_sep == 0.0
+                    and transcript_hard_oracle <= 0.5
+                    and transcript_noisy_oracle <= 0.5,
+                    f"hard_sep={transcript_hard_sep:.4f}, noisy_sep={transcript_noisy_sep:.4f}",
+                ),
+                Check(
+                    "Anti-leakage tests guard forbidden transcript fields",
+                    4,
+                    _has_all(
+                        _text(root / "tests/test_aliasing.py"),
+                        ("pair_id", "task_family", "target_action", "t_ms"),
+                    ),
+                    "Tests name the fields that transcript baselines must not see.",
+                ),
+                Check(
+                    "Field-lookup or symbolic-oracle baseline is implemented",
+                    5,
+                    field_oracle_green,
+                    "Required artifact: reports/field_oracle_scorecard.json with pass status.",
+                ),
+                Check(
+                    "Valid causal counterfactual controls are implemented",
+                    5,
+                    causal_controls_green,
+                    "Required artifact: reports/causal_counterfactual_controls.json with pass status.",
+                ),
+            ]
+        ),
+        "external_validity": _section(
+            [
+                Check(
+                    "Consented natural human-event corpus is committed",
+                    8,
+                    natural_event_corpus_present,
+                    "External validity requires real event logs collected under the documented protocol.",
+                ),
+                Check(
+                    "Human-event transfer scorecard clears a declared threshold",
+                    4,
+                    external_transfer_green,
+                    "Required artifact: reports/human_event_transfer_scorecard.json with pass status.",
+                ),
+                Check(
+                    "Human-event protocol is audit-ready before collection",
+                    2,
+                    human_protocol_score.score == human_protocol_score.max_score,
+                    "Consent, redaction, withdrawal, and schema requirements are already specified.",
+                ),
+            ]
+        ),
+        "independent_reproducibility": _section(
+            [
+                Check(
+                    "Local release/test/security gates are green",
+                    5,
+                    release_grade.get("ready") is True
+                    and public_audit.get("status") == "pass"
+                    and security_audit.get("status") == "pass",
+                    f"release_grade={release_grade.get('score')}/{release_grade.get('max_score')}",
+                ),
+                Check(
+                    "Hosted CI is green for a current pushed commit",
+                    5,
+                    hosted_ci_green,
+                    "Required artifact: reports/hosted_ci_status.json with conclusion=success and head_sha.",
+                ),
+                Check(
+                    "Fresh-clone reproduction has been run outside the working tree",
+                    4,
+                    fresh_clone_green,
+                    "Required artifact: reports/fresh_clone_reproduction.json with pass status and head_sha.",
+                ),
+                Check(
+                    "Public Hugging Face upload has been validated",
+                    4,
+                    hf_public_validated,
+                    "Required artifact: reports/huggingface_public_validation.json with public_urls and pass status.",
+                ),
+            ]
+        ),
+        "reviewer_credibility": _section(
+            [
+                Check(
+                    "Hostile review and author response are substantive",
+                    3,
+                    _has_all(hostile, ("synthetic", "leakage", "baseline", "pilot"))
+                    and _has_all(author_response, ("Accepted", "Fixed", "limitation", "evidence")),
+                    "The repo includes criticism and response, not only launch prose.",
+                ),
+                Check(
+                    "Public materials reject unsupported prestige claims",
+                    2,
+                    _has_all(claim_ledger, ("Claims Not Made", "natural audio/video understanding"))
+                    and "not a prediction of any person's reaction" in scope_text,
+                    "The judge and claim ledger distinguish evidence from recognition predictions.",
+                ),
+                Check(
+                    "Independent reviewer or replication packet exists",
+                    3,
+                    independent_review_green,
+                    "Required artifact: reports/independent_review_packet.json with pass status.",
+                ),
+                Check(
+                    "Visual proof gallery is inspectable",
+                    2,
+                    (root / "reports/timeline_gallery.html").exists()
+                    and (root / "reports/timeline_gallery.html").stat().st_size > 4096,
+                    "The gallery lets reviewers inspect same-transcript, different-timing pairs.",
+                ),
+            ]
+        ),
+        "minimal_engineering_taste": _section(
+            [
+                Check(
+                    "The implementation remains small and from-scratch",
+                    2,
+                    _runtime_dependency_count(root) <= 3
+                    and _has_all(pyproject_text, ("[project.scripts]", "torch")),
+                    f"runtime_dependencies={_runtime_dependency_count(root)}",
+                ),
+            ]
+        ),
+    }
+    world_class_score = sum(section.score for section in world_class_sections.values())
+    world_class_max_score = sum(section.max_score for section in world_class_sections.values())
+    true_100_definition = [
+        "A formal temporal-aliasing claim tied to executable balanced-pair contracts and anti-leakage tests.",
+        "Strong micro-turn results across model families, seeds, confidence intervals, leave-one-family-out splits, and non-straw transcript/symbolic baselines.",
+        "Counterfactual controls that prove the result depends on timing and stream structure rather than direct symbolic shortcuts.",
+        "A consented natural human-event corpus and a separate transfer scorecard, or an explicitly labeled negative result if transfer fails.",
+        "Fresh-clone reproduction, hosted CI green on the published commit, release bundle checksums, and public Hugging Face validation.",
+        "Public writing that makes the claim legible without implying unsupported frontier-model, natural audio/video, or personal-recognition guarantees.",
+    ]
+    world_class_blockers = [
+        check.label
+        for section in world_class_sections.values()
+        for check in section.checks
+        if not check.passed
+    ]
+    if "spending limit" in run_log.lower() or "billing" in run_log.lower():
+        world_class_blockers.append("Hosted CI is account-blocked by GitHub billing or spending-limit configuration.")
+    world_class_ready = world_class_score >= WORLD_CLASS_BAR and not world_class_blockers
+    world_class_verdict = "world-class-ready" if world_class_ready else "not-world-class-ready"
+
     return {
         "frontier_ready": frontier_ready,
         "score": round(score, 2),
         "max_score": max_score,
+        "symbolic_release_ready": frontier_ready,
+        "symbolic_release_score": round(score, 2),
+        "symbolic_release_max_score": max_score,
         "recognition_ready": recognition.score == recognition.max_score,
         "recognition_score": round(recognition.score, 2),
         "recognition_max_score": recognition.max_score,
@@ -621,8 +862,36 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "external_validity": external_validity,
         "elite_bar": elite_bar,
         "verdict": verdict,
-        "scope": "Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.",
+        "scope": scope_text,
         "hard_blockers": hard_blockers,
+        "world_class_ready": world_class_ready,
+        "world_class_score": round(world_class_score, 2),
+        "world_class_max_score": world_class_max_score,
+        "world_class_bar": WORLD_CLASS_BAR,
+        "world_class_verdict": world_class_verdict,
+        "world_class_scope": (
+            "Strict frontier-lab scrutiny sidecar. This is the score for the user's aspirational "
+            "world-class bar, not the scoped symbolic-release gate."
+        ),
+        "world_class_blockers": world_class_blockers,
+        "true_100_definition": true_100_definition,
+        "world_class_sections": {
+            name: {
+                "score": round(section.score, 2),
+                "max_score": section.max_score,
+                "misses": [check.label for check in section.checks if not check.passed],
+                "checks": [
+                    {
+                        "label": check.label,
+                        "points": check.points,
+                        "pass": check.passed,
+                        "evidence": check.evidence,
+                    }
+                    for check in section.checks
+                ],
+            }
+            for name, section in world_class_sections.items()
+        },
         "sections": {
             name: {
                 "score": round(section.score, 2),
@@ -681,25 +950,56 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
 
 def write_markdown(result: dict[str, Any], path: Path) -> None:
     lines = [
-        "# Symbolic Release Judgement",
+        "# Symbolic Release and World-Class Judgement",
         "",
-        f"Verdict: `{result['verdict']}`",
-        f"Score: `{result['score']}/{result['max_score']}`",
+        f"Symbolic verdict: `{result['verdict']}`",
+        f"Symbolic score: `{result['score']}/{result['max_score']}`",
+        f"World-class verdict: `{result['world_class_verdict']}`",
+        f"World-class score: `{result['world_class_score']}/{result['world_class_max_score']}`",
         f"Recognition readiness: `{result['recognition_score']}/{result['recognition_max_score']}`",
         f"Human event protocol: `{result['human_event_protocol_score']}/{result['human_event_protocol_max_score']}`",
         f"External validity sidecar: `{result['external_validity']['score']}/{result['external_validity']['max_score']}`",
-        f"Elite bar: `{result['elite_bar']}`",
-        f"Frontier ready: `{str(result['frontier_ready']).lower()}`",
+        f"Symbolic elite bar: `{result['elite_bar']}`",
+        f"World-class bar: `{result['world_class_bar']}`",
+        f"Symbolic release ready: `{str(result['frontier_ready']).lower()}`",
+        f"World-class ready: `{str(result['world_class_ready']).lower()}`",
         f"Recognition ready: `{str(result['recognition_ready']).lower()}`",
         f"Human event protocol ready: `{str(result['human_event_protocol_ready']).lower()}`",
         "",
         result["scope"],
         "",
-        "## Section Scores",
+        result["world_class_scope"],
         "",
-        "| Section | Score | Misses |",
-        "| --- | ---: | --- |",
+        "## True 100/100 Definition",
+        "",
     ]
+    lines.extend(f"- {criterion}" for criterion in result["true_100_definition"])
+    lines.extend(
+        [
+            "",
+            "## World-Class Frontier-Lab Readiness",
+            "",
+            "| Section | Score | Misses |",
+            "| --- | ---: | --- |",
+        ]
+    )
+    for name, section in result["world_class_sections"].items():
+        misses = ", ".join(section["misses"]) if section["misses"] else "none"
+        lines.append(f"| `{name}` | `{section['score']}/{section['max_score']}` | {misses} |")
+    lines.extend(["", "## World-Class Blockers", ""])
+    if result["world_class_blockers"]:
+        lines.extend(f"- {blocker}" for blocker in result["world_class_blockers"])
+    else:
+        lines.append("- none")
+    lines.extend(
+        [
+            "",
+            "## Symbolic Section Scores",
+            "",
+            "| Section | Score | Misses |",
+            "| --- | ---: | --- |",
+        ]
+    )
     for name, section in result["sections"].items():
         misses = ", ".join(section["misses"]) if section["misses"] else "none"
         lines.append(f"| `{name}` | `{section['score']}/{section['max_score']}` | {misses} |")
