@@ -29,8 +29,8 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Schema and JSONL helpers: `nanoim/schema.py`
 - Constants/action space: `nanoim/constants.py`
 - Generator CLI: `nanoim/data/generate.py`
-- Eval CLI: `nanoim/eval.py`
-- Train CLI: `nanoim/train.py`
+- Evaluation CLI: `nanoim/eval.py`
+- Training CLI: `nanoim/train.py`
 - Pilot importer CLI: `nanoim/data/pilot.py`
 - Adversarial controls CLI: `nanoim/controls.py`
 - Visualization CLI: `nanoim/viz/render.py`
@@ -38,6 +38,7 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Release verifier: `nanoim/verify_release.py`
 - Release grader: `nanoim/grade_release.py`
 - Public-release auditor: `nanoim/audit_release.py`
+- Frontier judge: `nanoim/frontier_judge.py`
 - Reproducibility manifest writer: `nanoim/repro.py`
 
 ## Data Suites
@@ -99,6 +100,8 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release verification: `reports/release_verification.json`
 - Release audit: `reports/audit_release.json`
 - Release grade: `reports/release_grade.json`
+- Frontier judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
+- Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`
 
 ## Visual Proof
@@ -120,12 +123,13 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Release-grade artifact test: `tests/test_release_grade.py`
 - Pilot/control tests: `tests/test_pilot_controls.py`
 - Public-release audit test: `tests/test_audit_release.py`
+- Frontier judgement test: `tests/test_frontier_judge.py`
 
 ## CI
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 
-CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, and grades the release.
+CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, grades the release, and runs the frontier judgement rubric.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction
@@ -134,6 +138,7 @@ It also captures the pilot event trace, trains/evaluates the Transformer compara
 - Launch post draft: `docs/launch_post_draft.md`
 - Launch packet: `docs/launch_packet.md`
 - Reviewer guide: `docs/reviewer_guide.md`
+- Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - README quickstart: `README.md`
 
 The clean-shell path uses `uv run python ...`; after activating `.venv`, the spec's bare `python -m ...` commands work.

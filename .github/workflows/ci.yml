@@ -76,3 +76,5 @@ jobs:
         run: uv run python -m nanoim.repro --out reports/reproducibility.json
       - name: Grade release evidence
         run: uv run python -m nanoim.grade_release --out reports/release_grade.json
+      - name: Judge frontier readiness
+        run: uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md

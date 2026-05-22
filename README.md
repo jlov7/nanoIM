@@ -7,7 +7,7 @@ nanoIM is a tiny, from-scratch interaction-model lab for studying temporal alias
 ## Current Status
 
 nanoIM is public-release ready within its declared scope: a controlled symbolic lab for the representation bottleneck, not a natural audio/video benchmark. The release gate in `reports/release_verification.json` asserts the alias contracts, transcript baseline ceiling, score thresholds, Transformer comparator, pilot importer contract, critical-turn shortcut audit, adversarial controls, noisy timing-ablation drop, multi-seed sweeps, and timeline artifact.
-The public artifact audit in `reports/audit_release.json` checks license/citation/cards/schema/reviewer docs and placeholder-free release surfaces. The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`.
+The public artifact audit in `reports/audit_release.json` checks license/citation/cards/schema/reviewer docs and placeholder-free release surfaces. The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`. The harsher frontier judgement in `reports/frontier_judgement.json` reports `frontier_ready=true`, `99/100`, scoring the artifact against an elite-review rubric rather than just the release contract.
 
 Held-out `test` split, hard suite:
 
@@ -95,6 +95,8 @@ Artifacts:
 - `reports/release_verification.json`
 - `reports/audit_release.json`
 - `reports/release_grade.json`
+- `reports/frontier_judgement.json`
+- `reports/frontier_judgement.md`
 - `reports/reproducibility.json`
 - `reports/scorecard.md`
 - `reports/failure_report.md`
@@ -177,6 +179,7 @@ uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
 
 The command accepts JSON or JSONL trace files. JSONL may contain one example per line; examples are paired by `pair_id`.

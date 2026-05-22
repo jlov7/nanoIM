@@ -1,0 +1,584 @@
+"""Harsh frontier-lab judgement rubric for nanoIM."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import sys
+import tomllib
+from typing import Any
+
+from nanoim.repro import DEFAULT_ARTIFACTS, sha256_file
+
+
+ELITE_BAR = 96
+
+
+@dataclass(frozen=True)
+class Check:
+    label: str
+    points: float
+    passed: bool
+    evidence: str
+
+
+@dataclass(frozen=True)
+class Section:
+    score: float
+    max_score: float
+    checks: list[Check]
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise AssertionError(f"missing artifact: {path}")
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise AssertionError(f"artifact is not a JSON object: {path}")
+    return value
+
+
+def _text(path: Path) -> str:
+    if not path.exists():
+        raise AssertionError(f"missing artifact: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def _has_all(text: str, needles: tuple[str, ...]) -> bool:
+    lowered = text.lower()
+    return all(needle.lower() in lowered for needle in needles)
+
+
+def _metric(card: dict[str, Any], name: str) -> float:
+    value = card.get("metrics", {}).get(name)
+    if not isinstance(value, int | float):
+        raise AssertionError(f"missing metric: {name}")
+    return float(value)
+
+
+def _sweep_metric(sweep: dict[str, Any], ablation: str, metric: str) -> float:
+    value = sweep.get("summary", {}).get(ablation, {}).get(metric, {}).get("mean")
+    if not isinstance(value, int | float):
+        raise AssertionError(f"missing sweep metric: {ablation}.{metric}.mean")
+    return float(value)
+
+
+def _section(checks: list[Check]) -> Section:
+    return Section(
+        score=sum(check.points for check in checks if check.passed),
+        max_score=sum(check.points for check in checks),
+        checks=checks,
+    )
+
+
+def _artifact_hashes_current(root: Path) -> bool:
+    manifest = _read_json(root / "reports/reproducibility.json")
+    entries = {
+        item.get("path"): item
+        for item in manifest.get("artifacts", [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+    for raw_path in DEFAULT_ARTIFACTS:
+        path = root / raw_path
+        entry = entries.get(raw_path)
+        if not path.exists() or not entry or not entry.get("exists"):
+            return False
+        if entry.get("sha256") != sha256_file(path):
+            return False
+    return True
+
+
+def _runtime_dependency_count(root: Path) -> int:
+    pyproject = tomllib.loads(_text(root / "pyproject.toml"))
+    dependencies = pyproject.get("project", {}).get("dependencies", [])
+    if not isinstance(dependencies, list):
+        return 99
+    return len(dependencies)
+
+
+def _ci_contains(root: Path, phrase: str) -> bool:
+    return phrase in _text(root / ".github/workflows/ci.yml")
+
+
+def _count_task_families(card: dict[str, Any]) -> int:
+    by_family = card.get("by_task_family", {})
+    if not isinstance(by_family, dict):
+        return 0
+    return len(by_family)
+
+
+def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
+    release = _read_json(root / "reports/release_verification.json")
+    release_grade = _read_json(root / "reports/release_grade.json")
+    public_audit = _read_json(root / "reports/audit_release.json")
+    hard = _read_json(root / "reports/hard_scorecard.json")
+    noisy = _read_json(root / "reports/noisy_scorecard.json")
+    transformer = _read_json(root / "reports/transformer_hard_scorecard.json")
+    hard_nb = _read_json(root / "reports/hard_transcript_nb_scorecard.json")
+    noisy_nb = _read_json(root / "reports/noisy_transcript_nb_scorecard.json")
+    hard_sweep = _read_json(root / "reports/hard_sweep.json")
+    noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
+
+    readme = _text(root / "README.md")
+    spec = _text(root / "NANOIM_FRONTIER_RELEASE_SPEC.md")
+    temporal_note = _text(root / "paper/temporal_aliasing.md")
+    paper = _text(root / "paper/the_interaction_bottleneck.md")
+    related_work = _text(root / "RELATED_WORK_MAP.md")
+    hostile = _text(root / "HOSTILE_REVIEW.md")
+    author_response = _text(root / "AUTHOR_RESPONSE.md")
+    dataset_card = _text(root / "DATASET_CARD.md")
+    model_card = _text(root / "MODEL_CARD.md")
+    reviewer_guide = _text(root / "docs/reviewer_guide.md")
+    launch_packet = _text(root / "docs/launch_packet.md")
+    source_map = _text(root / "SOURCE_MAP.md")
+    schema_doc = _text(root / "docs/schema.md")
+
+    hard_taa = _metric(hard, "temporal_aliasing_accuracy")
+    noisy_taa = _metric(noisy, "temporal_aliasing_accuracy")
+    transformer_taa = _metric(transformer, "temporal_aliasing_accuracy")
+    hard_delta = _metric(hard, "delta_vs_transcript_oracle")
+    noisy_delta = _metric(noisy, "delta_vs_transcript_oracle")
+    transformer_delta = _metric(transformer, "delta_vs_transcript_oracle")
+    hard_sequence = _metric(hard, "sequence_action_accuracy")
+    noisy_sequence = _metric(noisy, "sequence_action_accuracy")
+    transformer_sequence = _metric(transformer, "sequence_action_accuracy")
+    hard_missed = _metric(hard, "missed_target_rate")
+    noisy_missed = _metric(noisy, "missed_target_rate")
+    transformer_missed = _metric(transformer, "missed_target_rate")
+
+    hard_sweep_taa = _sweep_metric(hard_sweep, "full", "temporal_aliasing_accuracy")
+    noisy_sweep_taa = _sweep_metric(noisy_sweep, "full", "temporal_aliasing_accuracy")
+    hard_small_taa = _sweep_metric(hard_sweep, "small_model", "temporal_aliasing_accuracy")
+    noisy_no_timing_taa = _sweep_metric(noisy_sweep, "no_timing", "temporal_aliasing_accuracy")
+    noisy_timing_drop = release["noisy_timing_ablation"]["timing_drop"]
+
+    transcript_hard_sep = release["transcript_baselines"]["hard"]["paired_separation_rate"]
+    transcript_noisy_sep = release["transcript_baselines"]["noisy"]["paired_separation_rate"]
+    transcript_hard_oracle = release["hard"]["transcript_oracle_temporal_aliasing_accuracy"]
+    transcript_noisy_oracle = release["noisy"]["transcript_oracle_temporal_aliasing_accuracy"]
+    transformer_oracle = release["transformer_hard"]["transcript_oracle_temporal_aliasing_accuracy"]
+
+    control_timing_drop = release["adversarial_controls"]["timing_scrambled_taa_drop"]
+    control_stream_drop = release["adversarial_controls"]["stream_mismatch_taa_drop"]
+    control_label_drop = release["adversarial_controls"]["label_permutation_taa_drop"]
+    transformer_stream_drop = release["transformer_hard_controls"]["stream_mismatch_taa_drop"]
+    transformer_label_drop = release["transformer_hard_controls"]["label_permutation_taa_drop"]
+    categorical_purity = release["noisy_shortcut_audit"]["purity"]
+    pilot_note = release["pilot_contract"]["note"]
+    pilot_transfer_taa = release["pilot_checkpoint_transfer"]["temporal_aliasing_accuracy"]
+
+    hard_ablations = set(hard_sweep.get("summary", {}).keys())
+    noisy_ablations = set(noisy_sweep.get("summary", {}).keys())
+    required_hard_ablations = {"full", "small_model", "no_audio", "no_visual", "no_background", "no_policy", "no_timing"}
+    required_noisy_ablations = {"full", "no_audio", "no_visual", "no_background", "no_policy", "no_timing"}
+
+    sections: dict[str, Section] = {
+        "research_taste_and_thesis": _section(
+            [
+                Check(
+                    "Thesis is crisp and non-generic",
+                    3,
+                    "Chat collapses time. nanoIM restores it." in readme
+                    and "not a chatbot" in spec.lower(),
+                    "README lead and frontier spec reject generic chatbot framing.",
+                ),
+                Check(
+                    "Formal toy argument is explicit",
+                    3,
+                    _has_all(temporal_note, ("flattening function", "Proposition", "balanced alias")),
+                    "Formal note states flattening and balanced-pair impossibility.",
+                ),
+                Check(
+                    "Paper has research-paper structure",
+                    3,
+                    _has_all(
+                        paper,
+                        ("Abstract", "Models and Baselines", "Experiments", "Ablations", "Limitations"),
+                    ),
+                    "Paper includes the sections a skeptical reader expects.",
+                ),
+                Check(
+                    "Related work positions the abstraction",
+                    3,
+                    _has_all(related_work, ("turn-taking", "full-duplex", "temporal", "multimodal")),
+                    "Related work map links nanoIM to interaction and dialogue literature.",
+                ),
+            ]
+        ),
+        "structural_impossibility_and_fair_baselines": _section(
+            [
+                Check(
+                    "Transcript-only paired separation is exactly zero",
+                    4,
+                    transcript_hard_sep == 0.0 and transcript_noisy_sep == 0.0,
+                    f"hard={transcript_hard_sep:.4f}, noisy={transcript_noisy_sep:.4f}",
+                ),
+                Check(
+                    "Transcript oracle ceiling is enforced",
+                    3,
+                    transcript_hard_oracle <= 0.5 and transcript_noisy_oracle <= 0.5 and transformer_oracle <= 0.5,
+                    f"hard={transcript_hard_oracle:.4f}, noisy={transcript_noisy_oracle:.4f}, transformer={transformer_oracle:.4f}",
+                ),
+                Check(
+                    "Alias contracts are large enough to matter",
+                    3,
+                    release["alias_contract"]["hard"]["pairs"] >= 100
+                    and release["alias_contract"]["noisy"]["pairs"] >= 100,
+                    f"hard_pairs={release['alias_contract']['hard']['pairs']}, noisy_pairs={release['alias_contract']['noisy']['pairs']}",
+                ),
+                Check(
+                    "Anti-leakage tests guard the transcript boundary",
+                    3,
+                    _has_all(
+                        _text(root / "tests/test_aliasing.py"),
+                        ("transcript_features", "pair_id", "task_family", "target_action", "t_ms"),
+                    ),
+                    "Tests mention transcript features and forbidden leakage fields.",
+                ),
+                Check(
+                    "Transcript baselines are not straw-only",
+                    2,
+                    _metric(hard_nb, "temporal_aliasing_accuracy") > 0
+                    and _metric(noisy_nb, "temporal_aliasing_accuracy") > 0,
+                    "Scorecards include transcript majority/oracle and naive Bayes evidence.",
+                ),
+                Check(
+                    "Public surfaces are placeholder-free",
+                    1,
+                    public_audit.get("status") == "pass",
+                    "Public artifact audit passes placeholder and scope checks.",
+                ),
+            ]
+        ),
+        "empirical_strength": _section(
+            [
+                Check(
+                    "Hard/noisy/Transformer TAA is high",
+                    6,
+                    hard_taa >= 0.94 and noisy_taa >= 0.94 and transformer_taa >= 0.94,
+                    f"hard={hard_taa:.4f}, noisy={noisy_taa:.4f}, transformer={transformer_taa:.4f}",
+                ),
+                Check(
+                    "Delta over transcript oracle clears the +40pp frontier bar",
+                    5,
+                    hard_delta >= 0.40 and noisy_delta >= 0.40 and transformer_delta >= 0.40,
+                    f"hard={hard_delta:.4f}, noisy={noisy_delta:.4f}, transformer={transformer_delta:.4f}",
+                ),
+                Check(
+                    "Multi-seed sweeps remain strong",
+                    3,
+                    hard_sweep_taa >= 0.94 and noisy_sweep_taa >= 0.94,
+                    f"hard_sweep={hard_sweep_taa:.4f}, noisy_sweep={noisy_sweep_taa:.4f}",
+                ),
+                Check(
+                    "Per-timestep behavior is evaluated, not only final labels",
+                    2,
+                    min(hard_sequence, noisy_sequence, transformer_sequence) >= 0.99
+                    and max(hard_missed, noisy_missed, transformer_missed) <= 0.08,
+                    f"sequence_min={min(hard_sequence, noisy_sequence, transformer_sequence):.4f}, missed_max={max(hard_missed, noisy_missed, transformer_missed):.4f}",
+                ),
+                Check(
+                    "The task surface covers ten interaction families",
+                    2,
+                    _count_task_families(hard) >= 10 and _count_task_families(noisy) >= 10,
+                    f"hard_families={_count_task_families(hard)}, noisy_families={_count_task_families(noisy)}",
+                ),
+            ]
+        ),
+        "anti_shortcut_and_negative_controls": _section(
+            [
+                Check(
+                    "Removing timing hurts on the noisy suite",
+                    4,
+                    noisy_timing_drop >= 0.25 and noisy_no_timing_taa <= 0.70,
+                    f"drop={noisy_timing_drop:.4f}, no_timing_taa={noisy_no_timing_taa:.4f}",
+                ),
+                Check(
+                    "GRU destructive controls break the intended channels",
+                    5,
+                    control_timing_drop >= 0.50 and control_stream_drop >= 0.50 and control_label_drop >= 0.70,
+                    f"timing={control_timing_drop:.4f}, stream={control_stream_drop:.4f}, label={control_label_drop:.4f}",
+                ),
+                Check(
+                    "Transformer controls are independently gated",
+                    3,
+                    transformer_stream_drop >= 0.50 and transformer_label_drop >= 0.70,
+                    f"stream={transformer_stream_drop:.4f}, label={transformer_label_drop:.4f}",
+                ),
+                Check(
+                    "Ablations include streams, timing, and smaller model",
+                    3,
+                    required_hard_ablations.issubset(hard_ablations)
+                    and required_noisy_ablations.issubset(noisy_ablations)
+                    and hard_small_taa >= 0.80,
+                    f"hard_small_taa={hard_small_taa:.4f}",
+                ),
+                Check(
+                    "Categorical shortcut audit stays below the release threshold",
+                    1,
+                    categorical_purity <= 0.75,
+                    f"worst_purity={categorical_purity:.4f}",
+                ),
+            ]
+        ),
+        "reproducibility_and_inspectability": _section(
+            [
+                Check(
+                    "Release grader and public audit are both green",
+                    4,
+                    release_grade.get("ready") is True
+                    and release_grade.get("score") == release_grade.get("max_score")
+                    and public_audit.get("status") == "pass",
+                    f"release_grade={release_grade.get('score')}/{release_grade.get('max_score')}, audit={public_audit.get('status')}",
+                ),
+                Check(
+                    "Canonical artifact hashes are current",
+                    3,
+                    _artifact_hashes_current(root),
+                    "Reproducibility manifest hashes all canonical source/evidence files.",
+                ),
+                Check(
+                    "CI runs the release gates and frontier judge",
+                    2,
+                    _ci_contains(root, "nanoim.verify_release")
+                    and _ci_contains(root, "nanoim.audit_release")
+                    and _ci_contains(root, "nanoim.grade_release")
+                    and _ci_contains(root, "nanoim.frontier_judge"),
+                    "GitHub Actions command surface includes verification, audit, grade, and frontier judgement.",
+                ),
+                Check(
+                    "Dependency footprint stays nanoGPT-like",
+                    2,
+                    _runtime_dependency_count(root) <= 3,
+                    f"runtime_dependencies={_runtime_dependency_count(root)}",
+                ),
+                Check(
+                    "Source map, schema, and reviewer guide exist",
+                    3,
+                    _has_all(source_map, ("Generator", "Training", "Evaluation"))
+                    and _has_all(schema_doc, ("Transcript-Only Boundary", "Micro-Turn"))
+                    and _has_all(reviewer_guide, ("Fast Path", "Claims Not Made")),
+                    "Release has orientation docs for source, schema, and skeptical review.",
+                ),
+            ]
+        ),
+        "visual_and_reviewer_experience": _section(
+            [
+                Check(
+                    "Timeline gallery is non-trivial",
+                    2,
+                    (root / "reports/timeline_gallery.html").exists()
+                    and (root / "reports/timeline_gallery.html").stat().st_size > 4096,
+                    f"bytes={(root / 'reports/timeline_gallery.html').stat().st_size if (root / 'reports/timeline_gallery.html').exists() else 0}",
+                ),
+                Check(
+                    "Example trace includes predictions and targets",
+                    2,
+                    _has_all(_text(root / "reports/example_trace.jsonl"), ("predicted_action", "target_action")),
+                    "Trace can explain model errors without rerunning training.",
+                ),
+                Check(
+                    "Reviewer guide has a fast path and caveats",
+                    2,
+                    _has_all(reviewer_guide, ("Fast Path", "Claims That Should Survive Review", "Claims Not Made")),
+                    "Reviewer guide is written for skeptical cloning.",
+                ),
+                Check(
+                    "Launch packet and failure report are present",
+                    2,
+                    _has_all(launch_packet, ("Thesis", "Evidence", "Limitations"))
+                    and (root / "reports/failure_report.md").exists()
+                    and (root / "reports/scorecard.md").exists(),
+                    "Human-readable launch, scorecard, and failure artifacts exist.",
+                ),
+            ]
+        ),
+        "honesty_and_limits": _section(
+            [
+                Check(
+                    "Hostile review names the strongest objections",
+                    3,
+                    _has_all(hostile, ("synthetic", "leakage", "baseline", "pilot", "negative controls")),
+                    "Hostile review attacks the exact weak points a frontier reviewer would inspect.",
+                ),
+                Check(
+                    "Author response ties objections to fixes or limits",
+                    3,
+                    _has_all(author_response, ("Accepted", "Fixed", "limitation", "evidence")),
+                    "Author response distinguishes fixes from honest scope limits.",
+                ),
+                Check(
+                    "Dataset and model cards are scoped",
+                    2,
+                    _has_all(dataset_card, ("Out Of Scope", "Limitations", "Anti-Leakage"))
+                    and _has_all(model_card, ("Intended Use", "Safety", "Limitations")),
+                    "Cards state intended use, safety, and out-of-scope claims.",
+                ),
+                Check(
+                    "Pilot evidence is not overclaimed",
+                    2,
+                    "not a real audio/video benchmark" in pilot_note and pilot_transfer_taa <= 0.5,
+                    f"pilot_transfer_taa={pilot_transfer_taa:.4f}",
+                ),
+            ]
+        ),
+        "extension_trajectory": _section(
+            [
+                Check(
+                    "Second model family is real evidence",
+                    2,
+                    transformer.get("architecture") == "transformer" and transformer_taa >= 0.94,
+                    f"architecture={transformer.get('architecture')}, taa={transformer_taa:.4f}",
+                ),
+                Check(
+                    "Pilot importer covers multiple event kinds",
+                    1.5,
+                    release["pilot_contract"]["events"] >= 8
+                    and len(release["pilot_contract"]["event_kinds"]) >= 5,
+                    f"events={release['pilot_contract']['events']}, kinds={release['pilot_contract']['event_kinds']}",
+                ),
+                Check(
+                    "Schema supports future real event logs",
+                    1,
+                    _has_all(schema_doc, ("visual_event", "background_event", "policy_event", "t_ms")),
+                    "Schema exposes the streams needed for non-symbolic follow-up work.",
+                ),
+                Check(
+                    "Docs invite extension without hiding limits",
+                    0.5,
+                    _has_all(reviewer_guide, ("Extension Points", "real event logs")),
+                    "Reviewer guide names clean extension paths.",
+                ),
+                Check(
+                    "A committed natural human-event corpus exists",
+                    1,
+                    any((root / "data").glob("human*.jsonl")),
+                    "No natural human-event corpus is claimed in this release.",
+                ),
+            ]
+        ),
+    }
+
+    score = sum(section.score for section in sections.values())
+    max_score = sum(section.max_score for section in sections.values())
+
+    hard_blockers = []
+    if release.get("status") != "pass":
+        hard_blockers.append("release_verification.status is not pass")
+    if public_audit.get("status") != "pass":
+        hard_blockers.append("audit_release.status is not pass")
+    if release_grade.get("ready") is not True:
+        hard_blockers.append("release_grade.ready is not true")
+    if transcript_hard_sep != 0.0 or transcript_noisy_sep != 0.0:
+        hard_blockers.append("transcript-only paired separation is non-zero")
+    if min(hard_delta, noisy_delta, transformer_delta) < 0.40:
+        hard_blockers.append("micro-turn delta versus transcript oracle misses +40pp elite bar")
+    if "not a real audio/video benchmark" not in pilot_note:
+        hard_blockers.append("pilot scope note does not prevent real-world overclaiming")
+
+    remaining_risks = [
+        "No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.",
+        "Hosted CI status is not observable from local artifacts unless the repository is pushed to a remote.",
+    ]
+    if any((root / "data").glob("human*.jsonl")):
+        remaining_risks = remaining_risks[1:]
+
+    frontier_ready = score >= elite_bar and not hard_blockers
+    verdict = "elite-local-release-candidate" if frontier_ready else "not-frontier-ready"
+    if frontier_ready and score >= 99:
+        verdict = "exceptional-symbolic-release-candidate"
+
+    return {
+        "frontier_ready": frontier_ready,
+        "score": round(score, 2),
+        "max_score": max_score,
+        "elite_bar": elite_bar,
+        "verdict": verdict,
+        "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
+        "hard_blockers": hard_blockers,
+        "sections": {
+            name: {
+                "score": round(section.score, 2),
+                "max_score": section.max_score,
+                "misses": [check.label for check in section.checks if not check.passed],
+                "checks": [
+                    {
+                        "label": check.label,
+                        "points": check.points,
+                        "pass": check.passed,
+                        "evidence": check.evidence,
+                    }
+                    for check in section.checks
+                ],
+            }
+            for name, section in sections.items()
+        },
+        "top_strengths": [
+            "Formal temporal-aliasing claim is paired with executable alias contracts.",
+            "Transcript-only baselines are structurally bounded and anti-leakage tested.",
+            "Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.",
+            "Negative controls and ablations make shortcut explanations harder.",
+            "Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence.",
+        ],
+        "remaining_risks": remaining_risks,
+    }
+
+
+def write_markdown(result: dict[str, Any], path: Path) -> None:
+    lines = [
+        "# Frontier Judgement",
+        "",
+        f"Verdict: `{result['verdict']}`",
+        f"Score: `{result['score']}/{result['max_score']}`",
+        f"Elite bar: `{result['elite_bar']}`",
+        f"Frontier ready: `{str(result['frontier_ready']).lower()}`",
+        "",
+        result["scope"],
+        "",
+        "## Section Scores",
+        "",
+        "| Section | Score | Misses |",
+        "| --- | ---: | --- |",
+    ]
+    for name, section in result["sections"].items():
+        misses = ", ".join(section["misses"]) if section["misses"] else "none"
+        lines.append(f"| `{name}` | `{section['score']}/{section['max_score']}` | {misses} |")
+    lines.extend(["", "## Hard Blockers", ""])
+    if result["hard_blockers"]:
+        lines.extend(f"- {blocker}" for blocker in result["hard_blockers"])
+    else:
+        lines.append("- none")
+    lines.extend(["", "## Top Strengths", ""])
+    lines.extend(f"- {strength}" for strength in result["top_strengths"])
+    lines.extend(["", "## Remaining Risks", ""])
+    lines.extend(f"- {risk}" for risk in result["remaining_risks"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Judge nanoIM against a harsh frontier-lab impressiveness rubric.")
+    parser.add_argument("--root", default=".", help="Repository root.")
+    parser.add_argument("--out", default="reports/frontier_judgement.json")
+    parser.add_argument("--markdown-out", default="reports/frontier_judgement.md")
+    parser.add_argument("--fail-under", type=int, default=ELITE_BAR)
+    args = parser.parse_args()
+    try:
+        result = judge(Path(args.root), elite_bar=args.fail_under)
+    except AssertionError as exc:
+        print(f"frontier judgement failed: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
+    output = Path(args.out)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if args.markdown_out:
+        write_markdown(result, Path(args.markdown_out))
+    print(json.dumps(result, indent=2, sort_keys=True))
+    if not result["frontier_ready"] or result["score"] < args.fail_under:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

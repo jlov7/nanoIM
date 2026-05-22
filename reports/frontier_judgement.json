@@ -1,0 +1,308 @@
+{
+  "elite_bar": 96,
+  "frontier_ready": true,
+  "hard_blockers": [],
+  "max_score": 100.0,
+  "remaining_risks": [
+    "No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.",
+    "Hosted CI status is not observable from local artifacts unless the repository is pushed to a remote."
+  ],
+  "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
+  "score": 99.0,
+  "sections": {
+    "anti_shortcut_and_negative_controls": {
+      "checks": [
+        {
+          "evidence": "drop=0.2958, no_timing_taa=0.6500",
+          "label": "Removing timing hurts on the noisy suite",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "timing=0.5625, stream=0.6250, label=0.7494",
+          "label": "GRU destructive controls break the intended channels",
+          "pass": true,
+          "points": 5
+        },
+        {
+          "evidence": "stream=0.6417, label=0.7673",
+          "label": "Transformer controls are independently gated",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "hard_small_taa=0.9500",
+          "label": "Ablations include streams, timing, and smaller model",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "worst_purity=0.6667",
+          "label": "Categorical shortcut audit stays below the release threshold",
+          "pass": true,
+          "points": 1
+        }
+      ],
+      "max_score": 16,
+      "misses": [],
+      "score": 16
+    },
+    "empirical_strength": {
+      "checks": [
+        {
+          "evidence": "hard=0.9500, noisy=0.9625, transformer=0.9500",
+          "label": "Hard/noisy/Transformer TAA is high",
+          "pass": true,
+          "points": 6
+        },
+        {
+          "evidence": "hard=0.4500, noisy=0.4625, transformer=0.4500",
+          "label": "Delta over transcript oracle clears the +40pp frontier bar",
+          "pass": true,
+          "points": 5
+        },
+        {
+          "evidence": "hard_sweep=0.9556, noisy_sweep=0.9458",
+          "label": "Multi-seed sweeps remain strong",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "sequence_min=0.9947, missed_max=0.0714",
+          "label": "Per-timestep behavior is evaluated, not only final labels",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "hard_families=10, noisy_families=10",
+          "label": "The task surface covers ten interaction families",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 18,
+      "misses": [],
+      "score": 18
+    },
+    "extension_trajectory": {
+      "checks": [
+        {
+          "evidence": "architecture=transformer, taa=0.9500",
+          "label": "Second model family is real evidence",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "events=9, kinds=['policy', 'text', 'tool_result', 'tool_start', 'vad', 'visual']",
+          "label": "Pilot importer covers multiple event kinds",
+          "pass": true,
+          "points": 1.5
+        },
+        {
+          "evidence": "Schema exposes the streams needed for non-symbolic follow-up work.",
+          "label": "Schema supports future real event logs",
+          "pass": true,
+          "points": 1
+        },
+        {
+          "evidence": "Reviewer guide names clean extension paths.",
+          "label": "Docs invite extension without hiding limits",
+          "pass": true,
+          "points": 0.5
+        },
+        {
+          "evidence": "No natural human-event corpus is claimed in this release.",
+          "label": "A committed natural human-event corpus exists",
+          "pass": false,
+          "points": 1
+        }
+      ],
+      "max_score": 6.0,
+      "misses": [
+        "A committed natural human-event corpus exists"
+      ],
+      "score": 5.0
+    },
+    "honesty_and_limits": {
+      "checks": [
+        {
+          "evidence": "Hostile review attacks the exact weak points a frontier reviewer would inspect.",
+          "label": "Hostile review names the strongest objections",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Author response distinguishes fixes from honest scope limits.",
+          "label": "Author response ties objections to fixes or limits",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Cards state intended use, safety, and out-of-scope claims.",
+          "label": "Dataset and model cards are scoped",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "pilot_transfer_taa=0.5000",
+          "label": "Pilot evidence is not overclaimed",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 10,
+      "misses": [],
+      "score": 10
+    },
+    "reproducibility_and_inspectability": {
+      "checks": [
+        {
+          "evidence": "release_grade=100/100, audit=pass",
+          "label": "Release grader and public audit are both green",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "Reproducibility manifest hashes all canonical source/evidence files.",
+          "label": "Canonical artifact hashes are current",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "GitHub Actions command surface includes verification, audit, grade, and frontier judgement.",
+          "label": "CI runs the release gates and frontier judge",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "runtime_dependencies=3",
+          "label": "Dependency footprint stays nanoGPT-like",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Release has orientation docs for source, schema, and skeptical review.",
+          "label": "Source map, schema, and reviewer guide exist",
+          "pass": true,
+          "points": 3
+        }
+      ],
+      "max_score": 14,
+      "misses": [],
+      "score": 14
+    },
+    "research_taste_and_thesis": {
+      "checks": [
+        {
+          "evidence": "README lead and frontier spec reject generic chatbot framing.",
+          "label": "Thesis is crisp and non-generic",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Formal note states flattening and balanced-pair impossibility.",
+          "label": "Formal toy argument is explicit",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Paper includes the sections a skeptical reader expects.",
+          "label": "Paper has research-paper structure",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Related work map links nanoIM to interaction and dialogue literature.",
+          "label": "Related work positions the abstraction",
+          "pass": true,
+          "points": 3
+        }
+      ],
+      "max_score": 12,
+      "misses": [],
+      "score": 12
+    },
+    "structural_impossibility_and_fair_baselines": {
+      "checks": [
+        {
+          "evidence": "hard=0.0000, noisy=0.0000",
+          "label": "Transcript-only paired separation is exactly zero",
+          "pass": true,
+          "points": 4
+        },
+        {
+          "evidence": "hard=0.5000, noisy=0.5000, transformer=0.5000",
+          "label": "Transcript oracle ceiling is enforced",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "hard_pairs=180, noisy_pairs=240",
+          "label": "Alias contracts are large enough to matter",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Tests mention transcript features and forbidden leakage fields.",
+          "label": "Anti-leakage tests guard the transcript boundary",
+          "pass": true,
+          "points": 3
+        },
+        {
+          "evidence": "Scorecards include transcript majority/oracle and naive Bayes evidence.",
+          "label": "Transcript baselines are not straw-only",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Public artifact audit passes placeholder and scope checks.",
+          "label": "Public surfaces are placeholder-free",
+          "pass": true,
+          "points": 1
+        }
+      ],
+      "max_score": 16,
+      "misses": [],
+      "score": 16
+    },
+    "visual_and_reviewer_experience": {
+      "checks": [
+        {
+          "evidence": "bytes=14249",
+          "label": "Timeline gallery is non-trivial",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Trace can explain model errors without rerunning training.",
+          "label": "Example trace includes predictions and targets",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Reviewer guide is written for skeptical cloning.",
+          "label": "Reviewer guide has a fast path and caveats",
+          "pass": true,
+          "points": 2
+        },
+        {
+          "evidence": "Human-readable launch, scorecard, and failure artifacts exist.",
+          "label": "Launch packet and failure report are present",
+          "pass": true,
+          "points": 2
+        }
+      ],
+      "max_score": 8,
+      "misses": [],
+      "score": 8
+    }
+  },
+  "top_strengths": [
+    "Formal temporal-aliasing claim is paired with executable alias contracts.",
+    "Transcript-only baselines are structurally bounded and anti-leakage tested.",
+    "Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.",
+    "Negative controls and ablations make shortcut explanations harder.",
+    "Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence."
+  ],
+  "verdict": "exceptional-symbolic-release-candidate"
+}

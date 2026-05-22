@@ -15,6 +15,7 @@ PUBLIC_FILES = (
     "CITATION.cff",
     "DATASET_CARD.md",
     "MODEL_CARD.md",
+    "FRONTIER_REVIEW_RUBRIC.md",
     "README.md",
     "SOURCE_MAP.md",
     "RELATED_WORK_MAP.md",
@@ -28,6 +29,8 @@ PUBLIC_FILES = (
     "AUTHOR_RESPONSE.md",
     "reports/release_verification.json",
     "reports/release_grade.json",
+    "reports/frontier_judgement.json",
+    "reports/frontier_judgement.md",
     "reports/timeline_gallery.html",
 )
 

@@ -110,6 +110,7 @@ The public-grade release also ships these scrutiny-oriented extensions:
 5. A launch packet and reproduction transcript tying the machine-readable evidence to human-readable claims.
 6. Public release metadata: `LICENSE`, `CITATION.cff`, `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`.
 7. Public artifact audit: `python -m nanoim.audit_release --out reports/audit_release.json`.
+8. Frontier-lab judgement rubric: `python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
 
 The pilot importer must be described honestly. It is a scripted local event trace with measured wall-clock event timing. It is not evidence of real audio/video understanding.
 
@@ -152,6 +153,7 @@ python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/
 python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
 python -m nanoim.audit_release --out reports/audit_release.json
 python -m nanoim.grade_release --out reports/release_grade.json
+python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 pytest
 ```
 
@@ -174,6 +176,7 @@ Do not stop because the project compiles. Do not stop because the README exists.
 Stop only when:
 
 - `reports/release_grade.json` reports `ready=true`;
+- `reports/frontier_judgement.json` reports `frontier_ready=true` with score at least `96/100`;
 - required commands run;
 - `pytest` passes;
 - README and paper have no placeholders;

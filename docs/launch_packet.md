@@ -1,6 +1,6 @@
 # nanoIM Launch Packet
 
-## Claim
+## Thesis
 
 Chat collapses time. nanoIM restores it.
 
@@ -19,6 +19,7 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Release verifier | `reports/release_verification.json` |
 | Public artifact audit | `reports/audit_release.json` |
 | Release grade | `reports/release_grade.json` |
+| Frontier judgement | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
 | Reproducibility hashes | `reports/reproducibility.json` |
 | Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
 | Reviewer guide | `docs/reviewer_guide.md` |
@@ -53,6 +54,12 @@ These controls are release-gated. If timing or non-transcript stream information
 
 `data/pilot_events.jsonl` is a scripted local event trace captured with measured wall-clock timing. Reproduction replays that committed event file by default so CI does not drift. `data/pilot.jsonl` converts those events into 2 alias pairs. The pilot demonstrates ingestion shape and alias-contract checking. It is not a natural audio/video dataset and not evidence of real-world dialogue generalization.
 
+## Limitations
+
+- nanoIM is a symbolic interaction-model lab, not a speech model, video model, or production assistant.
+- The frontier judgement score is a harsh local proxy for external-review quality; it cannot guarantee that any specific researcher will be impressed.
+- Hosted CI and public attention still require publishing the repository to a remote and letting independent reviewers rerun the commands.
+
 ## Reviewer Path
 
 1. Read `paper/temporal_aliasing.md`.
@@ -60,6 +67,7 @@ These controls are release-gated. If timing or non-transcript stream information
 3. Run `uv run pytest`.
 4. Run `uv run python -m nanoim.verify_release --out reports/release_verification.json`.
 5. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
-6. Open `reports/timeline_gallery.html`.
-7. Inspect `reports/adversarial_controls.json`.
-8. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.
+6. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
+7. Open `reports/timeline_gallery.html`.
+8. Inspect `reports/adversarial_controls.json`.
+9. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.

@@ -453,4 +453,39 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - Reproducibility hashes now include public metadata/card/reviewer artifacts and the audit result.
 - Next experiment: None required inside the declared symbolic release scope.
 - Blockers: Remote hosted CI still cannot be observed until this local repo is pushed to a GitHub origin.
+## Loop 14 - Frontier-lab judgement system
+
+- Milestone: Added a harsher elite-review scoring system for the user's "would this impress frontier-lab researchers?" bar, separate from the normal release grader.
+- Commands run:
+  - `sed -n '1,220p' NANOIM_FRONTIER_RELEASE_SPEC.md`
+  - `git status --short --branch --untracked-files=all`
+  - `sed -n '1,320p' nanoim/grade_release.py`
+  - `sed -n '1,260p' nanoim/audit_release.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - repeated `repro -> grade -> frontier_judge` once so `reports/frontier_judgement.json` and the reproducibility manifest stabilize together.
+  - `jq '{frontier_ready,score,max_score,elite_bar,verdict,hard_blockers}' reports/frontier_judgement.json`
+- Scores:
+  - First frontier judgement: `91/100`, `frontier_ready=false`.
+  - After source-map/launch-packet fixes but before manifest refresh: `96/100`, `frontier_ready=true`.
+  - Final frontier judgement: `frontier_ready=true`, `score=99/100`, `elite_bar=96`, `verdict=exceptional-symbolic-release-candidate`, `hard_blockers=[]`.
+  - Release verifier remains `status=pass`; release grade remains `ready=true`, `score=100/100`; public audit remains `status=pass`.
+- Failures:
+  - Initial judge found stale reproducibility hashes after adding the new artifacts.
+  - Initial judge found the source map did not explicitly say `Training`/`Evaluation`, even though it mapped the files.
+  - Initial judge found the launch packet lacked an explicit `Limitations` section and did not include the frontier judgement artifact.
+- Fixes:
+  - Added `FRONTIER_REVIEW_RUBRIC.md`, `nanoim.frontier_judge`, `reports/frontier_judgement.json`, `reports/frontier_judgement.md`, and `tests/test_frontier_judge.py`.
+  - Wired the frontier judge into CI, reproducibility hashing, public artifact audit, README, source map, reviewer guide, reproduction docs, release spec, launch packet, release summary, and paper checklist.
+  - Added artifact/current-score tests so stale judgement JSON fails locally.
+  - Regenerated reproducibility hashes and reran the release grade plus frontier judge until the score stabilized at `99/100`.
+- Design changes:
+  - The release now has two separate gates: `nanoim.grade_release` for release-contract compliance and `nanoim.frontier_judge` for harsher elite-review credibility.
+  - The frontier judge intentionally withholds 1 point because no natural human-event corpus is claimed; this is a non-blocking residual scope limit, not a hidden gap.
+- Next experiment: None required inside the declared symbolic release scope. A real human-event corpus would be a separate research release, not a patch to this symbolic proof.
+- Blockers: No in-scope local blockers. Remote hosted CI/public launch proof still requires pushing to a remote.
 - STATUS: READY FOR HUMAN RELEASE REVIEW

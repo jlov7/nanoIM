@@ -41,6 +41,7 @@ runs/*
 !reports/release_verification.json
 !reports/release_grade.json
 !reports/audit_release.json
+!reports/frontier_judgement.json
 !reports/reproducibility.json
 !reports/example_trace.jsonl
 !reports/timeline.html

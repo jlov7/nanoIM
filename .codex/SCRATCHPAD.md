@@ -1,10 +1,10 @@
 ## Current Task
 
-Push nanoIM from a strong symbolic temporal-aliasing lab to an extreme-scrutiny public release candidate.
+Add a harsher frontier-lab judgement layer for nanoIM: a rubric and command that score whether the repo is likely to impress a skeptical frontier AI lab researcher within the declared symbolic temporal-aliasing scope.
 
 ## Status
 
-Release-candidate pass implemented; final verification/commit still pending.
+In progress. Release candidate is locally clean at commit `828c9d8`; adding the frontier judgement system as a new focused release layer.
 
 ## Plan
 
@@ -19,7 +19,8 @@ Release-candidate pass implemented; final verification/commit still pending.
 9. [x] Add per-timestep sequence supervision and trajectory metrics.
 10. [x] Add seeded noisy aliasing suite with decoy events and anti-leakage tests.
 11. [x] Train/evaluate noisy suite, refresh artifacts, docs, and paper.
-12. [ ] Run final verification, subagent review, and commit a clean release-candidate state.
+12. [x] Run final verification, subagent review, and commit a clean release-candidate state.
+13. [x] Add frontier-lab judgement rubric, CLI, report artifact, tests, docs, and CI gate.
 
 ## Decisions Made
 
@@ -36,3 +37,5 @@ Release-candidate pass implemented; final verification/commit still pending.
 - Sequence metrics are implemented from per-timestep predictions.
 - The noisy suite is seeded, fixed-prefix-length, counterbalanced at critical turns, and has timing-only aliases.
 - Release verification passes with hard seed-7 TAA `0.95`, noisy seed-7 TAA `0.9625`, and noisy critical categorical shortcut purity worst case `0.667`.
+- A plain release score is not enough for the latest goal; the new judgement layer should score against external-review impressiveness while preserving explicit scope limits.
+- Frontier judgement currently reports `frontier_ready=true`, `score=99/100`, and no hard blockers after the manifest/grade/judge stabilization loop.

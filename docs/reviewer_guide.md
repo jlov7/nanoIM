@@ -11,6 +11,7 @@ uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
 
 Expected result:
@@ -19,6 +20,7 @@ Expected result:
 - release verifier reports `status=pass`;
 - release audit reports `status=pass`;
 - release grader reports `ready=true`.
+- frontier judgement reports `frontier_ready=true` at or above the elite bar.
 
 ## What To Inspect First
 
@@ -28,6 +30,7 @@ Expected result:
 4. `reports/timeline_gallery.html`: qualitative paired examples.
 5. `reports/release_verification.json`: machine-readable scientific gate.
 6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
+7. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
 
 ## Claims That Should Survive Review
 

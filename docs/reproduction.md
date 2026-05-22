@@ -58,6 +58,7 @@ uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
 
 ## Reading the Evidence
@@ -65,6 +66,7 @@ uv run python -m nanoim.grade_release --out reports/release_grade.json
 - `reports/release_verification.json`: pass/fail scientific gate.
 - `reports/audit_release.json`: public artifact audit for metadata, cards, docs, and claim hygiene.
 - `reports/release_grade.json`: 100-point release-readiness score.
+- `reports/frontier_judgement.json` and `reports/frontier_judgement.md`: harsher elite-review proxy score.
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.
 - `reports/failure_report.md`: preserved model failures and interpretation.

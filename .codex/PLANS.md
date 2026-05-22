@@ -23,7 +23,8 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Replace proxy-only latency claims with machine-readable trajectory metrics: action latency, premature action rate, trajectory accuracy, interruption stop latency.
 - [x] Add a seeded noisy suite with distractor visual/background/policy/audio events while preserving alias-pair transcript equality.
 - [x] Refresh scorecards, visualizer traces, reproducibility manifest, README, and paper around hard + noisy evidence.
-- [ ] Run final tests, local CI-equivalent commands, and adversarial review before declaring release candidate status.
+- [x] Run final tests, local CI-equivalent commands, and adversarial review before declaring release candidate status.
+- [x] Add a frontier-lab judgement rubric and command that scores the repo against elite-review criteria rather than only release-contract compliance.
 
 ## Surprises & Discoveries
 
@@ -43,6 +44,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Discovery: The local machine has Apple M4 Max hardware with 48 GB RAM and MPS available.
   Impact: Training used MPS while the project remains CPU-runnable.
 
+- Date: 2026-05-21
+  Discovery: `reports/release_grade.json` proves the release contract, but it does not separately encode the user's "would this impress an elite frontier-lab reviewer?" bar.
+  Impact: Add a distinct frontier judgement rubric and CLI so progress can be judged against harsher external-review criteria without diluting the normal release gate.
+
 ## Decision Log
 
 - Date: 2026-05-21
@@ -60,12 +65,17 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: This preserves alias equality within each pair while preventing train/test exact transcript memorization where possible.
   Alternatives considered: one global transcript template per task family.
 
+- Date: 2026-05-21
+  Decision: Keep the frontier judgement separate from `nanoim.grade_release`.
+  Rationale: Release readiness and elite-review impressiveness overlap but are not the same; a separate command can be stricter, more opinionated, and clearer about residual external-validity risk.
+  Alternatives considered: inflating the existing release grader.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
 - Completed in current pass: per-timestep sequence loss, causal per-timestep evaluation, noisy fixed-prefix suite, timing-only aliases, critical-turn categorical shortcut release audit, release verification command, noisy sweep evidence, and docs/paper refresh.
 - Risks left: Remote GitHub CI cannot be proven until a remote exists; public claims must distinguish controlled symbolic proof from real audio/video competence.
-- Follow-ups: Replace this section with final release-candidate outcomes after final review and commit.
+- Follow-ups: Push to a remote when the user wants hosted CI/public launch proof; local artifacts deliberately do not claim hosted CI status.
 
 ## Verification Evidence
 

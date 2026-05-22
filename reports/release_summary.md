@@ -19,6 +19,7 @@ Chat collapses time. nanoIM restores it.
 - Self-contained timeline HTML showing paired same-transcript examples with different timing and different correct actions.
 - Release verification, release grading, and reproducibility hashes.
 - Public release metadata: license, citation, dataset card, model card, schema guide, reviewer guide, and public artifact audit.
+- Frontier judgement rubric and machine-readable judgement report.
 
 ## Release Verdict
 
@@ -34,6 +35,7 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - pilot importer: 9 raw local events converted into 2 alias pairs, with rule-harness TAA `1.00`;
 - transcript paired separation: `0.00`.
 - public release audit: `status=pass`.
+- frontier judgement: `frontier_ready=true`, `99/100`, no hard blockers.
 
 ## Scope Boundary
 
