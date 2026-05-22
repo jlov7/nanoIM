@@ -42,6 +42,7 @@ runs/*
 !reports/release_grade.json
 !reports/audit_release.json
 !reports/frontier_judgement.json
+!reports/human_event_protocol_audit.json
 !reports/reproducibility.json
 !reports/example_trace.jsonl
 !reports/timeline.html

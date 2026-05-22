@@ -24,6 +24,7 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Schema guide: `docs/schema.md`
 - Reviewer guide: `docs/reviewer_guide.md`
 - Lab review packet: `docs/lab_review_packet.md`
+- Human event corpus protocol: `docs/human_event_corpus_protocol.md`
 
 ## Package And CLI
 
@@ -31,6 +32,7 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Schema and JSONL helpers: `nanoim/schema.py`
 - Constants/action space: `nanoim/constants.py`
 - Generator CLI: `nanoim/data/generate.py`
+- Human event protocol CLI: `nanoim/data/human_protocol.py`
 - Evaluation CLI: `nanoim/eval.py`
 - Training CLI: `nanoim/train.py`
 - Pilot importer CLI: `nanoim/data/pilot.py`
@@ -103,6 +105,7 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release audit: `reports/audit_release.json`
 - Release grade: `reports/release_grade.json`
 - Frontier judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
+- Human event protocol audit: `reports/human_event_protocol_audit.json`
 - Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`
 

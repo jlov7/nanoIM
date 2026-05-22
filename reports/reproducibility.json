@@ -13,10 +13,10 @@
       "sha256": "8ed2fe01c8173d8ed9de4f4c59538ba5dd95781614b770cfbfb0e7a50eb461ee"
     },
     {
-      "bytes": 5558,
+      "bytes": 5702,
       "exists": true,
       "path": ".github/workflows/ci.yml",
-      "sha256": "a7cfd89d0a62fbbd9c237ed706e80702cec72bdd3f8af83eefa8a861c3bc933f"
+      "sha256": "0fbf980b8ad14a48128b682b2b961646fc198604ebeefbae5f6cdf3c72f01625"
     },
     {
       "bytes": 1069,
@@ -43,40 +43,40 @@
       "sha256": "13b7a156f1cb0fbf018688e92aecede25a8e4183b1fb7e1845f0d4b659e3780f"
     },
     {
-      "bytes": 3193,
+      "bytes": 3435,
       "exists": true,
       "path": "FRONTIER_REVIEW_RUBRIC.md",
-      "sha256": "89b8c48e3fe0ed8c6d42b724bc18a7cce6cff20d3249745a1087c5001fe45649"
+      "sha256": "a4840a23b6a59c2dd12bfc481f342dbb74003917e7cb418bcba3a1b38348a298"
     },
     {
-      "bytes": 3503,
+      "bytes": 3915,
       "exists": true,
       "path": "CLAIM_LEDGER.md",
-      "sha256": "b63a2a3587dc8bbd17356470f9f3475b4cad4462d8702a11e9e2b8583b703395"
+      "sha256": "fbcd3ab31e8a112a5ec16669b4ab05d49813c6fa274e59ce441c5982a798db41"
     },
     {
-      "bytes": 48266,
+      "bytes": 51705,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "3a3acd0558874b9bcdc20b200149bda871484982251561bd56be16b3b25a6b78"
+      "sha256": "6e76df8a36c9cf1de180737acba96ddd82a617490e623b449a3e26f2b22f960e"
     },
     {
-      "bytes": 17446,
+      "bytes": 17576,
       "exists": true,
       "path": "README.md",
-      "sha256": "134f6c79dc31edfcf386656c0d59d53dd1b62a221f6983ca72a3bcc13daac8d0"
+      "sha256": "e15d9a6fdb0f99291e58bb9a159474ed8ada1844a683ee0a58ad86c8cb232297"
     },
     {
-      "bytes": 7848,
+      "bytes": 8092,
       "exists": true,
       "path": "NANOIM_FRONTIER_RELEASE_SPEC.md",
-      "sha256": "bbccddef0e916dfe48a8e28236bd7aa75a1de910d27336788bc903eefdaddb68"
+      "sha256": "91a0009d9a50eda3c3a01ebf49dfcdc35fe104794b28b9a0d1d4de26c15a2dc4"
     },
     {
-      "bytes": 6284,
+      "bytes": 6485,
       "exists": true,
       "path": "SOURCE_MAP.md",
-      "sha256": "37957454c060144c8bfe9a372ffbd7dda7615ba77aaa4b78a76931273c2d4aa5"
+      "sha256": "ee70ac7e3d38be874ee3f604948140078e89deca679126afb77737d59a9af800"
     },
     {
       "bytes": 11606,
@@ -127,16 +127,22 @@
       "sha256": "409548ba7792348080513712823c609c5919cc061ca2434a8edb537099bc962f"
     },
     {
-      "bytes": 2396,
+      "bytes": 2553,
       "exists": true,
       "path": "docs/reviewer_guide.md",
-      "sha256": "36170db926f28b9226246f8e54dd9706babf09b518aa46e5d6a26df000e5fecb"
+      "sha256": "250ecbf01176de46fb93ca34001786ec128e4bd7d48bb58f1ecaf2c4eda5e3c1"
     },
     {
-      "bytes": 2948,
+      "bytes": 3184,
       "exists": true,
       "path": "docs/lab_review_packet.md",
-      "sha256": "67851c3f72250ad6cbe408895c31f6b127752a9bffc98e287d6b7987a82130b1"
+      "sha256": "72b9f38f654eeafcedf2a895852ab077a29ebf5d5db93ec62b440db3efc581be"
+    },
+    {
+      "bytes": 3230,
+      "exists": true,
+      "path": "docs/human_event_corpus_protocol.md",
+      "sha256": "9f88305bc8dd78880a28284219a3c551e862f13f1e3d27abe07c5a6e85ee3fa5"
     },
     {
       "bytes": 2732,
@@ -169,10 +175,10 @@
       "sha256": "9cd8e636b29b5eee8f1a81255066cd347429b78169b3a9b22cffeb78296c36f9"
     },
     {
-      "bytes": 6217,
+      "bytes": 6307,
       "exists": true,
       "path": "nanoim/audit_release.py",
-      "sha256": "8985afb6fed731a38d3084bb0cf00c6377451df17e544e7e33044cad9e10c3de"
+      "sha256": "cb07409e804b709c310ee31b63c2a2c2478e90b0d1940e434afc80da51225326"
     },
     {
       "bytes": 5595,
@@ -199,6 +205,12 @@
       "sha256": "f8e746c9dee7d7b855d6143a0df846fd8bcdee28c6ee1530b36b1ae46433f0e1"
     },
     {
+      "bytes": 5995,
+      "exists": true,
+      "path": "nanoim/data/human_protocol.py",
+      "sha256": "7234ea11de433f0742e066efca62b4fb1206442825923ac2795c84527e7f8351"
+    },
+    {
       "bytes": 6317,
       "exists": true,
       "path": "nanoim/data/pilot.py",
@@ -223,10 +235,10 @@
       "sha256": "6cca5eb7f7916193bc53bbcab8723e7c38440e948762215fb59de2a8821a88fe"
     },
     {
-      "bytes": 30282,
+      "bytes": 33547,
       "exists": true,
       "path": "nanoim/frontier_judge.py",
-      "sha256": "c6069c432597408be704702facfb842232038bc89ef6c2e3c2adf687494c20d3"
+      "sha256": "09a119df422c0ee0cbb44c7dd81cfdad35e85abe3e5b29ea6b904790b65100a4"
     },
     {
       "bytes": 13774,
@@ -241,10 +253,10 @@
       "sha256": "a0ed2dbd619ab6d9989e538762a153816d0bb90cf3bc824740b40d8718322b6c"
     },
     {
-      "bytes": 6090,
+      "bytes": 6253,
       "exists": true,
       "path": "nanoim/repro.py",
-      "sha256": "55fb70e452df59c49ac0968518481584b01f0565e6a6846bdfd8861fffbbaac0"
+      "sha256": "af9992e0941174d179bc816ff9702909798ab0fede3b0c45acc2285ad8ebd92c"
     },
     {
       "bytes": 3859,
@@ -295,10 +307,16 @@
       "sha256": "5febf2424d06e889718730028cb69bba1a77a4cde0f3dc9d6f4d866a72298e67"
     },
     {
-      "bytes": 1114,
+      "bytes": 1350,
       "exists": true,
       "path": "tests/test_frontier_judge.py",
-      "sha256": "6ddb82bc581561138203503435c9dcf627c2ec2b219b75c45d3d2a98e4a07135"
+      "sha256": "7d3f356389280ababce292ed8b2336c21a5a42decf3d6179cacc9c363f5f6b26"
+    },
+    {
+      "bytes": 845,
+      "exists": true,
+      "path": "tests/test_human_protocol.py",
+      "sha256": "a0d0d30464f0abd2d21b38be5d9383b46e2e5a2229f9d6b320c79f493397c121"
     },
     {
       "bytes": 2256,
@@ -499,10 +517,10 @@
       "sha256": "fd10403365c9e774ea9575f38dc628dc68c7dfacf00b19e3147b39d328ab4bf4"
     },
     {
-      "bytes": 2811,
+      "bytes": 2894,
       "exists": true,
       "path": "reports/release_summary.md",
-      "sha256": "d399ac864a37bf00acceb1f3c1b4cfea0f37c15929d65b80dd27757252f71cfc"
+      "sha256": "f8dc6831f4b8c3704fc800f2f910b65bfb216b6ed0df9cfc1db9be8ddc5b63ce"
     },
     {
       "bytes": 2542,
@@ -539,6 +557,12 @@
       "exists": true,
       "path": "reports/audit_release.json",
       "sha256": "7bbc5b1dfd78e25efbc14fd5a2c6bab27ba13bcd0d7173b4383caae3878e2e51"
+    },
+    {
+      "bytes": 445,
+      "exists": true,
+      "path": "reports/human_event_protocol_audit.json",
+      "sha256": "e708a9d9b45596f14aeddf04c74b545a029875fb1990f8ede77c492f52ada7c2"
     },
     {
       "bytes": 87793,
@@ -602,5 +626,5 @@
     },
     "uv": "uv 0.11.15 (Homebrew 2026-05-18 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-22T02:36:44Z"
+  "generated_at": "2026-05-22T02:43:29Z"
 }

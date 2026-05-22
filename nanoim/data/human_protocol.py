@@ -1,0 +1,152 @@
+"""Consent-aware protocol audit for future human event corpora."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+
+SCHEMA_VERSION = "nanoim-human-event-v0"
+ALLOWED_KINDS = {"text", "vad", "visual", "tool_start", "tool_result", "policy", "cursor", "screen"}
+ALLOWED_REDACTION = {"redacted", "synthetic"}
+PII_PATTERNS = (
+    re.compile(r"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}", re.IGNORECASE),
+    re.compile(r"\b(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b"),
+)
+
+
+def template_events() -> list[dict[str, Any]]:
+    return [
+        {
+            "schema_version": SCHEMA_VERSION,
+            "session_id": "synthetic-session-001",
+            "participant_hash": "synthetic-participant",
+            "consent_id": "synthetic-consent",
+            "t_ms": 0,
+            "kind": "text",
+            "text_delta": "review",
+            "redaction_status": "synthetic",
+        },
+        {
+            "schema_version": SCHEMA_VERSION,
+            "session_id": "synthetic-session-001",
+            "participant_hash": "synthetic-participant",
+            "consent_id": "synthetic-consent",
+            "t_ms": 420,
+            "kind": "vad",
+            "state": "hesitation",
+            "redaction_status": "synthetic",
+        },
+        {
+            "schema_version": SCHEMA_VERSION,
+            "session_id": "synthetic-session-001",
+            "participant_hash": "synthetic-participant",
+            "consent_id": "synthetic-consent",
+            "t_ms": 760,
+            "kind": "tool_result",
+            "tool": "local_probe",
+            "redaction_status": "synthetic",
+        },
+    ]
+
+
+def read_events(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def write_events(events: list[dict[str, Any]], path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(json.dumps(event, sort_keys=True) for event in events) + "\n", encoding="utf-8")
+
+
+def _contains_pii(value: Any) -> bool:
+    if isinstance(value, str):
+        return any(pattern.search(value) for pattern in PII_PATTERNS)
+    if isinstance(value, dict):
+        return any(_contains_pii(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_contains_pii(item) for item in value)
+    return False
+
+
+def validate_events(events: list[dict[str, Any]]) -> list[str]:
+    failures: list[str] = []
+    previous_t = -1
+    for index, event in enumerate(events):
+        prefix = f"event[{index}]"
+        if event.get("schema_version") != SCHEMA_VERSION:
+            failures.append(f"{prefix}: invalid schema_version")
+        if event.get("kind") not in ALLOWED_KINDS:
+            failures.append(f"{prefix}: invalid kind")
+        if event.get("redaction_status") not in ALLOWED_REDACTION:
+            failures.append(f"{prefix}: invalid redaction_status")
+        for key in ("session_id", "participant_hash", "consent_id"):
+            if not isinstance(event.get(key), str) or not event[key].strip():
+                failures.append(f"{prefix}: missing {key}")
+        t_ms = event.get("t_ms")
+        if not isinstance(t_ms, int | float):
+            failures.append(f"{prefix}: non-numeric t_ms")
+        elif t_ms < previous_t:
+            failures.append(f"{prefix}: non-monotonic t_ms")
+        else:
+            previous_t = int(t_ms)
+        if _contains_pii(event):
+            failures.append(f"{prefix}: possible raw personal identifier")
+    return failures
+
+
+def audit_protocol(root: Path, events_path: Path | None = None) -> dict[str, Any]:
+    protocol_path = root / "docs/human_event_corpus_protocol.md"
+    text = protocol_path.read_text(encoding="utf-8") if protocol_path.exists() else ""
+    doc_checks = {
+        "protocol_doc_present": protocol_path.exists(),
+        "consent_boundary_documented": all(term in text for term in ("Required Consent", "withdrawal", "retention")),
+        "privacy_exclusions_documented": all(term in text for term in ("Exclusion Rules", "raw screenshots", "unredacted")),
+        "alias_contract_documented": all(term in text for term in ("same flattened transcript", "correct actions differ")),
+    }
+
+    corpus_present = bool(events_path and events_path.exists())
+    event_failures: list[str] = []
+    event_count = 0
+    if corpus_present and events_path:
+        events = read_events(events_path)
+        event_count = len(events)
+        event_failures = validate_events(events)
+
+    failures = [name for name, passed in doc_checks.items() if not passed] + event_failures
+    return {
+        "status": "pass" if not failures else "fail",
+        "corpus_present": corpus_present,
+        "event_count": event_count,
+        "schema_version": SCHEMA_VERSION,
+        "checks": doc_checks,
+        "event_failures": event_failures,
+        "failures": failures,
+        "scope_note": "This is a protocol audit. Passing without a corpus does not constitute real-world validation.",
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Audit the nanoIM human event corpus protocol.")
+    parser.add_argument("--root", type=Path, default=Path("."))
+    parser.add_argument("--events", type=Path, default=Path("data/human_events.jsonl"))
+    parser.add_argument("--template-out", type=Path, default=None)
+    parser.add_argument("--out", type=Path, default=Path("reports/human_event_protocol_audit.json"))
+    args = parser.parse_args()
+
+    if args.template_out:
+        write_events(template_events(), args.template_out)
+
+    result = audit_protocol(args.root, args.events)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2, sort_keys=True))
+    if result["status"] != "pass":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

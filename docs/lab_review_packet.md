@@ -23,6 +23,7 @@ Then inspect:
 - `CLAIM_LEDGER.md`
 - `reports/timeline_gallery.html`
 - `reports/frontier_judgement.md`
+- `docs/human_event_corpus_protocol.md`
 - `HOSTILE_REVIEW.md`
 - `AUTHOR_RESPONSE.md`
 
@@ -61,3 +62,5 @@ Then inspect:
 The next serious release is not another dashboard or wrapper. It is a small natural event-log corpus that preserves the same alias-pair construction while replacing selected symbolic fields with measured audio, cursor, screen, tool, or policy events.
 
 That extension should be a separate dataset release with consent, privacy review, and a new model-transfer section. It should not be retroactively implied by this symbolic release.
+
+The protocol for that extension is already committed in `docs/human_event_corpus_protocol.md` and audited by `python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json`.

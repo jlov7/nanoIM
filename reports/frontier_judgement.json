@@ -2,6 +2,46 @@
   "elite_bar": 96,
   "frontier_ready": true,
   "hard_blockers": [],
+  "human_event_protocol": {
+    "checks": [
+      {
+        "evidence": "Human event protocol defines participant consent and retention requirements.",
+        "label": "Consent and withdrawal are specified",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Protocol names data that must not be committed.",
+        "label": "Privacy exclusions are explicit",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Protocol defines the event fields needed for future measured logs.",
+        "label": "Candidate event schema is auditable",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Audit is green while explicitly reporting that no natural corpus is committed.",
+        "label": "Protocol audit passes without overclaiming a corpus",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Tests cover redaction failure and no-corpus scope reporting.",
+        "label": "Validator source rejects obvious identifiers",
+        "pass": true,
+        "points": 2
+      }
+    ],
+    "max_score": 10,
+    "misses": [],
+    "score": 10
+  },
+  "human_event_protocol_max_score": 10,
+  "human_event_protocol_ready": true,
+  "human_event_protocol_score": 10,
   "max_score": 100.0,
   "recognition_max_score": 10,
   "recognition_readiness": {

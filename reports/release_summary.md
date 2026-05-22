@@ -21,6 +21,7 @@ Chat collapses time. nanoIM restores it.
 - Public release metadata: license, citation, dataset card, model card, schema guide, reviewer guide, and public artifact audit.
 - Frontier judgement rubric and machine-readable judgement report.
 - Claim ledger and lab-review packet for evidence-backed public recognition material.
+- Human-event corpus protocol audit for the future consented real-event extension.
 
 ## Release Verdict
 

@@ -72,6 +72,8 @@ jobs:
         run: uv run python -m nanoim.verify_release --out reports/release_verification.json
       - name: Audit public release artifacts
         run: uv run python -m nanoim.audit_release --out reports/audit_release.json
+      - name: Audit human event protocol
+        run: uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
       - name: Hash release artifacts
         run: uv run python -m nanoim.repro --out reports/reproducibility.json
       - name: Grade release evidence

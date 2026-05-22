@@ -25,6 +25,8 @@ The reproducibility manifest hashes the frontier judge source and rubric, but no
 
 The same command also emits a separate `recognition_readiness` score. That score checks whether public-facing material ties claims to evidence without implying unsupported real-world competence.
 
+It also reports `human_event_protocol_ready`, a bridge score for the future natural event-log corpus. That score is not counted as a natural-data result; it only checks that consent, redaction, schema, and non-claim boundaries are in place.
+
 ## Sections
 
 | Section | Points | What It Rewards |

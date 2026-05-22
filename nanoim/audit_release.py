@@ -23,6 +23,7 @@ PUBLIC_FILES = (
     "docs/schema.md",
     "docs/reviewer_guide.md",
     "docs/lab_review_packet.md",
+    "docs/human_event_corpus_protocol.md",
     "docs/reproduction.md",
     "docs/launch_packet.md",
     "paper/temporal_aliasing.md",
@@ -33,6 +34,7 @@ PUBLIC_FILES = (
     "reports/release_grade.json",
     "reports/frontier_judgement.json",
     "reports/frontier_judgement.md",
+    "reports/human_event_protocol_audit.json",
     "reports/timeline_gallery.html",
 )
 

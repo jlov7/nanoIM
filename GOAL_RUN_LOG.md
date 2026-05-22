@@ -528,4 +528,42 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - `recognition_ready` is now a separate communication-integrity gate for evidence-backed public attention.
 - Next experiment: None required in the symbolic release scope. The next true scientific extension remains a consented natural event-log corpus.
 - Blockers: No in-scope local blockers. Public recognition still depends on publishing and external reviewers actually engaging with the artifact.
+## Loop 16 - Human-event bridge protocol
+
+- Milestone: Added the strongest non-fake path toward absolute frontier-lab credibility: a consent/privacy-aware human-event corpus protocol and validator that preserves the alias-pair contract without claiming real-world validation before real data exists.
+- Commands run:
+  - `git status --short --branch --untracked-files=all`
+  - `sed -n '1,260p' nanoim/data/pilot.py`
+  - `sed -n '1,260p' nanoim/frontier_judge.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `PATH="$PWD/.venv/bin:$PATH" uv lock --check`
+  - `git diff --check`
+- Scores:
+  - Human-event protocol audit: `status=pass`, `corpus_present=false`.
+  - Frontier judgement: `frontier_ready=true`, `score=99/100`, `verdict=exceptional-symbolic-release-candidate`, `hard_blockers=[]`.
+  - Recognition readiness: `recognition_ready=true`, `score=10/10`.
+  - Human-event protocol readiness: `human_event_protocol_ready=true`, `score=10/10`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Tests: `pytest` 35 passed; `uv lock --check` passed; `git diff --check` clean.
+- Failures:
+  - Absolute "Karpathy/frontier lab" credibility cannot honestly be claimed from synthetic data alone.
+  - The repo had a pilot importer, but not a consent/redaction protocol for the next real event-log corpus.
+- Fixes:
+  - Added `docs/human_event_corpus_protocol.md` with consent, privacy, schema, alias construction, exclusion rules, and acceptance gate.
+  - Added `nanoim.data.human_protocol` with event schema validation, simple PII-pattern rejection, template-event generation, and a machine-readable protocol audit.
+  - Added `tests/test_human_protocol.py` covering valid templates, obvious identifier rejection, and no-corpus scope reporting.
+  - Wired the protocol into CI, public audit, reproducibility hashing, source map, README, reviewer guide, lab review packet, claim ledger, release spec, release summary, frontier rubric, and frontier judgement.
+- Design changes:
+  - `human_event_protocol_ready` is a separate bridge gate. It does not add fake natural-data credit; it proves the repo is ready to collect a real corpus safely.
+  - The core frontier score still withholds the natural-corpus point until consented event data exists.
+- Next experiment: Collect a small consented event-log corpus under this protocol, then add a real-data scorecard and independent replication note.
+- Blockers: Real human-event data requires consent, privacy review, and participant collection; it cannot be fabricated locally.
 - STATUS: READY FOR HUMAN RELEASE REVIEW

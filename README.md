@@ -82,6 +82,7 @@ Artifacts:
 - `docs/schema.md`
 - `docs/reviewer_guide.md`
 - `docs/lab_review_packet.md`
+- `docs/human_event_corpus_protocol.md`
 - `reports/transcript_scorecard.json`
 - `reports/rule_scorecard.json`
 - `reports/scorecard.json`
@@ -179,6 +180,7 @@ uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out repor
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
+uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md

@@ -32,6 +32,7 @@ Expected result:
 6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
 7. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
 8. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
+9. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
 
 ## Claims That Should Survive Review
 

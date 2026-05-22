@@ -113,6 +113,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     release = _read_json(root / "reports/release_verification.json")
     release_grade = _read_json(root / "reports/release_grade.json")
     public_audit = _read_json(root / "reports/audit_release.json")
+    human_protocol_audit = _read_json(root / "reports/human_event_protocol_audit.json")
     hard = _read_json(root / "reports/hard_scorecard.json")
     noisy = _read_json(root / "reports/noisy_scorecard.json")
     transformer = _read_json(root / "reports/transformer_hard_scorecard.json")
@@ -134,6 +135,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     launch_packet = _text(root / "docs/launch_packet.md")
     claim_ledger = _text(root / "CLAIM_LEDGER.md")
     lab_review_packet = _text(root / "docs/lab_review_packet.md")
+    human_protocol = _text(root / "docs/human_event_corpus_protocol.md")
     source_map = _text(root / "SOURCE_MAP.md")
     schema_doc = _text(root / "docs/schema.md")
 
@@ -529,6 +531,41 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         ),
     ]
     recognition = _section(recognition_checks)
+    human_protocol_checks = [
+        Check(
+            "Consent and withdrawal are specified",
+            2,
+            _has_all(human_protocol, ("Required Consent", "withdrawal", "retention")),
+            "Human event protocol defines participant consent and retention requirements.",
+        ),
+        Check(
+            "Privacy exclusions are explicit",
+            2,
+            _has_all(human_protocol, ("Exclusion Rules", "raw screenshots", "unredacted typed text")),
+            "Protocol names data that must not be committed.",
+        ),
+        Check(
+            "Candidate event schema is auditable",
+            2,
+            _has_all(human_protocol, ("schema_version", "participant_hash", "redaction_status", "t_ms")),
+            "Protocol defines the event fields needed for future measured logs.",
+        ),
+        Check(
+            "Protocol audit passes without overclaiming a corpus",
+            2,
+            human_protocol_audit.get("status") == "pass"
+            and human_protocol_audit.get("corpus_present") is False
+            and "does not constitute real-world validation" in human_protocol_audit.get("scope_note", ""),
+            "Audit is green while explicitly reporting that no natural corpus is committed.",
+        ),
+        Check(
+            "Validator source rejects obvious identifiers",
+            2,
+            _has_all(_text(root / "tests/test_human_protocol.py"), ("personal identifier", "corpus_present")),
+            "Tests cover redaction failure and no-corpus scope reporting.",
+        ),
+    ]
+    human_protocol_score = _section(human_protocol_checks)
 
     return {
         "frontier_ready": frontier_ready,
@@ -537,6 +574,9 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "recognition_ready": recognition.score == recognition.max_score,
         "recognition_score": round(recognition.score, 2),
         "recognition_max_score": recognition.max_score,
+        "human_event_protocol_ready": human_protocol_score.score == human_protocol_score.max_score,
+        "human_event_protocol_score": round(human_protocol_score.score, 2),
+        "human_event_protocol_max_score": human_protocol_score.max_score,
         "elite_bar": elite_bar,
         "verdict": verdict,
         "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
@@ -572,6 +612,20 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                 for check in recognition.checks
             ],
         },
+        "human_event_protocol": {
+            "score": round(human_protocol_score.score, 2),
+            "max_score": human_protocol_score.max_score,
+            "misses": [check.label for check in human_protocol_score.checks if not check.passed],
+            "checks": [
+                {
+                    "label": check.label,
+                    "points": check.points,
+                    "pass": check.passed,
+                    "evidence": check.evidence,
+                }
+                for check in human_protocol_score.checks
+            ],
+        },
         "top_strengths": [
             "Formal temporal-aliasing claim is paired with executable alias contracts.",
             "Transcript-only baselines are structurally bounded and anti-leakage tested.",
@@ -590,9 +644,11 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         f"Verdict: `{result['verdict']}`",
         f"Score: `{result['score']}/{result['max_score']}`",
         f"Recognition readiness: `{result['recognition_score']}/{result['recognition_max_score']}`",
+        f"Human event protocol: `{result['human_event_protocol_score']}/{result['human_event_protocol_max_score']}`",
         f"Elite bar: `{result['elite_bar']}`",
         f"Frontier ready: `{str(result['frontier_ready']).lower()}`",
         f"Recognition ready: `{str(result['recognition_ready']).lower()}`",
+        f"Human event protocol ready: `{str(result['human_event_protocol_ready']).lower()}`",
         "",
         result["scope"],
         "",
@@ -619,6 +675,14 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         lines.extend(f"- Miss: {miss}" for miss in misses)
     else:
         lines.append("- no misses")
+    lines.extend(["", "## Human Event Protocol", ""])
+    human_protocol = result["human_event_protocol"]
+    lines.append(f"Score: `{human_protocol['score']}/{human_protocol['max_score']}`")
+    human_misses = human_protocol["misses"]
+    if human_misses:
+        lines.extend(f"- Miss: {miss}" for miss in human_misses)
+    else:
+        lines.append("- no misses")
     lines.extend(["", "## Remaining Risks", ""])
     lines.extend(f"- {risk}" for risk in result["remaining_risks"])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -643,7 +707,12 @@ def main() -> None:
     if args.markdown_out:
         write_markdown(result, Path(args.markdown_out))
     print(json.dumps(result, indent=2, sort_keys=True))
-    if not result["frontier_ready"] or not result["recognition_ready"] or result["score"] < args.fail_under:
+    if (
+        not result["frontier_ready"]
+        or not result["recognition_ready"]
+        or not result["human_event_protocol_ready"]
+        or result["score"] < args.fail_under
+    ):
         raise SystemExit(1)
 
 
