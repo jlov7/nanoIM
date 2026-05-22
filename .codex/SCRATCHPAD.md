@@ -4,7 +4,7 @@ Upgrade nanoIM's public-facing README and GitHub launch surface so the first imp
 
 ## Status
 
-README launch-surface work implemented locally. Gate stack is green: audit pass, release grade 100/100, frontier judgement 99/100, pytest 35 passed. Next step is commit and private GitHub push.
+README launch-surface work implemented, committed, and pushed to private GitHub repo `jlov7/nanoIM`. Hosted CI passed end to end in 6m40s on run `26265853777`.
 
 ## Plan
 
@@ -22,7 +22,7 @@ README launch-surface work implemented locally. Gate stack is green: audit pass,
 12. [x] Run final verification, subagent review, and commit a clean release-candidate state.
 13. [x] Add frontier-lab judgement rubric, CLI, report artifact, tests, docs, and CI gate.
 14. [x] Add frontier-grade README visuals, badges, diagrams, and personal-work disclaimer.
-15. [ ] Re-run audit/repro/tests and push private GitHub remote.
+15. [x] Re-run audit/repro/tests and push private GitHub remote.
 
 ## Decisions Made
 

@@ -586,6 +586,11 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
   - `PATH="$PWD/.venv/bin:$PATH" pytest`
   - `git diff --check`
+  - `git add -A && git diff --cached --stat && git diff --cached --check`
+  - `git commit -m "docs: make README launch-grade" ...`
+  - `gh repo create jlov7/nanoIM --private --source . --remote origin --push`
+  - `gh repo view jlov7/nanoIM --json nameWithOwner,isPrivate,url,defaultBranchRef,visibility`
+  - `gh run watch 26265853777 --repo jlov7/nanoIM --exit-status`
 - Scores:
   - Public release audit: `status=pass`.
   - Release grade: `ready=true`, `score=100/100`.
@@ -593,6 +598,8 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - Recognition readiness: `recognition_ready=true`, `score=10/10`.
   - Human-event protocol readiness: `human_event_protocol_ready=true`, `score=10/10`.
   - Tests: `pytest` 35 passed.
+  - Private GitHub repo: `jlov7/nanoIM`, `visibility=PRIVATE`, default branch `main`.
+  - Hosted CI: `passed`, run `26265853777`, duration `6m40s`, all train/eval/sweep/control/audit/grade/judge steps green.
 - Failures:
   - First gate rerun dropped release grade to `95/100` because the old README readiness check expected the prior `Current Status` phrasing rather than the stronger new launch structure.
   - Updating the grader exposed a bootstrap cycle: the public audit required a perfect release grade while the release grade also required a passing public audit and current hashes.
@@ -606,6 +613,6 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Design changes:
   - README polish is now gated as evidence-bound launch readiness, not decorative copy.
   - The top-level page can use GitHub badges and local SVG assets while preserving the repo's no-overclaim stance.
-- Next experiment: Commit this launch-surface pass, create `jlov7/nanoIM` as a private GitHub repo, push `main`, and inspect hosted CI kickoff.
-- Blockers: No local blocker. Hosted CI status requires pushing the private repo.
+- Next experiment: None in the current repo-controlled release scope; the next scientific extension is a consented human-event corpus.
+- Blockers: No local or hosted-CI blockers.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
