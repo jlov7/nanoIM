@@ -31,6 +31,7 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Harden CI with pinned actions, read-only permissions, lockfile check, frozen uv sync, and package build.
 - [x] Replace dynamic README badge services with a committed local release-badge SVG.
 - [x] Separate symbolic frontier readiness from natural human-event external validity in `nanoim.frontier_judge`.
+- [x] Add Hugging Face dataset/model/static Space templates, deterministic HF export, security audit, release bundle, Dependabot, and security/release workflows.
 - [ ] Push hardened release and verify hosted CI after final local gates.
 
 ## Surprises & Discoveries
@@ -62,6 +63,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - Date: 2026-05-21
   Discovery: Dynamic README badges and private GitHub CI badges weaken the public/private transition, and package builds were not originally part of the release gate.
   Impact: Use committed local badge art for evidence claims, add build metadata, and gate `uv build` in CI.
+
+- Date: 2026-05-22
+  Discovery: Hugging Face/public-release readiness needs its own concrete artifacts, not only a polished README and self-grade.
+  Impact: Add local HF cards/export, a release-security audit, SBOM/checksum bundle, and CI artifact upload while keeping upload credentials and recognition claims out of the repo.
 
 ## Decision Log
 
@@ -95,12 +100,18 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: The symbolic release can be judged on its declared scope, while natural-data validity must remain visible and unclaimed until consented data exists.
   Alternatives considered: leaving the release at `99/100`, or claiming natural-data credit without a corpus.
 
+- Date: 2026-05-22
+  Decision: Rename public-facing judgement language to symbolic release judgement while preserving `frontier_ready` as a compatibility key.
+  Rationale: The artifact can report evidence quality without implying that any specific frontier researcher will be impressed.
+  Alternatives considered: keeping prestige-oriented verdict strings, or removing the judgement command entirely.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
 - Completed in current pass: per-timestep sequence loss, causal per-timestep evaluation, noisy fixed-prefix suite, timing-only aliases, critical-turn categorical shortcut release audit, release verification command, noisy sweep evidence, and docs/paper refresh.
 - Completed in README pass: animated SVG hero, proof-spine graphic, evidence badges, stronger reviewer path, personal-work disclaimer, and audit/repro wiring for README assets.
 - Completed in hardened release pass: package metadata and build gate, pinned/frozen CI, committed local badge strip, `100/100` symbolic frontier score, and explicit `0/1` external-validity sidecar for absent natural data.
+- Completed in HF/release pass: Hub-ready dataset/model/static Space templates, deterministic HF export, release-security audit, SBOM/checksum release bundle, Dependabot, security/release workflows, CI bundle artifact upload, and scoped public judgement wording.
 - Risks left: Public claims must distinguish controlled symbolic proof from real audio/video competence.
 - Follow-ups: The next scientific extension is a consented human-event corpus; the private repo and hosted CI are established.
 

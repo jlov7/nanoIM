@@ -18,8 +18,10 @@ Chat collapses time. nanoIM restores it.
 - Smaller-model ablation showing the hard suite remains learnable with halved model capacity.
 - Self-contained timeline HTML showing paired same-transcript examples with different timing and different correct actions.
 - Release verification, release grading, and reproducibility hashes.
+- Local Hugging Face dataset/model/static Space export templates and manifest.
+- Release-security audit, SBOM/checksum bundle builder, and tag/manual release workflow.
 - Public release metadata: license, citation, dataset card, model card, schema guide, reviewer guide, and public artifact audit.
-- Frontier judgement rubric and machine-readable judgement report.
+- Symbolic release judgement rubric and machine-readable judgement report.
 - Claim ledger and lab-review packet for evidence-backed public recognition material.
 - Human-event corpus protocol audit for the future consented real-event extension.
 
@@ -37,7 +39,9 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - pilot importer: 9 raw local events converted into 2 alias pairs, with rule-harness TAA `1.00`;
 - transcript paired separation: `0.00`.
 - public release audit: `status=pass`.
-- frontier judgement: `frontier_ready=true`, `100/100`, no hard blockers.
+- release-security audit: `status=pass`.
+- Hugging Face bundle manifest: dataset/model/static Space package present.
+- symbolic release judgement: `frontier_ready=true`, `100/100`, no hard blockers.
 - external-validity sidecar: `natural_human_event_corpus_present=false`, `0/1`; natural data is not claimed in this symbolic release.
 
 ## Scope Boundary

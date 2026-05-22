@@ -19,8 +19,10 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Release verifier | `reports/release_verification.json` |
 | Public artifact audit | `reports/audit_release.json` |
 | Release grade | `reports/release_grade.json` |
-| Frontier judgement | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
+| Symbolic release judgement | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
 | Reproducibility hashes | `reports/reproducibility.json` |
+| Release-security audit | `reports/security_audit.json` |
+| Hugging Face release kit | `reports/huggingface_release_manifest.json`, `docs/huggingface_release.md` |
 | Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
 | Reviewer guide | `docs/reviewer_guide.md` |
 
@@ -57,7 +59,7 @@ These controls are release-gated. If timing or non-transcript stream information
 ## Limitations
 
 - nanoIM is a symbolic interaction-model lab, not a speech model, video model, or production assistant.
-- The frontier judgement score is a harsh local proxy for external-review quality; it cannot guarantee that any specific researcher will be impressed.
+- The symbolic release judgement score is a harsh local proxy for evidence quality inside the declared scope; it cannot guarantee that any specific researcher will be impressed.
 - Hosted CI is configured on the private repository; public confidence still requires independent reviewers rerunning the commands after publication.
 
 ## Reviewer Path
@@ -66,8 +68,10 @@ These controls are release-gated. If timing or non-transcript stream information
 2. Run `uv sync --dev`.
 3. Run `uv run pytest`.
 4. Run `uv run python -m nanoim.verify_release --out reports/release_verification.json`.
-5. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
-6. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
-7. Open `reports/timeline_gallery.html`.
-8. Inspect `reports/adversarial_controls.json`.
-9. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.
+5. Run `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`.
+6. Run `uv run python -m nanoim.security_audit --out reports/security_audit.json`.
+7. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
+8. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
+9. Open `reports/timeline_gallery.html`.
+10. Inspect `reports/adversarial_controls.json`.
+11. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.

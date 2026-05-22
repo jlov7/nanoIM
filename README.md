@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/release-badges.svg" alt="local release gate 100/100; local review proxy 100/100; mini temporal aliasing delta plus 70 percentage points; noisy multi seed temporal aliasing accuracy 94.6 percent; package build gated; no paid API keys" width="100%">
+  <img src="assets/readme/release-badges.svg" alt="local release gate 100/100; symbolic release gate 100/100; mini temporal aliasing delta plus 70 percentage points; noisy multi seed temporal aliasing accuracy 94.6 percent; package build gated; no paid API keys" width="100%">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@ The repository is intentionally small enough to read like `nanoGPT`, but complet
 | Fair baselines | transcript majority, transcript naive Bayes, transcript oracle upper bound, rule harness | Separates structural transcript failure from weak modeling. |
 | Trainable models | tiny GRU and tiny Transformer, stream/time embeddings, action head | Proves the effect with from-scratch local models. |
 | Anti-cheat gates | alias equality tests, no transcript leakage, destructive controls | Makes shortcut explanations harder. |
-| Reviewer proof | scorecards, timeline gallery, frontier judge, release grader | Gives skeptics direct artifacts to inspect. |
+| Reviewer proof | scorecards, timeline gallery, symbolic-release judge, release grader | Gives skeptics direct artifacts to inspect. |
 
 ## The Thesis
 
@@ -96,7 +96,7 @@ flowchart LR
     G --> H
     H --> I["Timeline gallery"]
     H --> J["Release grade"]
-    H --> K["Frontier judgement"]
+    H --> K["Symbolic release judgement"]
 ```
 
 ## Quickstart
@@ -274,7 +274,7 @@ nanoIM is only interesting if the transcript baseline is fair. The repo therefor
 - destructive controls collapse performance when timing/stream/label structure is broken;
 - public docs distinguish symbolic proof from real audio/video competence.
 
-The relevant tests and gates are `tests/test_aliasing.py`, `nanoim.verify_release`, `nanoim.audit_release`, `nanoim.grade_release`, and `nanoim.frontier_judge`.
+The relevant tests and gates are `tests/test_aliasing.py`, `nanoim.verify_release`, `nanoim.security_audit`, `nanoim.audit_release`, `nanoim.grade_release`, and `nanoim.frontier_judge`.
 
 ## Ablations And Controls
 
@@ -336,13 +336,15 @@ The current committed release artifacts report:
 | --- | --- | --- |
 | Release verification | `reports/release_verification.json` | `status=pass` |
 | Public artifact audit | `reports/audit_release.json` | `status=pass` |
+| Release-security audit | `reports/security_audit.json` | `status=pass` |
+| Hugging Face bundle | `reports/huggingface_release_manifest.json` | dataset/model/static Space package |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
-| Frontier judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `100/100` |
+| Symbolic release judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `100/100` |
 | Recognition readiness | `reports/frontier_judgement.json` | `recognition_ready=true`, `10/10` |
 | Human-event protocol | `reports/human_event_protocol_audit.json` | `status=pass`, `corpus_present=false` |
 | External validity sidecar | `reports/frontier_judgement.json` | `natural_human_event_corpus_present=false`, `0/1` |
 
-The frontier judgement is a harsh local proxy for elite review inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic score.
+The symbolic release judgement is a harsh local proxy for evidence quality inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic release score.
 
 ## Human Event Bridge
 
@@ -354,12 +356,26 @@ uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_a
 
 This protocol validates schema, monotonic timing, consent metadata, redaction status, and obvious identifier leakage. Passing without a corpus is not real-world validation; it only proves the repo is ready to collect a real corpus without changing the claim boundary.
 
+## Hugging Face Release Kit
+
+nanoIM includes local Hub-ready package templates for a dataset repo, a model repo, and a static Space:
+
+```bash
+uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
+```
+
+`dist/huggingface/dataset` contains the JSONL data and dataset card. `dist/huggingface/model` contains checkpoints, configs, scorecards, and a model card. `dist/huggingface/space` contains a static proof-gallery front door. The export is local-only and does not upload credentials or call the Hugging Face API.
+
+See `docs/huggingface_release.md` and `docs/release_engineering.md` for the pre-upload checklist, `.hfignore` hygiene, SBOM/checksum bundle, and provenance workflow.
+
 ## Full Reproduction
 
 The full reproduction path is intentionally explicit:
 
 ```bash
 uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
+uv lock --check
 uv build
 uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
 uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
@@ -389,11 +405,14 @@ uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
-uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
+uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.security_audit --out reports/security_audit.json
+uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
+uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
 
 ## Repository Map
@@ -411,9 +430,12 @@ uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --m
 | `nanoim/controls.py` | destructive controls |
 | `nanoim/viz/render.py` | timeline HTML renderer |
 | `nanoim/verify_release.py` | scientific release contract |
+| `nanoim/security_audit.py` | local release-security audit |
+| `nanoim/hf_export.py` | Hugging Face dataset/model/Space export |
+| `nanoim/release_bundle.py` | checksummed release bundle and SBOM |
 | `nanoim/audit_release.py` | public artifact audit |
 | `nanoim/grade_release.py` | machine-readable release grade |
-| `nanoim/frontier_judge.py` | harsher elite-review proxy |
+| `nanoim/frontier_judge.py` | symbolic release judgement proxy |
 | `SOURCE_MAP.md` | reviewer map from claims to files |
 | `CLAIM_LEDGER.md` | public claims, evidence, non-claims |
 

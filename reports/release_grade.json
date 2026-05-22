@@ -50,6 +50,8 @@
         "canonical artifacts exist",
         "reproducibility manifest hashes all canonical evidence",
         "public release audit passes",
+        "release-security audit passes",
+        "Hugging Face dataset/model/space bundle manifest exists",
         "tiny/hard/noisy/transformer configs are committed"
       ],
       "max_score": 10,

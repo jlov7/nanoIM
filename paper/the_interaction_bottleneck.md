@@ -283,7 +283,7 @@ A negative result is possible. If the micro-turn model does not beat transcript-
 - [x] Release gates are saved in `reports/release_verification.json`.
 - [x] Public artifact audit is saved in `reports/audit_release.json`.
 - [x] Release grade is saved in `reports/release_grade.json`.
-- [x] Frontier judgement is saved in `reports/frontier_judgement.json` and `reports/frontier_judgement.md`.
+- [x] Symbolic release judgement is saved in `reports/frontier_judgement.json` and `reports/frontier_judgement.md`.
 - [x] Claims in README and paper match scorecard evidence.
 
 Reproduction environment for the recorded run: Python 3.12.10, PyTorch 2.12.0, macOS 26.5, Apple M4 Max, 48 GB RAM, MPS available.

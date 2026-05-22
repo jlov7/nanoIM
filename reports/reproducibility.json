@@ -13,16 +13,40 @@
       "sha256": "9fcda58abd9b2997df3f363bb877aeb4145e51ec4b27f8c2f83ac73b0f3be6d6"
     },
     {
-      "bytes": 1952,
+      "bytes": 2062,
       "exists": true,
       "path": ".gitignore",
-      "sha256": "68e4838f5b966eed4a1487f18ce361f9864327f244ed99c1804d1713deb8cd8b"
+      "sha256": "9ee8a8abab0dc1d5bb1d8603fc73d361a8818a0c1a96027b2442ba076531e8cc"
     },
     {
-      "bytes": 5936,
+      "bytes": 161,
+      "exists": true,
+      "path": ".hfignore",
+      "sha256": "41a30394d56f322ba994191f1ebc4668265b3eb2a8315bee4628343d8dbff7c9"
+    },
+    {
+      "bytes": 205,
+      "exists": true,
+      "path": ".github/dependabot.yml",
+      "sha256": "42652acf58277a489b63308f8f32e68ec5b8ef14a1e422e0fee22c73f85defe3"
+    },
+    {
+      "bytes": 6683,
       "exists": true,
       "path": ".github/workflows/ci.yml",
-      "sha256": "0515af3e56e322bf18d244c5350e276b33b08f394ea033ed5c78ec233524eac1"
+      "sha256": "f3844b6641319e68daf8dc86b03832429bcf0121b003ac9c82ff713a7435b79e"
+    },
+    {
+      "bytes": 721,
+      "exists": true,
+      "path": ".github/workflows/security.yml",
+      "sha256": "1beefe8d8194e661d6e481801cd1a94a130649d4008ec9b108ec06a054d4ba51"
+    },
+    {
+      "bytes": 1492,
+      "exists": true,
+      "path": ".github/workflows/release.yml",
+      "sha256": "11d15d4616e88409542b890ea421f161e63f2156b29e8225ab7308b8dcfa7fac"
     },
     {
       "bytes": 1069,
@@ -49,28 +73,28 @@
       "sha256": "13b7a156f1cb0fbf018688e92aecede25a8e4183b1fb7e1845f0d4b659e3780f"
     },
     {
-      "bytes": 3950,
+      "bytes": 4092,
       "exists": true,
       "path": "FRONTIER_REVIEW_RUBRIC.md",
-      "sha256": "eb0e63f27066425770a6d955c285f194acfbafe91915644dedf5ce8837a1bf2c"
+      "sha256": "a3b1c8b8e913532afd4db6bde6a5da583b52632ad7587deeaee7a2344afbf6fa"
     },
     {
-      "bytes": 4023,
+      "bytes": 4504,
       "exists": true,
       "path": "CLAIM_LEDGER.md",
-      "sha256": "57987eb6bb367f029ce4290f7caa835f1bd478906e5a25f0f053a475284cb233"
+      "sha256": "632abc119d4e6ece9b4e0f63b9fcfc47b8500bc13086c3259b9e4c4a054e45ed"
     },
     {
-      "bytes": 60514,
+      "bytes": 66685,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "cfbcb5f638497e44526d7849ac959deef52c289de767efb0d4611214ec8e6ec0"
+      "sha256": "479bbdb7bdc4bfce80be0597c88023bc736dac422c7334fa1e2322fba1db85c5"
     },
     {
-      "bytes": 22235,
+      "bytes": 23883,
       "exists": true,
       "path": "README.md",
-      "sha256": "7c9858c948cd7e1b77e668f8c4cc980b1836c1d103cfd618716d6ab57f32ba54"
+      "sha256": "925562ae5bf78f4717b42e24958ef3023bb04a5129a8db47dedb39ad6293c94a"
     },
     {
       "bytes": 6271,
@@ -79,10 +103,10 @@
       "sha256": "f1a7e7581c19b117e38ad8a1bc06a097907ac3fd3155bb965ae9db0bd20f1b95"
     },
     {
-      "bytes": 2507,
+      "bytes": 2517,
       "exists": true,
       "path": "assets/readme/release-badges.svg",
-      "sha256": "3c88bb4f4489612280385516533f2e5ea5dacf54d06342296697c9b114de9bbe"
+      "sha256": "10de54668db581e8004161bb7b36c8c3cc7e39dd35c2b5c3065b581560e69102"
     },
     {
       "bytes": 4562,
@@ -97,10 +121,10 @@
       "sha256": "91a0009d9a50eda3c3a01ebf49dfcdc35fe104794b28b9a0d1d4de26c15a2dc4"
     },
     {
-      "bytes": 6750,
+      "bytes": 8326,
       "exists": true,
       "path": "SOURCE_MAP.md",
-      "sha256": "0b96f0e5d02c7b15e945a042e65f6cf0f22bfe7933db1a9982184e15b1c9490c"
+      "sha256": "83ef2f16d8b1943e28ced918b0b53555ddc10245d672d16fec448fc5d5d7447c"
     },
     {
       "bytes": 11606,
@@ -133,16 +157,16 @@
       "sha256": "e795af07a28f40902dccdd06276ae80aff99a9acf8b8281b4c38ab6641a7367c"
     },
     {
-      "bytes": 18880,
+      "bytes": 18888,
       "exists": true,
       "path": "paper/the_interaction_bottleneck.md",
-      "sha256": "3a831cca9cad0b103b9ea293078229611aab58ea256c7d4c7c071a57b0c86eb8"
+      "sha256": "6a101351f7295dd894afd25cc05274f7f7b621f9b55806af511429b1a5cc8fc0"
     },
     {
-      "bytes": 5936,
+      "bytes": 7218,
       "exists": true,
       "path": "docs/reproduction.md",
-      "sha256": "e214cf1df38bf5eddc9a24291a5be7919eb69bc38bb928fb906602858b212f45"
+      "sha256": "9e8ea1fec59088e0deeca7f741a82af1e78cd7da4dc8c35a8a4c0677a493981a"
     },
     {
       "bytes": 2087,
@@ -151,16 +175,16 @@
       "sha256": "409548ba7792348080513712823c609c5919cc061ca2434a8edb537099bc962f"
     },
     {
-      "bytes": 2778,
+      "bytes": 3124,
       "exists": true,
       "path": "docs/reviewer_guide.md",
-      "sha256": "9a59b5aea1211244e7eff5fd69278eaf758e21046a04ae1ff6d06358428a7d31"
+      "sha256": "b83f00ca9fa1333e5030600bf17d6c01058137309945fe33bb49af390baf33a3"
     },
     {
-      "bytes": 3534,
+      "bytes": 3807,
       "exists": true,
       "path": "docs/lab_review_packet.md",
-      "sha256": "c93c60e7d9e5b74782a4bde79295b33d661363aa073af98e740730e5ddff222b"
+      "sha256": "5dc87d70749bd7a4961ea5432e367da862b605687d75b980d073dabdf133606b"
     },
     {
       "bytes": 3230,
@@ -175,10 +199,52 @@
       "sha256": "cae46c49bb7ca0fc1c64405b35e6011d257df9f90fb3d45c892d0c44afca0c60"
     },
     {
-      "bytes": 3621,
+      "bytes": 4030,
       "exists": true,
       "path": "docs/launch_packet.md",
-      "sha256": "0786045f10b0f188268d1843014fc9dd3e5b8f86e1748cb45b37398809cca988"
+      "sha256": "1b1e58b5a30f3136c3815b5487b0d766d42493579e87b1979c95110fa03ba595"
+    },
+    {
+      "bytes": 2357,
+      "exists": true,
+      "path": "docs/huggingface_release.md",
+      "sha256": "81516097a1cd04b54a493fcd6b2123c2305a7a324d98e35f6f085ee5208b479d"
+    },
+    {
+      "bytes": 2540,
+      "exists": true,
+      "path": "docs/release_engineering.md",
+      "sha256": "4a435248bb3257f59a2c94a13fb5c34f773ec7cffeb3c365b3971644f4b1928e"
+    },
+    {
+      "bytes": 1224,
+      "exists": true,
+      "path": "hf/README.md",
+      "sha256": "a6cb705649631056fe6970c23c9032604cfc1dca35a89e10ab454926bfee88ad"
+    },
+    {
+      "bytes": 2406,
+      "exists": true,
+      "path": "hf/dataset/README.md",
+      "sha256": "95d65c46a5ce2c0202d5a1962ff562b5db322d2ef80e1c73dd59ba5ce515b08b"
+    },
+    {
+      "bytes": 2802,
+      "exists": true,
+      "path": "hf/model/README.md",
+      "sha256": "74b2ed91370dfa9b2cb06156870a1a69ac44e237d7b230afefd81a077e502e01"
+    },
+    {
+      "bytes": 620,
+      "exists": true,
+      "path": "hf/space/README.md",
+      "sha256": "29b3656271fc3a5d63fe761add73f97772d88b4337e92c3ab585fbbbf893de7c"
+    },
+    {
+      "bytes": 4644,
+      "exists": true,
+      "path": "hf/space/index.html",
+      "sha256": "bd44f42bfcf44595f03937466af83dd05c9fcfec638747c4487710f6d27e2c1b"
     },
     {
       "bytes": 45,
@@ -199,10 +265,10 @@
       "sha256": "9cd8e636b29b5eee8f1a81255066cd347429b78169b3a9b22cffeb78296c36f9"
     },
     {
-      "bytes": 7331,
+      "bytes": 9552,
       "exists": true,
       "path": "nanoim/audit_release.py",
-      "sha256": "9290864a2ca86a52f2895ebddc5073f70989d81998e30d6ff6fe06679aa85525"
+      "sha256": "16b6d96e5d3784a75678e153da41f38179be67244c78a1931695b6ad68368ed5"
     },
     {
       "bytes": 5595,
@@ -259,16 +325,22 @@
       "sha256": "6cca5eb7f7916193bc53bbcab8723e7c38440e948762215fb59de2a8821a88fe"
     },
     {
-      "bytes": 35271,
+      "bytes": 36766,
       "exists": true,
       "path": "nanoim/frontier_judge.py",
-      "sha256": "5947b09c065dfb66865862b2e419a868ceda1f73c26b0420e33830d37e51df9c"
+      "sha256": "c992d5af3f32f2e5ea7dd8c95fa13f87cfcc399308ba0bb68e44a687dcdfbf03"
     },
     {
-      "bytes": 14279,
+      "bytes": 15258,
       "exists": true,
       "path": "nanoim/grade_release.py",
-      "sha256": "e06eb3b5119ffa012e853d462c7023f6a39bfbf06465d137e18bf150e700560f"
+      "sha256": "f28749948d55cb571956585c8c0e8d51fd3204db079063888016f82bfbaf4ca1"
+    },
+    {
+      "bytes": 6179,
+      "exists": true,
+      "path": "nanoim/hf_export.py",
+      "sha256": "4b5811a41b77c4508054d4e9821f560ef6b1f0b8e2f8e6f923de68f3e0e33bc5"
     },
     {
       "bytes": 11964,
@@ -277,16 +349,28 @@
       "sha256": "a0ed2dbd619ab6d9989e538762a153816d0bb90cf3bc824740b40d8718322b6c"
     },
     {
-      "bytes": 6385,
+      "bytes": 6030,
+      "exists": true,
+      "path": "nanoim/release_bundle.py",
+      "sha256": "d518b54e0f8710815b1369346b4fb5179d2e97ed15cb27b85bee3874985b56e6"
+    },
+    {
+      "bytes": 6982,
       "exists": true,
       "path": "nanoim/repro.py",
-      "sha256": "bd17dfeaea5fa240e730be491a2ff18e5d62fe6ba2897e0f38fc1a76557b57c4"
+      "sha256": "33ee1b16c7dabaff032133482260ce2219f61f59d543bc8a35dc6b0b43a139f0"
     },
     {
       "bytes": 3859,
       "exists": true,
       "path": "nanoim/schema.py",
       "sha256": "ba41f4f7ecb92b55123eeeb62e797a498f037587d07babf0e1091f12977f2088"
+    },
+    {
+      "bytes": 4131,
+      "exists": true,
+      "path": "nanoim/security_audit.py",
+      "sha256": "cd2dbddac4f8c109e33e410048604f77c78dbd70d19631d9abe1a422b4d94a98"
     },
     {
       "bytes": 14517,
@@ -343,16 +427,34 @@
       "sha256": "a0d0d30464f0abd2d21b38be5d9383b46e2e5a2229f9d6b320c79f493397c121"
     },
     {
+      "bytes": 984,
+      "exists": true,
+      "path": "tests/test_hf_export.py",
+      "sha256": "e620d63aa79a79893e7e04ea47c9526b4805d40a4b643e4237461d49fe9514ec"
+    },
+    {
       "bytes": 2256,
       "exists": true,
       "path": "tests/test_pilot_controls.py",
       "sha256": "6e6b919b2af50b33f13cc7f4d4ac66954868477ca2b46b062360fd1d85e7308c"
     },
     {
+      "bytes": 1688,
+      "exists": true,
+      "path": "tests/test_release_bundle.py",
+      "sha256": "3c389cfcc1434c9b7210a80ff52f19cc7736450815d34cfd019fa4768a15d3a0"
+    },
+    {
       "bytes": 293,
       "exists": true,
       "path": "tests/test_release_grade.py",
       "sha256": "8e34588d72959f83c0b5eb180ff8ec44c37c6ab252b25cdbb31c59af65e5c66e"
+    },
+    {
+      "bytes": 268,
+      "exists": true,
+      "path": "tests/test_security_audit.py",
+      "sha256": "128355d3f1e8de251cebffbd328c7f36244b2d54cbaac182a501683ea761de6c"
     },
     {
       "bytes": 6194,
@@ -541,10 +643,10 @@
       "sha256": "fd10403365c9e774ea9575f38dc628dc68c7dfacf00b19e3147b39d328ab4bf4"
     },
     {
-      "bytes": 3029,
+      "bytes": 3330,
       "exists": true,
       "path": "reports/release_summary.md",
-      "sha256": "50acef5e6b96480db9252815f575ebbcaf00f15745e74cf93c824fb15ae4a87d"
+      "sha256": "df440bc6513a1a998a91febbe81634209feb478be77da50a442ebe276b9eabb3"
     },
     {
       "bytes": 2542,
@@ -577,16 +679,28 @@
       "sha256": "ff651c4887f3ba11717c688acfc0f74d4df4e8f89e8bac996421f8b6f9da2f70"
     },
     {
-      "bytes": 1608,
+      "bytes": 2053,
       "exists": true,
       "path": "reports/audit_release.json",
-      "sha256": "b379fd6c0ade59290b8179eaf9dfdb47cb88dc5b91956ff1da80770479159b2c"
+      "sha256": "ad30fd48ad35b159cef4288631d402bf9e63c6602bf6285e2006fd09b5d688ef"
     },
     {
       "bytes": 445,
       "exists": true,
       "path": "reports/human_event_protocol_audit.json",
       "sha256": "e708a9d9b45596f14aeddf04c74b545a029875fb1990f8ede77c492f52ada7c2"
+    },
+    {
+      "bytes": 7104,
+      "exists": true,
+      "path": "reports/huggingface_release_manifest.json",
+      "sha256": "e21e89834370c90cb9013ddd87a708c80d034e5507e8d084b2c0cff8e82b477e"
+    },
+    {
+      "bytes": 1015,
+      "exists": true,
+      "path": "reports/security_audit.json",
+      "sha256": "3cabc2d508df8bd4a95972d59b99d3d8bb04a1b900bb5331010c14c8d93b98bf"
     },
     {
       "bytes": 87793,
@@ -648,7 +762,7 @@
       "mps_available": true,
       "version": "2.12.0"
     },
-    "uv": "uv 0.11.15 (Homebrew 2026-05-18 aarch64-apple-darwin)"
+    "uv": "uv 0.11.16 (Homebrew 2026-05-21 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-22T03:43:54Z"
+  "generated_at": "2026-05-22T14:05:39Z"
 }

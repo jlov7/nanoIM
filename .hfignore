@@ -1,0 +1,14 @@
+.git/
+.codex/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+*.egg-info/
+nanoim.egg-info/
+reports/*_seed_*_scorecard.json

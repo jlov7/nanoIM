@@ -1,6 +1,6 @@
-# Frontier Judgement
+# Symbolic Release Judgement
 
-Verdict: `exceptional-symbolic-release-candidate`
+Verdict: `symbolic-release-gate-passed`
 Score: `100.0/100.0`
 Recognition readiness: `10/10`
 Human event protocol: `10/10`
@@ -10,7 +10,7 @@ Frontier ready: `true`
 Recognition ready: `true`
 Human event protocol ready: `true`
 
-Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.
+Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.
 
 ## Section Scores
 
@@ -35,7 +35,7 @@ Harsh local proxy for elite frontier-lab review inside nanoIM's declared symboli
 - Transcript-only baselines are structurally bounded and anti-leakage tested.
 - Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.
 - Negative controls and ablations make shortcut explanations harder.
-- Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence.
+- Public docs and HF cards explicitly distinguish controlled symbolic evidence from real audio/video competence.
 
 ## Recognition Readiness
 
@@ -51,7 +51,7 @@ Score: `10/10`
 
 Score: `0/1`
 Natural human-event corpus present: `false`
-This sidecar is not counted in the symbolic frontier score. nanoIM's 100-point score is for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject validation requires a consented event-log corpus and a separate scorecard.
+This sidecar is not counted in the symbolic release score. nanoIM's 100-point score is for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject validation requires a consented event-log corpus and a separate scorecard.
 
 ## Remaining Risks
 

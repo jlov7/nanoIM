@@ -113,6 +113,8 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     release = _read_json(root / "reports/release_verification.json")
     release_grade = _read_json(root / "reports/release_grade.json")
     public_audit = _read_json(root / "reports/audit_release.json")
+    security_audit = _read_json(root / "reports/security_audit.json")
+    hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
     human_protocol_audit = _read_json(root / "reports/human_event_protocol_audit.json")
     hard = _read_json(root / "reports/hard_scorecard.json")
     noisy = _read_json(root / "reports/noisy_scorecard.json")
@@ -137,6 +139,8 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     claim_ledger = _text(root / "CLAIM_LEDGER.md")
     lab_review_packet = _text(root / "docs/lab_review_packet.md")
     human_protocol = _text(root / "docs/human_event_corpus_protocol.md")
+    hf_release = _text(root / "docs/huggingface_release.md")
+    release_engineering = _text(root / "docs/release_engineering.md")
     source_map = _text(root / "SOURCE_MAP.md")
     schema_doc = _text(root / "docs/schema.md")
 
@@ -352,9 +356,12 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     and _ci_contains(root, "uv build")
                     and _ci_contains(root, "nanoim.verify_release")
                     and _ci_contains(root, "nanoim.audit_release")
+                    and _ci_contains(root, "nanoim.security_audit")
+                    and _ci_contains(root, "nanoim.hf_export")
+                    and _ci_contains(root, "nanoim.release_bundle")
                     and _ci_contains(root, "nanoim.grade_release")
                     and _ci_contains(root, "nanoim.frontier_judge"),
-                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/grade/judgement.",
+                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/judgement.",
                 ),
                 Check(
                     "Dependency footprint stays nanoGPT-like",
@@ -463,10 +470,20 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                 ),
                 Check(
                     "Package build surface is explicit and CI-gated",
-                    1,
+                    0.5,
                     _has_all(pyproject_text, ("[build-system]", "[project.scripts]", "[tool.setuptools.packages.find]"))
-                    and _ci_contains(root, "uv build"),
-                    "pyproject declares explicit package discovery and console script metadata; CI runs uv build.",
+                    and _ci_contains(root, "uv build")
+                    and _has_all(release_engineering, ("SBOM", "SHA256SUMS", "attestation")),
+                    "pyproject declares explicit package discovery and console script metadata; CI runs uv build; release engineering documents bundle/provenance outputs.",
+                ),
+                Check(
+                    "Hugging Face publication kit is deterministic",
+                    0.5,
+                    "dataset" in hf_manifest.get("repos", {})
+                    and "model" in hf_manifest.get("repos", {})
+                    and "space" in hf_manifest.get("repos", {})
+                    and _has_all(hf_release, ("dataset card", "model card", "static Space")),
+                    "HF dataset/model/Space directories are generated locally with scoped metadata before any upload.",
                 ),
             ]
         ),
@@ -484,7 +501,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "max_score": 1,
         "natural_human_event_corpus_present": natural_event_corpus_present,
         "scope_note": (
-            "This sidecar is not counted in the symbolic frontier score. nanoIM's 100-point score is "
+            "This sidecar is not counted in the symbolic release score. nanoIM's 100-point score is "
             "for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject "
             "validation requires a consented event-log corpus and a separate scorecard."
         ),
@@ -495,8 +512,12 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         hard_blockers.append("release_verification.status is not pass")
     if public_audit.get("status") != "pass":
         hard_blockers.append("audit_release.status is not pass")
+    if security_audit.get("status") != "pass":
+        hard_blockers.append("security_audit.status is not pass")
     if release_grade.get("ready") is not True:
         hard_blockers.append("release_grade.ready is not true")
+    if not {"dataset", "model", "space"}.issubset(set(hf_manifest.get("repos", {}).keys())):
+        hard_blockers.append("Hugging Face publication bundle manifest is incomplete")
     if transcript_hard_sep != 0.0 or transcript_noisy_sep != 0.0:
         hard_blockers.append("transcript-only paired separation is non-zero")
     if min(hard_delta, noisy_delta, transformer_delta) < 0.40:
@@ -512,9 +533,9 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         remaining_risks = remaining_risks[1:]
 
     frontier_ready = score >= elite_bar and not hard_blockers
-    verdict = "elite-local-release-candidate" if frontier_ready else "not-frontier-ready"
+    verdict = "symbolic-release-gate-passed" if frontier_ready else "not-symbolic-release-ready"
     if frontier_ready and score >= 99:
-        verdict = "exceptional-symbolic-release-candidate"
+        verdict = "symbolic-release-gate-passed"
 
     recognition_checks = [
         Check(
@@ -537,7 +558,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             "Public-facing recognition artifacts explicitly avoid real-world overclaims.",
         ),
         Check(
-            "Frontier judgement is shareable in human and machine form",
+            "Symbolic release judgement is shareable in human and machine form",
             2,
             (root / "reports/frontier_judgement.json").exists()
             and (root / "reports/frontier_judgement.md").exists(),
@@ -600,7 +621,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "external_validity": external_validity,
         "elite_bar": elite_bar,
         "verdict": verdict,
-        "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
+        "scope": "Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.",
         "hard_blockers": hard_blockers,
         "sections": {
             name: {
@@ -652,7 +673,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             "Transcript-only baselines are structurally bounded and anti-leakage tested.",
             "Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.",
             "Negative controls and ablations make shortcut explanations harder.",
-            "Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence.",
+            "Public docs and HF cards explicitly distinguish controlled symbolic evidence from real audio/video competence.",
         ],
         "remaining_risks": remaining_risks,
     }
@@ -660,7 +681,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
 
 def write_markdown(result: dict[str, Any], path: Path) -> None:
     lines = [
-        "# Frontier Judgement",
+        "# Symbolic Release Judgement",
         "",
         f"Verdict: `{result['verdict']}`",
         f"Score: `{result['score']}/{result['max_score']}`",

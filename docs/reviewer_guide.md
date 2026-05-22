@@ -9,6 +9,8 @@ uv sync --dev
 uv run pytest
 uv build
 uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
@@ -21,9 +23,10 @@ Expected result:
 
 - tests pass;
 - release verifier reports `status=pass`;
+- release-security audit reports `status=pass`;
 - release audit reports `status=pass`;
 - release grader reports `ready=true`.
-- frontier judgement reports `frontier_ready=true` at or above the elite bar.
+- symbolic release judgement reports `frontier_ready=true` at or above the elite bar.
 
 ## What To Inspect First
 
@@ -34,9 +37,10 @@ Expected result:
 5. `reports/release_verification.json`: machine-readable scientific gate.
 6. `reports/failure_report.md`: preserved failures and interpretation.
 7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
-8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
+8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher symbolic-release score.
 9. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
-10. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
+10. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
+11. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
 
 ## Claims That Should Survive Review
 

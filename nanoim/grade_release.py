@@ -54,6 +54,8 @@ def grade(root: Path) -> dict[str, Any]:
     hard_sweep = _read_json(root / "reports/hard_sweep.json")
     noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
     audit = _read_json(root / "reports/audit_release.json")
+    security = _read_json(root / "reports/security_audit.json")
+    hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
     repro = _read_json(root / "reports/reproducibility.json")
     manifest_entries = {
         item.get("path"): item
@@ -91,14 +93,27 @@ def grade(root: Path) -> dict[str, Any]:
         "docs/reproduction.md",
         "docs/schema.md",
         "docs/reviewer_guide.md",
+        "docs/huggingface_release.md",
+        "docs/release_engineering.md",
         "docs/launch_post_draft.md",
         "docs/launch_packet.md",
         "HOSTILE_REVIEW.md",
         "AUTHOR_RESPONSE.md",
+        ".hfignore",
+        ".github/dependabot.yml",
+        ".github/workflows/security.yml",
+        ".github/workflows/release.yml",
+        "hf/README.md",
+        "hf/dataset/README.md",
+        "hf/model/README.md",
+        "hf/space/README.md",
+        "hf/space/index.html",
         "reports/timeline.html",
         "reports/timeline_gallery.html",
         "reports/reproduction_transcript.md",
         "reports/audit_release.json",
+        "reports/huggingface_release_manifest.json",
+        "reports/security_audit.json",
     )
     missing = [path for path in required_files if not (root / path).exists()]
 
@@ -203,6 +218,10 @@ def grade(root: Path) -> dict[str, Any]:
             if not missing
             and artifact_hashes_current
             and audit.get("status") == "pass"
+            and security.get("status") == "pass"
+            and "dataset" in hf_manifest.get("repos", {})
+            and "model" in hf_manifest.get("repos", {})
+            and "space" in hf_manifest.get("repos", {})
             and (root / "configs/noisy.yaml").exists()
             and (root / "configs/transformer_hard.yaml").exists()
             else 0,
@@ -211,6 +230,8 @@ def grade(root: Path) -> dict[str, Any]:
                 "canonical artifacts exist",
                 "reproducibility manifest hashes all canonical evidence",
                 "public release audit passes",
+                "release-security audit passes",
+                "Hugging Face dataset/model/space bundle manifest exists",
                 "tiny/hard/noisy/transformer configs are committed",
             ],
         ),
@@ -256,6 +277,7 @@ def grade(root: Path) -> dict[str, Any]:
                     "assets/readme/nanoim-hero.svg",
                     "assets/readme/release-badges.svg",
                     "assets/readme/proof-spine.svg",
+                    "Hugging Face",
                     "Personal Work Disclaimer",
                 ),
             )

@@ -47,6 +47,9 @@ runs/*
 !reports/frontier_judgement.json
 !reports/human_event_protocol_audit.json
 !reports/reproducibility.json
+!reports/huggingface_release_manifest.json
+!reports/security_audit.json
+!reports/release_bundle_manifest.json
 !reports/example_trace.jsonl
 !reports/timeline.html
 !reports/timeline_gallery.html

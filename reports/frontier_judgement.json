@@ -4,7 +4,7 @@
     "max_score": 1,
     "natural_human_event_corpus_present": false,
     "ready": false,
-    "scope_note": "This sidecar is not counted in the symbolic frontier score. nanoIM's 100-point score is for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject validation requires a consented event-log corpus and a separate scorecard.",
+    "scope_note": "This sidecar is not counted in the symbolic release score. nanoIM's 100-point score is for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject validation requires a consented event-log corpus and a separate scorecard.",
     "score": 0
   },
   "frontier_ready": true,
@@ -73,7 +73,7 @@
       },
       {
         "evidence": "Judgement artifacts exist for reviewers and automation.",
-        "label": "Frontier judgement is shareable in human and machine form",
+        "label": "Symbolic release judgement is shareable in human and machine form",
         "pass": true,
         "points": 2
       },
@@ -94,7 +94,7 @@
     "No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.",
     "Hosted CI is configured, but private-repo CI badges and logs are visible only to collaborators until publication."
   ],
-  "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
+  "scope": "Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.",
   "score": 100.0,
   "sections": {
     "anti_shortcut_and_negative_controls": {
@@ -198,10 +198,16 @@
           "points": 0.5
         },
         {
-          "evidence": "pyproject declares explicit package discovery and console script metadata; CI runs uv build.",
+          "evidence": "pyproject declares explicit package discovery and console script metadata; CI runs uv build; release engineering documents bundle/provenance outputs.",
           "label": "Package build surface is explicit and CI-gated",
           "pass": true,
-          "points": 1
+          "points": 0.5
+        },
+        {
+          "evidence": "HF dataset/model/Space directories are generated locally with scoped metadata before any upload.",
+          "label": "Hugging Face publication kit is deterministic",
+          "pass": true,
+          "points": 0.5
         }
       ],
       "max_score": 6.0,
@@ -254,7 +260,7 @@
           "points": 3
         },
         {
-          "evidence": "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/grade/judgement.",
+          "evidence": "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/judgement.",
           "label": "CI runs the package build, release gates, and frontier judge",
           "pass": true,
           "points": 2
@@ -387,7 +393,7 @@
     "Transcript-only baselines are structurally bounded and anti-leakage tested.",
     "Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.",
     "Negative controls and ablations make shortcut explanations harder.",
-    "Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence."
+    "Public docs and HF cards explicitly distinguish controlled symbolic evidence from real audio/video competence."
   ],
-  "verdict": "exceptional-symbolic-release-candidate"
+  "verdict": "symbolic-release-gate-passed"
 }

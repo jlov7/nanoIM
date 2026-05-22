@@ -504,6 +504,10 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
   - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
   - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv lock --check`
+  - `uv build`
+  - `git diff --check`
   - `PATH="$PWD/.venv/bin:$PATH" uv lock --check`
   - `git diff --check`
 - Scores:
@@ -675,4 +679,68 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - README launch polish now avoids network badge dependencies and private CI visibility traps.
 - Next experiment: The next scientific extension remains a consented natural event-log corpus with a separate data card, scorecard, and external-validity gate.
 - Blockers: No local blockers. Public recognition still depends on publication and independent reviewer engagement; no repo-controlled work can guarantee that.
+- STATUS: READY FOR HUMAN RELEASE REVIEW
+
+## Loop 19 - Hugging Face and release-engineering credibility pass
+
+- Milestone: Added the public-distribution layer needed for a stronger Hugging Face and frontier-lab review path: Hub-ready dataset/model/static Space templates, deterministic HF export, local release-security audit, SBOM/checksum bundle builder, Dependabot metadata, security/release workflows, and CI artifact upload.
+- Commands run:
+  - `rg -n "nanoIM|nanoim|frontier|Karpathy|release gate" /Users/jasonlovell/.codex/memories/MEMORY.md`
+  - `git status --short && git branch --show-current && git log -1 --oneline`
+  - `sed -n '1,220p' .codex/PLANS.md`
+  - `sed -n '1,220p' .codex/SCRATCHPAD.md`
+  - `rg --files -g '.github/**' -g 'nanoim/*.py' -g 'tests/*.py' -g '*.md' -g '*.yml' -g '*.yaml' -g '.gitignore' -g 'assets/**'`
+  - `sed -n '1,260p' nanoim/audit_release.py`
+  - `sed -n '1,300p' nanoim/grade_release.py`
+  - `sed -n '1,320p' nanoim/repro.py`
+  - `sed -n '1,360p' nanoim/frontier_judge.py`
+  - `sed -n '360,760p' nanoim/frontier_judge.py`
+  - `sed -n '1,280p' nanoim/hf_export.py`
+  - `sed -n '1,260p' nanoim/release_bundle.py`
+  - `sed -n '1,260p' nanoim/security_audit.py`
+  - `sed -n '1,260p' .github/workflows/ci.yml`
+  - `sed -n '1,260p' README.md`
+  - `sed -n '260,470p' README.md`
+  - `python3 -m py_compile nanoim/hf_export.py nanoim/release_bundle.py nanoim/security_audit.py nanoim/audit_release.py nanoim/grade_release.py nanoim/frontier_judge.py nanoim/repro.py`
+  - `uv build`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.security_audit --out reports/security_audit.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+- Scores:
+  - Hugging Face manifest: dataset/model/static Space repos present; claim boundary says no natural audio/video or human-subject validation is claimed.
+  - Release-security audit: `status=pass`, 8 checks passing, 0 failures, 173 tracked/untracked-not-ignored files scanned.
+  - Public release audit: `status=pass`, including HF cards and security audit checks.
+  - Release grade: `ready=true`, `score=100/100`, no missing artifacts.
+  - Symbolic release judgement: `frontier_ready=true`, `score=100/100`, `verdict=symbolic-release-gate-passed`, `hard_blockers=[]`.
+  - Recognition readiness: `recognition_ready=true`, `score=10/10`.
+  - Human-event protocol readiness: `human_event_protocol_ready=true`, `score=10/10`.
+  - External validity sidecar: `ready=false`, `score=0/1`, `natural_human_event_corpus_present=false`.
+  - Tests: `pytest` 39 passed.
+  - Packaging: `uv build` produced `dist/nanoim-0.1.0.tar.gz` and `dist/nanoim-0.1.0-py3-none-any.whl`.
+  - Release bundle: `reports/release_bundle_manifest.json` written with SBOM, package artifacts, HF bundle, evidence reports, and `SHA256SUMS`.
+  - Whitespace check: `git diff --check` passed.
+- Failures:
+  - A direct self-judgement framed as "frontier/Karpathy-grade" is credibility-dangerous because it can read as prestige prediction rather than evidence. The public artifact needed more distribution-grade proof and less vanity language.
+  - The prior release did not have HF-native cards, `.hfignore`, a generated Hub manifest, a security audit, a release bundle, or tag/manual release provenance workflow.
+  - The first design for HF export copied generated release-grade/judgement files into the model bundle, which would have made the HF manifest easier to stale-cycle.
+  - A final `git diff --check` caught extra blank lines at EOF in three new tests. Removing them correctly made the frontier judge drop to `97/100` until the reproducibility manifest was regenerated.
+- Fixes:
+  - Added `hf/` templates for dataset, model, and static Space cards plus `nanoim.hf_export`.
+  - Added `.hfignore`, `.github/dependabot.yml`, `.github/workflows/security.yml`, and `.github/workflows/release.yml`.
+  - Added `nanoim.security_audit` and tests for token/path/size/Hub hygiene checks.
+  - Added `nanoim.release_bundle` with a CycloneDX-style SBOM, deterministic UUID serial, `SHA256SUMS`, and release manifest.
+  - Wired HF/security artifacts into public audit, release grade, reproducibility hashing, CI, docs, source map, README, claim ledger, and reviewer packets.
+  - Removed generated grade/judgement JSON from the HF model export to avoid manifest self-cycles.
+  - Refreshed `reports/reproducibility.json`, release grade, symbolic judgement, and release bundle after the whitespace-only test cleanup.
+  - Changed public-facing judgement language to "symbolic release judgement" and `symbolic-release-gate-passed` while preserving the machine key `frontier_ready` for compatibility.
+- Design changes:
+  - Hugging Face upload remains explicit and manual; nanoIM builds a local package and never stores or uses Hub credentials.
+  - Public claims now distinguish release-grade evidence from external recognition; no repo-controlled score claims to guarantee how any specific researcher will react.
+  - The release bundle is deliberately an output artifact, not a canonical hash input, so it can include the latest hash manifest and judgement without self-reference.
+- Next experiment: The next real scientific extension remains a consented natural event-log corpus with its own dataset card, transfer scorecard, and external-validity gate.
+- Blockers: No local blockers after the final verification rerun. Hosted CI still must be watched after commit/push.
 - STATUS: READY FOR HUMAN RELEASE REVIEW

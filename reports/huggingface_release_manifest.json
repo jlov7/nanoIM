@@ -1,0 +1,228 @@
+{
+  "claim_boundary": "The bundle publishes a controlled symbolic temporal-aliasing artifact. It does not claim natural audio/video understanding or human-subject validation.",
+  "files": [
+    {
+      "bytes": 78,
+      "path": "dataset/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 614,
+      "path": "dataset/CITATION.cff",
+      "sha256": "3834c0ed706dcc698b36ec795b8eec71fa6d412c8b3472cd8d84fb581e8e5e8b"
+    },
+    {
+      "bytes": 2463,
+      "path": "dataset/DATASET_CARD.md",
+      "sha256": "648b68434f9213087728767e629e0de2767450e05641140b2f862d7b9efe3f96"
+    },
+    {
+      "bytes": 1069,
+      "path": "dataset/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 2406,
+      "path": "dataset/README.md",
+      "sha256": "95d65c46a5ce2c0202d5a1962ff562b5db322d2ef80e1c73dd59ba5ce515b08b"
+    },
+    {
+      "bytes": 1824972,
+      "path": "dataset/data/hard.jsonl",
+      "sha256": "c8a85c2acedb537ac3338850cdf0a3b103ec2c24e9712457605f7dfd1f59fbaa"
+    },
+    {
+      "bytes": 618756,
+      "path": "dataset/data/mini.jsonl",
+      "sha256": "27ba7391524f9f843c23bb46ea2f9e2a1da4f0782e314f605e8264957efa69b5"
+    },
+    {
+      "bytes": 3875052,
+      "path": "dataset/data/noisy.jsonl",
+      "sha256": "29641b5a08b594357836dda30aab2d2b0594f08c21910aefb75c9de615da92ed"
+    },
+    {
+      "bytes": 21405,
+      "path": "dataset/data/pilot.jsonl",
+      "sha256": "94779a84f8e59c795779a96d62ec0a4715c521ff6eb8ecf0639f47f2b794881e"
+    },
+    {
+      "bytes": 757,
+      "path": "dataset/data/pilot_events.jsonl",
+      "sha256": "1e3105117c58bdea1b99777731ce0c3d9972ed63edda7e392a76da312be9dd98"
+    },
+    {
+      "bytes": 2087,
+      "path": "dataset/docs/schema.md",
+      "sha256": "409548ba7792348080513712823c609c5919cc061ca2434a8edb537099bc962f"
+    },
+    {
+      "bytes": 78,
+      "path": "model/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 614,
+      "path": "model/CITATION.cff",
+      "sha256": "3834c0ed706dcc698b36ec795b8eec71fa6d412c8b3472cd8d84fb581e8e5e8b"
+    },
+    {
+      "bytes": 1069,
+      "path": "model/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 1770,
+      "path": "model/MODEL_CARD.md",
+      "sha256": "13b7a156f1cb0fbf018688e92aecede25a8e4183b1fb7e1845f0d4b659e3780f"
+    },
+    {
+      "bytes": 2802,
+      "path": "model/README.md",
+      "sha256": "74b2ed91370dfa9b2cb06156870a1a69ac44e237d7b230afefd81a077e502e01"
+    },
+    {
+      "bytes": 140017,
+      "path": "model/checkpoints/hard/best.pt",
+      "sha256": "6ff6d564ad1a3708f4580390fd8d2cdfeb45c729dd06deeecd553c615ed2d585"
+    },
+    {
+      "bytes": 293681,
+      "path": "model/checkpoints/noisy/best.pt",
+      "sha256": "fafccbd7e55b48a6b58919cb2f32bc2639ee9a636c7e7ba621dad8bd26d1aa6e"
+    },
+    {
+      "bytes": 87793,
+      "path": "model/checkpoints/tiny/best.pt",
+      "sha256": "b665173a6d447f19f32ed2ea3949d179c6c140514ae80a59549605b908aa2ff8"
+    },
+    {
+      "bytes": 511411,
+      "path": "model/checkpoints/transformer_hard/best.pt",
+      "sha256": "4719a9d42b5dd6fa8f6ce333ba7b086daafc66872522be1ef89df2ef165bb3ae"
+    },
+    {
+      "bytes": 314,
+      "path": "model/configs/hard.yaml",
+      "sha256": "011143ca02b00ac9d3b59b4aa64006c7a6976be4845b3db732b799fe69ba276f"
+    },
+    {
+      "bytes": 317,
+      "path": "model/configs/noisy.yaml",
+      "sha256": "aaf0e616a6ab22ec876642270c82f0900957871472d9b51029b6e52ebfafdd90"
+    },
+    {
+      "bytes": 288,
+      "path": "model/configs/tiny.yaml",
+      "sha256": "acfdbb709c34b5a9f386684dc50ed8dc7d3bc598ee38e2fb09534bc9dca27e77"
+    },
+    {
+      "bytes": 407,
+      "path": "model/configs/transformer_hard.yaml",
+      "sha256": "69c6f409361536d9b6fdb8b97b6051ff8c4943819d1d2943be988b2d09dad373"
+    },
+    {
+      "bytes": 15393,
+      "path": "model/reports/hard_scorecard.json",
+      "sha256": "8118fbad95a0d721bfb5a969742ba8c3270bbcce383127d284f87cebacf2a987"
+    },
+    {
+      "bytes": 90676,
+      "path": "model/reports/hard_sweep.json",
+      "sha256": "c83903eaaf79ddffee8172ffb013550a644ec5ffdf6bc17b1830cb8e8c7e3224"
+    },
+    {
+      "bytes": 16150,
+      "path": "model/reports/noisy_scorecard.json",
+      "sha256": "fbe1723a2c594a2c9e09467be29851ac784468f8972d44f273684b2a3186c2b6"
+    },
+    {
+      "bytes": 87743,
+      "path": "model/reports/noisy_sweep.json",
+      "sha256": "a76f9f7f50ca7f832d167ca33d8811cb761fea0a03585dae58db2a24b8c8b56c"
+    },
+    {
+      "bytes": 4852,
+      "path": "model/reports/release_verification.json",
+      "sha256": "ff651c4887f3ba11717c688acfc0f74d4df4e8f89e8bac996421f8b6f9da2f70"
+    },
+    {
+      "bytes": 15337,
+      "path": "model/reports/transformer_hard_scorecard.json",
+      "sha256": "1d6380d8102f7c3429e3b6c716499303ddbe4c2f9d080a404e36a17ab0ff01b6"
+    },
+    {
+      "bytes": 78,
+      "path": "space/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 1069,
+      "path": "space/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 620,
+      "path": "space/README.md",
+      "sha256": "29b3656271fc3a5d63fe761add73f97772d88b4337e92c3ab585fbbbf893de7c"
+    },
+    {
+      "bytes": 6271,
+      "path": "space/assets/nanoim-hero.svg",
+      "sha256": "f1a7e7581c19b117e38ad8a1bc06a097907ac3fd3155bb965ae9db0bd20f1b95"
+    },
+    {
+      "bytes": 4562,
+      "path": "space/assets/proof-spine.svg",
+      "sha256": "d28a8d556950bfa25ee3f39925352cefc05c58307bea5a4ba3cca08b633a414a"
+    },
+    {
+      "bytes": 2517,
+      "path": "space/assets/release-badges.svg",
+      "sha256": "10de54668db581e8004161bb7b36c8c3cc7e39dd35c2b5c3065b581560e69102"
+    },
+    {
+      "bytes": 4644,
+      "path": "space/index.html",
+      "sha256": "bd44f42bfcf44595f03937466af83dd05c9fcfec638747c4487710f6d27e2c1b"
+    },
+    {
+      "bytes": 3330,
+      "path": "space/release_summary.md",
+      "sha256": "df440bc6513a1a998a91febbe81634209feb478be77da50a442ebe276b9eabb3"
+    },
+    {
+      "bytes": 14249,
+      "path": "space/timeline_gallery.html",
+      "sha256": "495fafd83ce8dce447afc7a41b5e4fc445bd9c00b235450d2a584921662d3965"
+    }
+  ],
+  "generated_at": "2026-05-22T14:01:08Z",
+  "repos": {
+    "dataset": {
+      "card": "README.md",
+      "configs": [
+        "mini",
+        "hard",
+        "noisy",
+        "pilot"
+      ],
+      "path": "dist/huggingface/dataset",
+      "type": "dataset"
+    },
+    "model": {
+      "card": "README.md",
+      "library_name": "pytorch",
+      "path": "dist/huggingface/model",
+      "type": "model"
+    },
+    "space": {
+      "app_file": "index.html",
+      "card": "README.md",
+      "path": "dist/huggingface/space",
+      "sdk": "static",
+      "type": "space"
+    }
+  },
+  "scope": "Local Hugging Face publication bundle. No upload is performed by this command."
+}

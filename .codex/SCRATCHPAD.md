@@ -1,10 +1,10 @@
 ## Current Task
 
-Harden nanoIM's private pre-public release surface so the package, CI, local badges, frontier judge, and claim boundaries survive a stricter skeptical review.
+Harden nanoIM's private pre-public release surface so the package, CI, Hugging Face publication kit, security audit, release bundle, local badges, symbolic release judge, and claim boundaries survive a stricter skeptical review.
 
 ## Status
 
-Implementation and early gates are green. Final steps are run-log refresh, final audit/repro/grade/judge/test/build verification, commit, push, and hosted CI watch.
+Implementation and early gates are green. Final steps are final audit/repro/grade/judge/test/build/bundle verification, commit, push, and hosted CI watch.
 
 ## Plan
 
@@ -27,7 +27,8 @@ Implementation and early gates are green. Final steps are run-log refresh, final
 17. [x] Harden CI with pinned actions, read-only permissions, lockfile check, frozen install, and package build.
 18. [x] Replace dynamic badge-service README badges with committed local SVG badges.
 19. [x] Refactor frontier judgement to score the symbolic release at `100/100` while reporting natural human-event validity as a separate `0/1` sidecar.
-20. [ ] Commit, push, and verify hosted CI on the hardened release.
+20. [x] Add Hugging Face dataset/model/static Space templates, deterministic export, release-security audit, release bundle, Dependabot, and security/release workflows.
+21. [ ] Commit, push, and verify hosted CI on the hardened release.
 
 ## Decisions Made
 
@@ -48,3 +49,5 @@ Implementation and early gates are green. Final steps are run-log refresh, final
 - Frontier judgement currently reports `frontier_ready=true`, `score=99/100`, and no hard blockers after the manifest/grade/judge stabilization loop.
 - Frontier judgement now reports `frontier_ready=true`, `score=100/100`, with `external_validity.score=0/1` and `natural_human_event_corpus_present=false`.
 - Remote `origin` exists at private GitHub repo `jlov7/nanoIM`; push and hosted CI watch remain the final release-hardening gate.
+- Hugging Face export is local-only and creates dataset/model/static Space directories under `dist/huggingface`; upload remains an explicit maintainer action.
+- Public-facing judgement language is now "symbolic release judgement" and `symbolic-release-gate-passed`; the JSON key `frontier_ready` remains for compatibility.

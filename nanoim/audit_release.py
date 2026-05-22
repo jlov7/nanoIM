@@ -13,6 +13,11 @@ from typing import Any
 PUBLIC_FILES = (
     "LICENSE",
     "CITATION.cff",
+    ".hfignore",
+    ".github/dependabot.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/release.yml",
     "DATASET_CARD.md",
     "MODEL_CARD.md",
     "FRONTIER_REVIEW_RUBRIC.md",
@@ -28,7 +33,14 @@ PUBLIC_FILES = (
     "docs/lab_review_packet.md",
     "docs/human_event_corpus_protocol.md",
     "docs/reproduction.md",
+    "docs/huggingface_release.md",
+    "docs/release_engineering.md",
     "docs/launch_packet.md",
+    "hf/README.md",
+    "hf/dataset/README.md",
+    "hf/model/README.md",
+    "hf/space/README.md",
+    "hf/space/index.html",
     "paper/temporal_aliasing.md",
     "paper/the_interaction_bottleneck.md",
     "HOSTILE_REVIEW.md",
@@ -38,6 +50,8 @@ PUBLIC_FILES = (
     "reports/frontier_judgement.json",
     "reports/frontier_judgement.md",
     "reports/human_event_protocol_audit.json",
+    "reports/huggingface_release_manifest.json",
+    "reports/security_audit.json",
     "reports/timeline_gallery.html",
 )
 
@@ -46,6 +60,11 @@ TEXT_AUDIT_GLOBS = (
     "docs/*.md",
     "paper/*.md",
     "reports/*.md",
+    "hf/*.md",
+    "hf/*/*.md",
+    ".github/*.yml",
+    ".github/workflows/*.yml",
+    "hf/space/*.html",
     "nanoim/*.py",
     "nanoim/**/*.py",
     "tests/*.py",
@@ -107,12 +126,31 @@ def audit(root: Path) -> dict[str, Any]:
 
     release = _read_json(root / "reports/release_verification.json")
     grade = _read_json(root / "reports/release_grade.json")
+    security = _read_json(root / "reports/security_audit.json")
+    hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
     checks.append(_check(release.get("status") == "pass", "release_verifier_passes", "release_verification.status"))
     checks.append(
         _check(
             grade.get("ready") is True and float(grade.get("score", 0)) >= 92,
             "release_grade_ready",
             f"ready={grade.get('ready')} score={grade.get('score')}/{grade.get('max_score')}",
+        )
+    )
+    checks.append(
+        _check(
+            security.get("status") == "pass",
+            "release_security_audit_passes",
+            f"security_audit.status={security.get('status')}",
+        )
+    )
+    checks.append(
+        _check(
+            "dataset" in hf_manifest.get("repos", {})
+            and "model" in hf_manifest.get("repos", {})
+            and "space" in hf_manifest.get("repos", {})
+            and "does not claim natural audio/video" in hf_manifest.get("claim_boundary", ""),
+            "huggingface_manifest_scoped",
+            "HF bundle manifest covers dataset/model/space and states the claim boundary",
         )
     )
     checks.append(
@@ -134,6 +172,21 @@ def audit(root: Path) -> dict[str, Any]:
 
     dataset_card = (root / "DATASET_CARD.md").read_text(encoding="utf-8") if (root / "DATASET_CARD.md").exists() else ""
     model_card = (root / "MODEL_CARD.md").read_text(encoding="utf-8") if (root / "MODEL_CARD.md").exists() else ""
+    hf_dataset_card = (
+        (root / "hf/dataset/README.md").read_text(encoding="utf-8")
+        if (root / "hf/dataset/README.md").exists()
+        else ""
+    )
+    hf_model_card = (
+        (root / "hf/model/README.md").read_text(encoding="utf-8")
+        if (root / "hf/model/README.md").exists()
+        else ""
+    )
+    hf_space_card = (
+        (root / "hf/space/README.md").read_text(encoding="utf-8")
+        if (root / "hf/space/README.md").exists()
+        else ""
+    )
     checks.append(
         _check(
             all(term in dataset_card for term in ("Anti-Leakage", "Out Of Scope", "Limitations")),
@@ -148,6 +201,16 @@ def audit(root: Path) -> dict[str, Any]:
             "model card includes intended use, safety, and limitations",
         )
     )
+    checks.append(
+        _check(
+            "license: mit" in hf_dataset_card
+            and "configs:" in hf_dataset_card
+            and "library_name: pytorch" in hf_model_card
+            and "sdk: static" in hf_space_card,
+            "huggingface_cards_scoped",
+            "HF dataset/model/space cards include required metadata",
+        )
+    )
 
     readme = (root / "README.md").read_text(encoding="utf-8") if (root / "README.md").exists() else ""
     checks.append(
@@ -159,7 +222,8 @@ def audit(root: Path) -> dict[str, Any]:
                     "assets/readme/release-badges.svg",
                     "assets/readme/proof-spine.svg",
                     "local release gate 100/100",
-                    "local review proxy 100/100",
+                    "symbolic release gate 100/100",
+                    "Hugging Face",
                     "Hosted CI is enabled",
                     "Start Here For Reviewers",
                     "Personal Work Disclaimer",

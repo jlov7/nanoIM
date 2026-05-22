@@ -13,6 +13,8 @@ uv sync --dev
 uv run pytest
 uv build
 uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
@@ -26,6 +28,8 @@ Then inspect:
 - `CLAIM_LEDGER.md`
 - `reports/timeline_gallery.html`
 - `reports/frontier_judgement.md`
+- `reports/huggingface_release_manifest.json`
+- `docs/release_engineering.md`
 - `docs/human_event_corpus_protocol.md`
 - `HOSTILE_REVIEW.md`
 - `AUTHOR_RESPONSE.md`
@@ -52,7 +56,7 @@ Then inspect:
 | Noisy timing-scramble drop | `0.5625` |
 | Noisy stream-mismatch drop | `0.6250` |
 | Noisy label-permutation drop | `0.7494` |
-| Frontier judgement | `100/100`, `frontier_ready=true` |
+| Symbolic release judgement | `100/100`, `frontier_ready=true` |
 | External validity sidecar | `0/1`, `natural_human_event_corpus_present=false` |
 
 ## How To Attack It

@@ -31,6 +31,16 @@
       "pass": true
     },
     {
+      "detail": "security_audit.status=pass",
+      "name": "release_security_audit_passes",
+      "pass": true
+    },
+    {
+      "detail": "HF bundle manifest covers dataset/model/space and states the claim boundary",
+      "name": "huggingface_manifest_scoped",
+      "pass": true
+    },
+    {
       "detail": "hard/noisy transcript paired separation remains zero",
       "name": "transcript_pair_separation_zero",
       "pass": true
@@ -48,6 +58,11 @@
     {
       "detail": "model card includes intended use, safety, and limitations",
       "name": "model_card_scoped",
+      "pass": true
+    },
+    {
+      "detail": "HF dataset/model/space cards include required metadata",
+      "name": "huggingface_cards_scoped",
       "pass": true
     },
     {

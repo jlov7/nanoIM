@@ -25,6 +25,8 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Reviewer guide: `docs/reviewer_guide.md`
 - Lab review packet: `docs/lab_review_packet.md`
 - Human event corpus protocol: `docs/human_event_corpus_protocol.md`
+- Hugging Face release guide: `docs/huggingface_release.md`
+- Release engineering guide: `docs/release_engineering.md`
 
 ## Package And CLI
 
@@ -42,7 +44,10 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Release verifier: `nanoim/verify_release.py`
 - Release grader: `nanoim/grade_release.py`
 - Public-release auditor: `nanoim/audit_release.py`
-- Frontier judge: `nanoim/frontier_judge.py`
+- Release-security auditor: `nanoim/security_audit.py`
+- Hugging Face export builder: `nanoim/hf_export.py`
+- Release bundle builder: `nanoim/release_bundle.py`
+- Symbolic release judge: `nanoim/frontier_judge.py`
 - Reproducibility manifest writer: `nanoim/repro.py`
 
 ## Data Suites
@@ -104,7 +109,10 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release verification: `reports/release_verification.json`
 - Release audit: `reports/audit_release.json`
 - Release grade: `reports/release_grade.json`
-- Frontier judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
+- Release-security audit: `reports/security_audit.json`
+- Hugging Face export manifest: `reports/huggingface_release_manifest.json`
+- Release bundle manifest: `reports/release_bundle_manifest.json`
+- Symbolic release judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
 - Human event protocol audit: `reports/human_event_protocol_audit.json`
 - Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`
@@ -132,12 +140,27 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Pilot/control tests: `tests/test_pilot_controls.py`
 - Public-release audit test: `tests/test_audit_release.py`
 - Frontier judgement test: `tests/test_frontier_judge.py`
+- Hugging Face export test: `tests/test_hf_export.py`
+- Release bundle test: `tests/test_release_bundle.py`
+- Release-security audit test: `tests/test_security_audit.py`
+
+## Hugging Face And Release Packaging
+
+- HF templates: `hf/README.md`, `hf/dataset/README.md`, `hf/model/README.md`, `hf/space/README.md`, `hf/space/index.html`
+- Root Hub hygiene: `.hfignore`
+- Dependabot metadata: `.github/dependabot.yml`
+- Security workflow: `.github/workflows/security.yml`
+- Release workflow: `.github/workflows/release.yml`
+
+`nanoim.hf_export` writes a local dataset/model/static Space package under `dist/huggingface` and records file hashes in `reports/huggingface_release_manifest.json`. `nanoim.release_bundle` collects package artifacts, an SBOM, checksums, evidence reports, and the HF package into `dist/release/nanoim-0.1.0`.
 
 ## CI
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
+- Scheduled security workflow: `.github/workflows/security.yml`
+- Tag/manual release workflow: `.github/workflows/release.yml`
 
-CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, grades the release, and runs the frontier judgement rubric.
+CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, builds the HF bundle, audits release-security and public metadata/docs, refreshes reproducibility hashes, grades the release, runs the symbolic release judgement rubric, builds the checksummed release bundle, and uploads the bundle as a CI artifact.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction

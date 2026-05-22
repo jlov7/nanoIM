@@ -5,7 +5,8 @@
 The project uses `uv` and runs without paid API keys.
 
 ```bash
-uv sync --dev
+uv lock --check
+uv sync --dev --frozen
 ```
 
 The recorded local release run used Python 3.12.10, PyTorch 2.12.0, macOS 26.5, Apple M4 Max, 48 GB RAM, and MPS acceleration.
@@ -55,18 +56,25 @@ uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
+uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
+uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
 
 ## Reading the Evidence
 
 - `reports/release_verification.json`: pass/fail scientific gate.
 - `reports/audit_release.json`: public artifact audit for metadata, cards, docs, and claim hygiene.
+- `reports/security_audit.json`: local release-security scan for tokens, forbidden tracked paths, file-size policy, Hub hygiene, and workflow metadata.
+- `reports/huggingface_release_manifest.json`: manifest for the local Hugging Face dataset/model/static Space export.
+- `reports/release_bundle_manifest.json`: manifest for the checksummed package/evidence bundle.
 - `reports/release_grade.json`: 100-point release-readiness score.
-- `reports/frontier_judgement.json` and `reports/frontier_judgement.md`: harsher elite-review proxy score.
+- `reports/frontier_judgement.json` and `reports/frontier_judgement.md`: harsher symbolic-release proxy score.
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.
 - `reports/failure_report.md`: preserved model failures and interpretation.
@@ -75,6 +83,11 @@ uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --m
 - `reports/transformer_hard_controls.json`: Transformer stream/label negative controls.
 - `data/pilot_events.jsonl` and `data/pilot.jsonl`: scripted local event pilot and converted alias pairs.
 - `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`: reviewer-facing release context.
+- `docs/huggingface_release.md` and `docs/release_engineering.md`: Hub and package-release instructions.
+
+## Generated Artifacts Policy
+
+The committed data, scorecards, checkpoints, timeline HTML, and release reports are intentional evidence, not accidental generated clutter. They let reviewers inspect the exact release claim without retraining first. `nanoim.repro` hashes the canonical evidence files, while `.gitignore` keeps non-canonical reruns and build products out of commits.
 
 To capture fresh live timings instead of replaying the committed pilot events, run:
 
