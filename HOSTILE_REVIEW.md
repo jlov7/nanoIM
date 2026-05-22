@@ -33,3 +33,15 @@ An interaction model should not only get the final critical label. It should avo
 ## 8. The paper might overclaim.
 
 The result is symbolic and controlled. Any claim of production dialogue competence, natural multimodal intelligence, or frontier-model parity would be unsupported.
+
+## 9. A second model family might be token credibility.
+
+Adding a Transformer only matters if it is trained from scratch, evaluated on the same held-out alias contract, and wired into release gates. Otherwise it is a cosmetic architecture toggle.
+
+## 10. The pilot could be misleading.
+
+A scripted local event trace is not a real conversational dataset. If the README frames it as real-world validation, the release overclaims.
+
+## 11. Negative controls could be decorative.
+
+Adversarial controls are only useful if they break the intended information channel and the release fails when the drops disappear. Otherwise they are just extra JSON files.

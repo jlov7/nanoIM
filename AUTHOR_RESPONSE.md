@@ -31,3 +31,15 @@ Fixed with per-timestep sequence supervision and causal trajectory evaluation. S
 ## 8. Overclaiming risk
 
 Bounded in README, related work, paper, hostile review, and launch draft. The project says: this is a small symbolic lab showing a structural transcript bottleneck, not a deployed realtime multimodal model. The key limitation is explicit, and the evidence is restricted to the controlled symbolic suites.
+
+## 9. Second model-family concern
+
+Fixed by adding a tiny causal Transformer path to `nanoim/model.py`, training it from scratch with `configs/transformer_hard.yaml`, saving `runs/transformer/hard/seed_7/best.pt`, and gating `reports/transformer_hard_scorecard.json` in the release verifier. It reaches hard-suite TAA `0.95` and delta versus transcript oracle `+0.45`. Its stream and label corruption controls are gated separately in `reports/transformer_hard_controls.json`.
+
+## 10. Pilot-overclaim concern
+
+Accepted and bounded. The pilot importer is explicitly described as scripted local events with measured timing. It proves the ingestion and alias-contract shape, not natural audio/video generalization. The synthetic-trained hard checkpoint reaches only TAA `0.50` on the pilot examples; that is recorded as a limitation while the rule harness verifies the event semantics.
+
+## 11. Negative-control concern
+
+Fixed with release-gated destructive controls. On noisy seed 7, scrambling timing drops TAA by `0.5625`, mismatching critical streams drops TAA by `0.6250`, and permuting held-out labels drops TAA by `0.7494`. On the hard Transformer checkpoint, stream mismatch drops TAA by `0.6417` and label permutation drops TAA by `0.7673`. `nanoim.verify_release` fails if these drops fall below threshold.

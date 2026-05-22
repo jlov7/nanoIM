@@ -99,6 +99,18 @@ Every implementation detail must serve this claim.
    - `AUTHOR_RESPONSE.md`.
 14. Release grader: `python -m nanoim.grade_release --out reports/release_grade.json`.
 
+## Frontier Credibility Extensions
+
+The public-grade release also ships these scrutiny-oriented extensions:
+
+1. A second tiny model family, `architecture: transformer`, trained from scratch under `configs/transformer_hard.yaml`.
+2. An instrumented local pilot importer: `python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl`.
+3. Adversarial negative controls: `python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json`.
+4. Release gates that fail if Transformer evidence, pilot alias contracts, adversarial-control drops, or reproducibility hashes go missing.
+5. A launch packet and reproduction transcript tying the machine-readable evidence to human-readable claims.
+
+The pilot importer must be described honestly. It is a scripted local event trace with measured wall-clock event timing. It is not evidence of real audio/video understanding.
+
 ## Hard Scientific Target
 
 The micro-turn model should beat transcript-only by at least `+0.40` on held-out temporal-aliasing accuracy.
@@ -134,6 +146,8 @@ python -m nanoim.data.generate --suite mini --out data/mini.jsonl
 python -m nanoim.train --config configs/tiny.yaml
 python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
 python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
+python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
+python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
 python -m nanoim.grade_release --out reports/release_grade.json
 pytest
 ```

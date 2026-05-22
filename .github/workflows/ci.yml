@@ -20,6 +20,8 @@ jobs:
         run: uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
       - name: Generate noisy suite
         run: uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
+      - name: Replay pilot event trace
+        run: uv run python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
       - name: Run tests
         run: uv run pytest
       - name: Train tiny model
@@ -38,6 +40,12 @@ jobs:
         run: uv run python -m nanoim.eval --baseline rule --suite hard --data data/hard.jsonl --out reports/hard_rule_scorecard.json
       - name: Run hard multi-seed sweep
         run: uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
+      - name: Train Transformer hard model
+        run: uv run python -m nanoim.train --config configs/transformer_hard.yaml
+      - name: Evaluate Transformer hard model
+        run: uv run python -m nanoim.eval --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/transformer_hard_scorecard.json
+      - name: Run Transformer hard controls
+        run: uv run python -m nanoim.controls --data data/hard.jsonl --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --out reports/transformer_hard_controls.json
       - name: Train noisy model
         run: uv run python -m nanoim.train --config configs/noisy.yaml
       - name: Evaluate noisy model
@@ -48,8 +56,14 @@ jobs:
         run: uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_nb_scorecard.json
       - name: Evaluate noisy rule baseline
         run: uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
+      - name: Evaluate pilot checkpoint transfer
+        run: uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json
+      - name: Evaluate pilot rule harness
+        run: uv run python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json
       - name: Run noisy multi-seed sweep
         run: uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+      - name: Run adversarial controls
+        run: uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
       - name: Render timeline
         run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
       - name: Render timeline gallery

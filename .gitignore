@@ -15,6 +15,8 @@ runs/*
 !data/mini.jsonl
 !data/hard.jsonl
 !data/noisy.jsonl
+!data/pilot.jsonl
+!data/pilot_events.jsonl
 !reports/
 !reports/scorecard.json
 !reports/transcript_scorecard.json
@@ -31,6 +33,11 @@ runs/*
 !reports/noisy_rule_scorecard.json
 !reports/noisy_sweep.json
 !reports/noisy_*_seed_*_scorecard.json
+!reports/transformer_hard_scorecard.json
+!reports/pilot_scorecard.json
+!reports/pilot_rule_scorecard.json
+!reports/adversarial_controls.json
+!reports/transformer_hard_controls.json
 !reports/release_verification.json
 !reports/release_grade.json
 !reports/reproducibility.json
@@ -59,4 +66,12 @@ runs/noisy/full/*
 runs/noisy/full/seed_7/*
 !runs/noisy/full/seed_7/best.pt
 !runs/noisy/full/seed_7/train_metrics.json
+!runs/transformer/
+runs/transformer/*
+!runs/transformer/hard/
+runs/transformer/hard/*
+!runs/transformer/hard/seed_7/
+runs/transformer/hard/seed_7/*
+!runs/transformer/hard/seed_7/best.pt
+!runs/transformer/hard/seed_7/train_metrics.json
 !.gitkeep

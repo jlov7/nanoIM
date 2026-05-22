@@ -1,6 +1,7 @@
 {
   "ablation_name": "full",
   "ablations": [],
+  "architecture": "rule_harness",
   "by_split": {
     "test": {
       "action_accuracy": 0.75,
@@ -826,7 +827,7 @@
     "wait_vs_speak_accuracy": 0.6363636363636364
   },
   "model": "rule_harness",
-  "run_id": "20260521T124338Z",
+  "run_id": "20260521T135233Z",
   "suite": "hard",
   "transcript_naive_bayes": {
     "metrics": {

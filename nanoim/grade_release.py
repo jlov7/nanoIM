@@ -50,6 +50,7 @@ def grade(root: Path) -> dict[str, Any]:
     release = _read_json(root / "reports/release_verification.json")
     hard = _read_json(root / "reports/hard_scorecard.json")
     noisy = _read_json(root / "reports/noisy_scorecard.json")
+    transformer = _read_json(root / "reports/transformer_hard_scorecard.json")
     hard_sweep = _read_json(root / "reports/hard_sweep.json")
     noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
     repro = _read_json(root / "reports/reproducibility.json")
@@ -81,9 +82,12 @@ def grade(root: Path) -> dict[str, Any]:
         "reports/release_summary.md",
         "docs/reproduction.md",
         "docs/launch_post_draft.md",
+        "docs/launch_packet.md",
         "HOSTILE_REVIEW.md",
         "AUTHOR_RESPONSE.md",
         "reports/timeline.html",
+        "reports/timeline_gallery.html",
+        "reports/reproduction_transcript.md",
     )
     missing = [path for path in required_files if not (root / path).exists()]
 
@@ -91,8 +95,17 @@ def grade(root: Path) -> dict[str, Any]:
     noisy_taa = _metric(root / "reports/noisy_scorecard.json", "temporal_aliasing_accuracy")
     hard_delta = _metric(root / "reports/hard_scorecard.json", "delta_vs_transcript_oracle")
     noisy_delta = _metric(root / "reports/noisy_scorecard.json", "delta_vs_transcript_oracle")
+    transformer_taa = _metric(root / "reports/transformer_hard_scorecard.json", "temporal_aliasing_accuracy")
+    transformer_delta = _metric(root / "reports/transformer_hard_scorecard.json", "delta_vs_transcript_oracle")
     transcript_pair_sep = release["transcript_baselines"]["hard"]["paired_separation_rate"]
     noisy_timing_drop = release["noisy_timing_ablation"]["timing_drop"]
+    control_timing_drop = release["adversarial_controls"]["timing_scrambled_taa_drop"]
+    control_stream_drop = release["adversarial_controls"]["stream_mismatch_taa_drop"]
+    control_label_drop = release["adversarial_controls"]["label_permutation_taa_drop"]
+    transformer_control_stream_drop = release["transformer_hard_controls"]["stream_mismatch_taa_drop"]
+    transformer_control_label_drop = release["transformer_hard_controls"]["label_permutation_taa_drop"]
+    pilot_pairs = release["pilot_contract"]["pairs"]
+    pilot_transfer_taa = release["pilot_checkpoint_transfer"]["temporal_aliasing_accuracy"]
     hard_sweep_taa = hard_sweep["summary"]["full"]["temporal_aliasing_accuracy"]["mean"]
     hard_small_taa = hard_sweep["summary"]["small_model"]["temporal_aliasing_accuracy"]["mean"]
     noisy_sweep_taa = noisy_sweep["summary"]["full"]["temporal_aliasing_accuracy"]["mean"]
@@ -110,12 +123,14 @@ def grade(root: Path) -> dict[str, Any]:
             20
             if release.get("status") == "pass"
             and transcript_pair_sep == 0
+            and pilot_pairs >= 2
             and _has_all(temporal_note, ("flattening function", "Proposition", "balanced alias"))
             else 0,
             20,
             [
                 "release verifier passes",
                 "transcript pair separation is exactly zero",
+                "instrumented pilot alias contract is present",
                 "formal temporal-aliasing note states the balanced-pair bound",
             ],
         ),
@@ -133,11 +148,19 @@ def grade(root: Path) -> dict[str, Any]:
             ],
         ),
         "empirical_result": SectionGrade(
-            20 if hard_taa >= 0.90 and noisy_taa >= 0.85 and hard_delta >= 0.35 and noisy_delta >= 0.30 else 0,
+            20
+            if hard_taa >= 0.90
+            and noisy_taa >= 0.85
+            and transformer_taa >= 0.90
+            and hard_delta >= 0.35
+            and noisy_delta >= 0.30
+            and transformer_delta >= 0.35
+            else 0,
             20,
             [
                 f"hard TAA={hard_taa:.4f}, delta_vs_oracle={hard_delta:.4f}",
                 f"noisy TAA={noisy_taa:.4f}, delta_vs_oracle={noisy_delta:.4f}",
+                f"transformer hard TAA={transformer_taa:.4f}, delta_vs_oracle={transformer_delta:.4f}",
             ],
         ),
         "ablations_robustness": SectionGrade(
@@ -146,6 +169,11 @@ def grade(root: Path) -> dict[str, Any]:
             and hard_small_taa >= 0.80
             and noisy_sweep_taa >= 0.90
             and noisy_timing_drop >= 0.20
+            and control_timing_drop >= 0.40
+            and control_stream_drop >= 0.40
+            and control_label_drop >= 0.50
+            and transformer_control_stream_drop >= 0.40
+            and transformer_control_label_drop >= 0.50
             else 0,
             10,
             [
@@ -153,6 +181,8 @@ def grade(root: Path) -> dict[str, Any]:
                 f"hard small-model TAA mean={hard_small_taa:.4f}",
                 f"noisy full sweep TAA mean={noisy_sweep_taa:.4f}",
                 f"noisy no-timing drop={noisy_timing_drop:.4f}",
+                f"adversarial drops: timing={control_timing_drop:.4f}, stream={control_stream_drop:.4f}, label={control_label_drop:.4f}",
+                f"transformer control drops: stream={transformer_control_stream_drop:.4f}, label={transformer_control_label_drop:.4f}",
             ],
         ),
         "code_reproducibility": SectionGrade(
@@ -160,12 +190,13 @@ def grade(root: Path) -> dict[str, Any]:
             if not missing
             and artifact_hashes_current
             and (root / "configs/noisy.yaml").exists()
+            and (root / "configs/transformer_hard.yaml").exists()
             else 0,
             10,
             [
                 "canonical artifacts exist",
                 "reproducibility manifest hashes all canonical evidence",
-                "tiny/hard/noisy configs are committed",
+                "tiny/hard/noisy/transformer configs are committed",
             ],
         ),
         "visual_proof": SectionGrade(
@@ -223,10 +254,20 @@ def grade(root: Path) -> dict[str, Any]:
             "hard_delta_vs_transcript_oracle": hard_delta,
             "noisy_temporal_aliasing_accuracy": noisy_taa,
             "noisy_delta_vs_transcript_oracle": noisy_delta,
+            "transformer_hard_temporal_aliasing_accuracy": transformer_taa,
+            "transformer_hard_delta_vs_transcript_oracle": transformer_delta,
             "hard_sequence_action_accuracy": hard["metrics"]["sequence_action_accuracy"],
             "noisy_sequence_action_accuracy": noisy["metrics"]["sequence_action_accuracy"],
+            "transformer_sequence_action_accuracy": transformer["metrics"]["sequence_action_accuracy"],
             "noisy_timing_drop": noisy_timing_drop,
+            "adversarial_timing_scrambled_taa_drop": control_timing_drop,
+            "adversarial_stream_mismatch_taa_drop": control_stream_drop,
+            "adversarial_label_permutation_taa_drop": control_label_drop,
+            "transformer_stream_mismatch_taa_drop": transformer_control_stream_drop,
+            "transformer_label_permutation_taa_drop": transformer_control_label_drop,
             "hard_small_model_temporal_aliasing_accuracy": hard_small_taa,
+            "pilot_alias_pairs": pilot_pairs,
+            "pilot_checkpoint_transfer_temporal_aliasing_accuracy": pilot_transfer_taa,
         },
         "sections": {
             name: {

@@ -8,13 +8,17 @@ Chat Collapses Time. nanoIM Restores It.
 
 nanoIM is a tiny, from-scratch interaction-model lab for temporal aliasing. It shows that two interactions can have the same final transcript while requiring different actions because of timing, silence, interruption, visual cues, policy boundaries, or async tool events.
 
-Transcript-only baselines cannot separate balanced alias pairs: they see the same text on both sides. A tiny micro-turn GRU trained from scratch can, because it receives the missing interaction state.
+Transcript-only baselines cannot separate balanced alias pairs: they see the same text on both sides. Tiny micro-turn GRU and Transformer models trained from scratch can, because they receive the missing interaction state.
 
 ## Result
 
 On the hard symbolic suite, the transcript oracle bound is `0.50` temporal-aliasing accuracy and paired separation remains `0.00`. The micro-turn model reaches `0.95` TAA on seed 7 and `0.956 +/- 0.0079` over seeds 3/7/11.
 
 On the noisy counterbalanced suite, the micro-turn model reaches `0.9625` TAA on seed 7 and `0.946 +/- 0.0128` over seeds 3/7/11. Removing timing drops the noisy mean to `0.650`, which is the intended evidence that timestamps can be decisive in this construction.
+
+A tiny Transformer trained from scratch on the hard suite reaches TAA `0.95`, matching the GRU seed-7 result. Destructive controls on the noisy checkpoint are also gated: scrambling timing drops TAA by `0.5625`, mismatching critical streams drops it by `0.6250`, and permuting held-out labels drops it by `0.7494`.
+
+There is also a small pilot importer: a scripted local event trace with measured timing is converted into 2 alias pairs. It is included to show the ingestion shape, not to claim real audio/video generalization.
 
 ## Why It Matters
 
@@ -30,4 +34,5 @@ nanoIM is not a chatbot, not an agent framework, not a wrapper around a frontier
 - `paper/the_interaction_bottleneck.md` for the research-style writeup.
 - `paper/temporal_aliasing.md` for the formal toy argument.
 - `reports/timeline.html` for paired visual examples.
+- `docs/launch_packet.md` for the public evidence map.
 - `reports/release_verification.json` and `reports/release_grade.json` for machine-readable release evidence.

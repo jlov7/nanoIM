@@ -120,6 +120,8 @@ The temporal-aliasing thesis does not require a large model. It requires that th
 
 In nanoIM, the frontier release contract is intentionally small-model first: the empirical question is whether the native micro-turn representation separates alias pairs at all, not whether scale can compensate for a lossy transcript representation.
 
+The second model-family and adversarial-control checks are not part of the proof. They are empirical guards against a weaker interpretation: that one implementation accidentally fit a synthetic shortcut. A Transformer trained from scratch should still separate pairs if the representation is carrying the decisive variables, and destructive controls should sharply reduce performance when timing or non-transcript streams are broken.
+
 ## Experimental Prediction
 
 In nanoIM, a fair transcript-only baseline should show low paired separation because paired examples share identical transcript features. A tiny micro-turn model trained from scratch should materially outperform it on held-out aliasing pairs if the generator provides consistent labels and the non-transcript streams contain the decisive variables.

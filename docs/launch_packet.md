@@ -1,0 +1,61 @@
+# nanoIM Launch Packet
+
+## Claim
+
+Chat collapses time. nanoIM restores it.
+
+nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim natural speech/video competence. It claims that when two time-aligned interaction streams flatten to the same transcript but require different actions, transcript-only policies are structurally unable to separate the pair, while native micro-turn policies can.
+
+## Evidence Map
+
+| Evidence | Artifact |
+| --- | --- |
+| Formal aliasing argument | `paper/temporal_aliasing.md` |
+| Research-style writeup | `paper/the_interaction_bottleneck.md` |
+| Source-to-artifact map | `SOURCE_MAP.md` |
+| Human scorecard | `reports/scorecard.md` |
+| Machine scorecards | `reports/*.json` |
+| Visual proof gallery | `reports/timeline_gallery.html` |
+| Release verifier | `reports/release_verification.json` |
+| Release grade | `reports/release_grade.json` |
+| Reproducibility hashes | `reports/reproducibility.json` |
+
+## Headline Numbers
+
+| Result | Value |
+| --- | ---: |
+| Hard transcript oracle TAA | `0.50` |
+| Hard GRU TAA, seed 7 | `0.95` |
+| Hard GRU TAA, seeds 3/7/11 | `0.956 +/- 0.0079` |
+| Hard Transformer TAA, seed 7 | `0.95` |
+| Noisy transcript oracle TAA | `0.50` |
+| Noisy GRU TAA, seed 7 | `0.9625` |
+| Noisy GRU TAA, seeds 3/7/11 | `0.946 +/- 0.0128` |
+| Noisy no-timing TAA | `0.650 +/- 0.0000` |
+| Transcript paired separation | `0.00` |
+
+## Negative Controls
+
+| Control | Drop |
+| --- | ---: |
+| Timing scrambled | `0.5625` |
+| Critical stream mismatch | `0.6250` |
+| Held-out label permutation | `0.7494` |
+| Transformer critical stream mismatch | `0.6417` |
+| Transformer held-out label permutation | `0.7673` |
+
+These controls are release-gated. If timing or non-transcript stream information stops mattering, `python -m nanoim.verify_release` fails. The Transformer hard controls gate stream and label corruption, but not timing scrambling, because the hard suite is not the timing-sensitive suite.
+
+## Pilot Boundary
+
+`data/pilot_events.jsonl` is a scripted local event trace captured with measured wall-clock timing. Reproduction replays that committed event file by default so CI does not drift. `data/pilot.jsonl` converts those events into 2 alias pairs. The pilot demonstrates ingestion shape and alias-contract checking. It is not a natural audio/video dataset and not evidence of real-world dialogue generalization.
+
+## Reviewer Path
+
+1. Read `paper/temporal_aliasing.md`.
+2. Run `uv sync --dev`.
+3. Run `uv run pytest`.
+4. Run `uv run python -m nanoim.verify_release --out reports/release_verification.json`.
+5. Open `reports/timeline_gallery.html`.
+6. Inspect `reports/adversarial_controls.json`.
+7. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.

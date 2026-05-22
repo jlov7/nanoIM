@@ -336,4 +336,84 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - README, reproduction docs, paper, scorecard, release summary, related-work map, and formal note now reference the restored release contract and smaller-model evidence.
 - Next experiment: None required for the declared symbolic public release.
 - Blockers: None inside the declared symbolic-lab scope.
+## Loop 11 - Next-level credibility extensions and audit fixes
+
+- Milestone: Added and release-gated the frontier credibility extensions: deterministic pilot replay/import, second tiny model family, adversarial controls, safer checkpoint loading, launch packet, and updated release proof.
+- Commands run:
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.pilot --events data/pilot_events.jsonl --out data/pilot.jsonl`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest tests/test_training_smoke.py tests/test_ablations.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.train --config configs/transformer_hard.yaml`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.eval --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/transformer_hard_scorecard.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json`
+  - read-only extension audit subagent
+  - `PATH="$PWD/.venv/bin:$PATH" pytest tests/test_training_smoke.py tests/test_pilot_controls.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.generate --suite mini --out data/mini.jsonl`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.generate --suite hard --out data/hard.jsonl`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.train --config configs/tiny.yaml`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.train --config configs/hard.yaml`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.train --config configs/transformer_hard.yaml`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.controls --data data/hard.jsonl --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --out reports/transformer_hard_controls.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.train --config configs/noisy.yaml`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.eval ...` for refreshed mini, hard, noisy, transformer, pilot, transcript, naive Bayes, and rule scorecards.
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+- Scores:
+  - Release verifier: `status=pass`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Hard GRU seed-7: `temporal_aliasing_accuracy=0.95`, `paired_separation_rate=0.90`, `sequence_action_accuracy=0.9947`, `delta_vs_transcript_oracle=+0.45`.
+  - Hard Transformer seed-7: `temporal_aliasing_accuracy=0.95`, `paired_separation_rate=0.90`, `sequence_action_accuracy=0.9947`, `delta_vs_transcript_oracle=+0.45`.
+  - Noisy GRU seed-7: `temporal_aliasing_accuracy=0.9625`, `paired_separation_rate=0.925`, `sequence_action_accuracy=0.995`, `delta_vs_transcript_oracle=+0.4625`.
+  - Noisy adversarial controls: timing-scrambled drop `0.5625`, stream-mismatch drop `0.6250`, label-permutation drop `0.7494`.
+  - Transformer hard controls: stream-mismatch drop `0.6417`, label-permutation drop `0.7673`; timing-scramble drop is intentionally not gated on hard because hard is state-stream dominated.
+  - Pilot importer: 9 raw events, 2 alias pairs; pilot rule harness TAA `1.00`; hard-checkpoint pilot transfer TAA `0.50`.
+  - Transcript paired separation remains `0.00` for hard and noisy suites.
+- Failures:
+  - Audit found stale release JSON claims after adding new gates; fixed by regenerating verification, reproducibility, and grade artifacts after the new evidence.
+  - Audit found pilot capture was nondeterministic in CI; fixed pilot CLI so default reproduction replays committed events, while fresh wall-clock capture is opt-in via `--capture-live`.
+  - Audit found pilot model transfer was weak but the rule harness was gated; fixed verifier/docs to record the weak checkpoint transfer separately and describe pilot as ingestion-contract evidence only.
+  - Audit found Transformer scorecards/checkpoints were mislabeled as generic `microturn_tiny`; fixed checkpoint model names, scorecard architecture fields, and tests.
+  - Audit found Transformer hyperparameters were hard-coded and not checkpointed; fixed `ModelConfig`, config files, checkpoint save/load, and validation for attention-head divisibility.
+  - Audit found unsafe checkpoint loading with `weights_only=False`; fixed checkpoint eval loading to use `weights_only=True` and added a Transformer checkpoint load regression test.
+  - Audit found adversarial controls covered noisy GRU but not the Transformer extension; added and gated Transformer hard stream/label controls.
+- Design changes:
+  - Added `nanoim.data.pilot` with deterministic replay, live-capture opt-in, raw event artifacts, and converted pilot alias pairs.
+  - Added `nanoim.controls` for timing-scramble, stream-mismatch, and label-permutation negative controls.
+  - Added `MicroTurnTransformer` with causal attention, configurable heads/layers/max positions, and the same sequence-action API as the GRU.
+  - Added `configs/transformer_hard.yaml`, Transformer checkpoint/scorecard/control artifacts, and release gates for second-model evidence.
+  - Added `docs/launch_packet.md` and `reports/reproduction_transcript.md`.
+  - Updated README, paper, formal note, source map, release summary, launch draft, hostile review, and author response around the new evidence and limits.
+- Next experiment: None required inside the declared symbolic release scope. The honest next research step is a separate real human-event corpus, but the current release does not claim that evidence.
+- Blockers: No in-scope blockers. Remote hosted CI still cannot be observed until this local repo is pushed to a GitHub origin.
+## Loop 12 - Spec re-audit and release packaging
+
+- Milestone: Re-read the frontier spec as source of truth, audited the full release state against it, confirmed no placeholders in public docs/paper/report surfaces, and prepared the completed public-release state for a clean git commit.
+- Commands run:
+  - `sed -n '1,260p' NANOIM_FRONTIER_RELEASE_SPEC.md`
+  - `git status --short --branch --untracked-files=all`
+  - `tail -n 100 GOAL_RUN_LOG.md`
+  - `jq '{ready,score,max_score,headline_metrics}' reports/release_grade.json`
+  - `jq '{status,hard:.hard.temporal_aliasing_accuracy,noisy:.noisy.temporal_aliasing_accuracy,transformer:.transformer_hard.temporal_aliasing_accuracy,pilot_pairs:.pilot_contract.pairs,controls:.adversarial_controls,transformer_controls:.transformer_hard_controls}' reports/release_verification.json`
+  - `rg -n "TODO|PLACEHOLDER|TBD|FIXME|stub|fake|lorem|coming soon|not implemented" README.md paper docs reports SOURCE_MAP.md RELATED_WORK_MAP.md HOSTILE_REVIEW.md AUTHOR_RESPONSE.md NANOIM_FRONTIER_RELEASE_SPEC.md nanoim tests || true`
+- Scores:
+  - Release grade at audit start: `ready=true`, `score=100/100`.
+  - Release verifier at audit start: `status=pass`.
+  - Hard GRU seed-7 TAA `0.95`; noisy GRU seed-7 TAA `0.9625`; hard Transformer seed-7 TAA `0.95`.
+  - Noisy adversarial drops: timing `0.5625`, stream `0.6250`, label `0.7494`.
+  - Transformer hard control drops: stream `0.6417`, label `0.7673`.
+- Failures:
+  - Audit found the release state was still uncommitted, which is not sufficient for a public release handoff.
+- Fixes:
+  - Final packaging loop added to the run log.
+  - Reproducibility and release-grade artifacts will be refreshed after this log update before commit.
+- Design changes:
+  - None. This loop is packaging and verification only.
+- Next experiment: None required inside the declared symbolic release scope.
+- Blockers: Remote hosted CI still cannot be observed until this local repo is pushed to a GitHub origin.
 - STATUS: READY FOR HUMAN RELEASE REVIEW

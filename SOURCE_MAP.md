@@ -25,6 +25,8 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Generator CLI: `nanoim/data/generate.py`
 - Eval CLI: `nanoim/eval.py`
 - Train CLI: `nanoim/train.py`
+- Pilot importer CLI: `nanoim/data/pilot.py`
+- Adversarial controls CLI: `nanoim/controls.py`
 - Visualization CLI: `nanoim/viz/render.py`
 - Sweep runner: `nanoim/experiments/sweep.py`
 - Release verifier: `nanoim/verify_release.py`
@@ -36,27 +38,36 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Mini data: `data/mini.jsonl`
 - Hard data: `data/hard.jsonl`
 - Noisy data: `data/noisy.jsonl`
+- Pilot raw event trace: `data/pilot_events.jsonl`
+- Pilot micro-turn examples: `data/pilot.jsonl`
 - Generator source of truth: `nanoim/data/generate.py`
 
 The release verifier reads the committed hard/noisy data files and checks exact deterministic parity with the generator, so artifact corruption cannot pass silently.
+The pilot trace is intentionally separate: it is a scripted local event capture with measured wall-clock timing, used to prove the importer shape and alias contract without pretending to be a real audio/video dataset.
 
 ## Models And Baselines
 
 - Transcript/rule baselines: `nanoim/baselines.py`
 - Transcript-only feature boundary: `nanoim/features.py`
-- MicroTurn Tiny model: `nanoim/model.py`
+- MicroTurn Tiny GRU and tiny Transformer models: `nanoim/model.py`
 - Training loop and checkpoint format: `nanoim/train.py`
-- Configs: `configs/tiny.yaml`, `configs/hard.yaml`, `configs/noisy.yaml`
+- Configs: `configs/tiny.yaml`, `configs/hard.yaml`, `configs/noisy.yaml`, `configs/transformer_hard.yaml`
 - Canonical checkpoints:
   - `runs/tiny/best.pt`
   - `runs/hard/full/seed_7/best.pt`
   - `runs/noisy/full/seed_7/best.pt`
+  - `runs/transformer/hard/seed_7/best.pt`
 
 ## Metrics And Evidence
 
 - Mini scorecard: `reports/scorecard.json`
 - Hard scorecard: `reports/hard_scorecard.json`
 - Noisy scorecard: `reports/noisy_scorecard.json`
+- Transformer hard scorecard: `reports/transformer_hard_scorecard.json`
+- Pilot checkpoint-transfer scorecard: `reports/pilot_scorecard.json`
+- Pilot rule-harness scorecard: `reports/pilot_rule_scorecard.json`
+- Adversarial controls: `reports/adversarial_controls.json`
+- Transformer hard controls: `reports/transformer_hard_controls.json`
 - Transcript scorecards:
   - `reports/transcript_scorecard.json`
   - `reports/hard_transcript_scorecard.json`
@@ -77,6 +88,7 @@ The release verifier reads the committed hard/noisy data files and checks exact 
 - Human scorecard: `reports/scorecard.md`
 - Failure report: `reports/failure_report.md`
 - Release summary: `reports/release_summary.md`
+- Reproduction transcript: `reports/reproduction_transcript.md`
 - Release verification: `reports/release_verification.json`
 - Release grade: `reports/release_grade.json`
 - Artifact hashes: `reports/reproducibility.json`
@@ -98,17 +110,20 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Ablation tests: `tests/test_ablations.py`
 - Visualizer tests: `tests/test_visualizer.py`
 - Release-grade artifact test: `tests/test_release_grade.py`
+- Pilot/control tests: `tests/test_pilot_controls.py`
 
 ## CI
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 
 CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, refreshes reproducibility hashes, and grades the release.
+It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction
 
 - Reproduction guide: `docs/reproduction.md`
 - Launch post draft: `docs/launch_post_draft.md`
+- Launch packet: `docs/launch_packet.md`
 - README quickstart: `README.md`
 
 The clean-shell path uses `uv run python ...`; after activating `.venv`, the spec's bare `python -m ...` commands work.

@@ -28,6 +28,15 @@ DEFAULT_THRESHOLDS = {
     "noisy_no_timing_max_taa_mean": 0.75,
     "noisy_min_timing_drop": 0.20,
     "hard_small_model_min_taa_mean": 0.80,
+    "transformer_min_taa": 0.90,
+    "transformer_min_delta_oracle": 0.35,
+    "pilot_rule_min_taa": 1.00,
+    "pilot_rule_min_delta_oracle": 0.70,
+    "pilot_max_transcript_oracle": 0.25,
+    "control_min_base_taa": 0.90,
+    "control_min_timing_scrambled_drop": 0.40,
+    "control_min_stream_mismatch_drop": 0.40,
+    "control_min_label_permutation_drop": 0.50,
 }
 
 
@@ -151,6 +160,105 @@ def _assert_hard_small_model(path: Path, thresholds: dict[str, float]) -> dict[s
     }
 
 
+def _assert_adversarial_controls(
+    path: Path,
+    thresholds: dict[str, float],
+    *,
+    name: str,
+    expected_architecture: str,
+    require_timing_drop: bool,
+) -> dict[str, float | str]:
+    controls = _read_json(path)
+    architecture = controls.get("architecture")
+    if architecture != expected_architecture:
+        raise AssertionError(f"{name}: expected architecture {expected_architecture}, found {architecture}")
+    base = controls.get("controls", {}).get("base", {}).get("temporal_aliasing_accuracy")
+    timing_drop = controls.get("deltas", {}).get("timing_scrambled_taa_drop")
+    stream_drop = controls.get("deltas", {}).get("stream_mismatch_taa_drop")
+    label_drop = controls.get("deltas", {}).get("label_permutation_taa_drop")
+    values = {
+        "base_temporal_aliasing_accuracy": base,
+        "timing_scrambled_taa_drop": timing_drop,
+        "stream_mismatch_taa_drop": stream_drop,
+        "label_permutation_taa_drop": label_drop,
+    }
+    for name, value in values.items():
+        if not isinstance(value, int | float):
+            raise AssertionError(f"{path}: missing numeric {name}")
+    if float(base) < thresholds["control_min_base_taa"]:
+        raise AssertionError(
+            f"{path}: base TAA {float(base):.4f} < {thresholds['control_min_base_taa']:.4f}"
+        )
+    if require_timing_drop and float(timing_drop) < thresholds["control_min_timing_scrambled_drop"]:
+        raise AssertionError(
+            f"{path}: timing scrambled drop "
+            f"{float(timing_drop):.4f} < {thresholds['control_min_timing_scrambled_drop']:.4f}"
+        )
+    if float(stream_drop) < thresholds["control_min_stream_mismatch_drop"]:
+        raise AssertionError(
+            f"{path}: stream mismatch drop "
+            f"{float(stream_drop):.4f} < {thresholds['control_min_stream_mismatch_drop']:.4f}"
+        )
+    if float(label_drop) < thresholds["control_min_label_permutation_drop"]:
+        raise AssertionError(
+            f"{path}: label permutation drop "
+            f"{float(label_drop):.4f} < {thresholds['control_min_label_permutation_drop']:.4f}"
+        )
+    return {
+        **{metric_name: float(value) for metric_name, value in values.items()},
+        "architecture": str(architecture),
+    }
+
+
+def _assert_pilot_contract(events_path: Path, data_path: Path) -> dict[str, Any]:
+    if not events_path.exists():
+        raise AssertionError(f"pilot: missing raw event artifact: {events_path}")
+    events = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if len(events) < 8:
+        raise AssertionError(f"pilot: expected at least 8 raw events, found {len(events)}")
+    kinds = {event.get("kind") for event in events}
+    required_kinds = {"text", "vad", "tool_start", "tool_result", "policy", "visual"}
+    if not required_kinds.issubset(kinds):
+        raise AssertionError(f"pilot: raw events missing kinds {sorted(required_kinds - kinds)}")
+    times = [event.get("t_ms") for event in events]
+    if any(not isinstance(time_ms, int | float) for time_ms in times):
+        raise AssertionError("pilot: raw events contain non-numeric t_ms")
+    if any(float(a) > float(b) for a, b in zip(times, times[1:], strict=False)):
+        raise AssertionError("pilot: raw event times are not monotonic")
+
+    examples = read_jsonl(data_path)
+    contract = _assert_alias_contract("pilot", examples)
+    if contract["pairs"] < 2 or contract["examples"] < 4:
+        raise AssertionError(f"pilot: expected at least 2 alias pairs and 4 examples, got {contract}")
+    return {
+        **contract,
+        "events": len(events),
+        "event_kinds": sorted(str(kind) for kind in kinds),
+        "note": "Pilot traces are scripted local events with measured wall-clock timing; they are an importer/proof-of-shape artifact, not a real audio/video benchmark.",
+    }
+
+
+def _summarize_scorecard(path: Path) -> dict[str, float | str]:
+    card = _read_json(path)
+    metrics = card.get("metrics", {})
+    result: dict[str, float | str] = {
+        "model": str(card.get("model", "")),
+        "architecture": str(card.get("architecture", "")),
+    }
+    for metric_name in (
+        "temporal_aliasing_accuracy",
+        "paired_separation_rate",
+        "delta_vs_transcript_oracle",
+        "false_interrupt_rate",
+        "missed_interrupt_rate",
+    ):
+        value = metrics.get(metric_name)
+        if not isinstance(value, int | float):
+            raise AssertionError(f"{path}: missing numeric metric {metric_name}")
+        result[metric_name] = float(value)
+    return result
+
+
 def _load_release_examples(suite: str, data_path: Path) -> list[Example]:
     if not data_path.exists():
         raise AssertionError(f"{suite}: missing release data artifact: {data_path}")
@@ -255,6 +363,20 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
         min_delta_oracle=thresholds["hard_min_delta_oracle"],
         max_oracle=thresholds["max_transcript_oracle"],
     )
+    transformer = _assert_scorecard(
+        name="transformer_hard",
+        card=_read_json(Path(args.transformer_scorecard)),
+        min_taa=thresholds["transformer_min_taa"],
+        min_delta_oracle=thresholds["transformer_min_delta_oracle"],
+        max_oracle=thresholds["max_transcript_oracle"],
+    )
+    pilot_rule = _assert_scorecard(
+        name="pilot_rule",
+        card=_read_json(Path(args.pilot_rule_scorecard)),
+        min_taa=thresholds["pilot_rule_min_taa"],
+        min_delta_oracle=thresholds["pilot_rule_min_delta_oracle"],
+        max_oracle=thresholds["pilot_max_transcript_oracle"],
+    )
     noisy = _assert_scorecard(
         name="noisy",
         card=_read_json(Path(args.noisy_scorecard)),
@@ -302,16 +424,37 @@ def verify(args: argparse.Namespace) -> dict[str, Any]:
     timeline = Path(args.timeline)
     if not timeline.exists() or timeline.stat().st_size < 1024:
         raise AssertionError(f"timeline artifact is missing or too small: {timeline}")
+    pilot_contract = _assert_pilot_contract(Path(args.pilot_events), Path(args.pilot_data))
+    controls = _assert_adversarial_controls(
+        Path(args.adversarial_controls),
+        thresholds,
+        name="noisy_adversarial_controls",
+        expected_architecture="gru",
+        require_timing_drop=True,
+    )
+    transformer_controls = _assert_adversarial_controls(
+        Path(args.transformer_controls),
+        thresholds,
+        name="transformer_hard_controls",
+        expected_architecture="transformer",
+        require_timing_drop=False,
+    )
     return {
         "status": "pass",
         "thresholds": thresholds,
         "hard": hard,
         "noisy": noisy,
+        "transformer_hard": transformer,
+        "pilot_rule": pilot_rule,
+        "pilot_checkpoint_transfer": _summarize_scorecard(Path(args.pilot_scorecard)),
         "transcript_baselines": transcript,
         "sweeps": sweeps,
         "noisy_timing_ablation": noisy_timing,
         "hard_small_model_ablation": hard_small_model,
         "alias_contract": alias_contract,
+        "pilot_contract": pilot_contract,
+        "adversarial_controls": controls,
+        "transformer_hard_controls": transformer_controls,
         "noisy_shortcut_audit": shortcut,
         "noisy_timing_shortcut_audit": _timing_shortcut_audit(noisy_examples),
     }
@@ -321,12 +464,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Verify nanoIM release evidence against scientific gates.")
     parser.add_argument("--hard-scorecard", default="reports/hard_scorecard.json")
     parser.add_argument("--noisy-scorecard", default="reports/noisy_scorecard.json")
+    parser.add_argument("--transformer-scorecard", default="reports/transformer_hard_scorecard.json")
+    parser.add_argument("--transformer-controls", default="reports/transformer_hard_controls.json")
+    parser.add_argument("--pilot-scorecard", default="reports/pilot_scorecard.json")
+    parser.add_argument("--pilot-rule-scorecard", default="reports/pilot_rule_scorecard.json")
     parser.add_argument("--hard-data", default="data/hard.jsonl")
     parser.add_argument("--noisy-data", default="data/noisy.jsonl")
+    parser.add_argument("--pilot-data", default="data/pilot.jsonl")
+    parser.add_argument("--pilot-events", default="data/pilot_events.jsonl")
     parser.add_argument("--hard-transcript-scorecard", default="reports/hard_transcript_scorecard.json")
     parser.add_argument("--noisy-transcript-scorecard", default="reports/noisy_transcript_scorecard.json")
     parser.add_argument("--hard-sweep", default="reports/hard_sweep.json")
     parser.add_argument("--noisy-sweep", default="reports/noisy_sweep.json")
+    parser.add_argument("--adversarial-controls", default="reports/adversarial_controls.json")
     parser.add_argument("--timeline", default="reports/timeline.html")
     parser.add_argument("--out", default="reports/release_verification.json")
     args = parser.parse_args()

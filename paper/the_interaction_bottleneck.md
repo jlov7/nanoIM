@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Turn-based chat is a lossy interface for real-time collaboration. It collapses timing, silence, hesitation, overlap, visual context, policy boundaries, and asynchronous background events into a final transcript. nanoIM studies a narrow consequence of that collapse: temporal aliasing. Two interaction streams can produce the same transcript while requiring different model actions. A transcript-only policy cannot distinguish such a pair without leaked side information; a micro-turn policy can, if the decisive variables remain in the input. In the hard symbolic suite, transcript majority reaches `0.30` temporal-aliasing accuracy, transcript naive Bayes reaches `0.467`, the oracle transcript-only upper bound is `0.50`, and a tiny micro-turn GRU trained from scratch reaches `0.956 +/- 0.0079` over three seeds. In the counterbalanced noisy suite, the same model reaches `0.946 +/- 0.0128`, while removing timing drops to `0.650`. The result demonstrates a representation gap in a controlled symbolic lab.
+Turn-based chat is a lossy interface for real-time collaboration. It collapses timing, silence, hesitation, overlap, visual context, policy boundaries, and asynchronous background events into a final transcript. nanoIM studies a narrow consequence of that collapse: temporal aliasing. Two interaction streams can produce the same transcript while requiring different model actions. A transcript-only policy cannot distinguish such a pair without leaked side information; a micro-turn policy can, if the decisive variables remain in the input. In the hard symbolic suite, transcript majority reaches `0.30` temporal-aliasing accuracy, transcript naive Bayes reaches `0.467`, the oracle transcript-only upper bound is `0.50`, and a tiny micro-turn GRU trained from scratch reaches `0.956 +/- 0.0079` over three seeds. A tiny causal Transformer trained from scratch on the same representation reaches `0.95` on the hard seed-7 split. In the counterbalanced noisy suite, the GRU reaches `0.946 +/- 0.0128`, while removing timing drops to `0.650`; destructive controls drop by `0.5625` under timing scrambling, `0.6250` under stream mismatch, and `0.7494` under label permutation. The result demonstrates a representation gap in a controlled symbolic lab.
 
 ## 1. Introduction
 
@@ -118,6 +118,12 @@ Input: full micro-turn stream.
 
 Purpose: train a small model from scratch on the native representation. The implementation uses a compact PyTorch GRU over per-timestep categorical stream embeddings, token-delta embeddings, and normalized time fields. It supervises both the critical action and the per-timestep action trajectory. The target labels are supervision only; transcript baselines never receive them as input. The model is CPU-runnable, deterministic by seed, and small enough to inspect; the local run used MPS acceleration on an Apple M4 Max MacBook Pro with 48 GB RAM.
 
+### MicroTurn Tiny Transformer
+
+Input: the same full micro-turn stream.
+
+Purpose: check that the result is not tied to one recurrent implementation. The Transformer uses the same field embeddings, text-delta embedding, normalized time fields, causal attention mask, and per-timestep action head. It is still small and from scratch; it is not a pretrained language model.
+
 ## 6. Metrics
 
 The scorecard should report:
@@ -163,6 +169,7 @@ Measured outcome on the deterministic hard suite, held-out `test` split:
 | Rule harness | `0.75` | `0.50` | `0.75` | `+0.45` |
 | MicroTurn Tiny GRU, seed 7 | `0.95` | `0.90` | `0.95` | `+0.65` |
 | MicroTurn Tiny GRU, seeds 3/7/11 | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | `0.956 +/- 0.0079` | `+0.656 +/- 0.0079` |
+| MicroTurn Tiny Transformer, seed 7 | `0.95` | `0.90` | `0.95` | `+0.65` |
 
 The key structural result is paired separation: all transcript-only policies remain at `0.00` because both members of each pair share the same transcript feature. The model does not merely beat a weak majority baseline; it exceeds the transcript-only oracle bound by about `+0.456` mean temporal-aliasing accuracy over three seeds.
 
@@ -180,6 +187,8 @@ Measured outcome on the counterbalanced noisy suite, held-out `test` split:
 | MicroTurn Tiny GRU, seeds 3/7/11 | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | `+0.446 +/- 0.0128` |
 
 The seed-7 micro-turn sequence action accuracy is `0.995`; the multi-seed mean is `0.994 +/- 0.0012`. The noisy suite adds timing-only alias pairs and counterbalanced decoy events. A release gate audits the noisy suite for alias validity, critical-turn categorical shortcut purity, and timing reliance. The worst single critical categorical value has purity `0.667`, below the release threshold; removing timing drops noisy-suite temporal-aliasing accuracy to `0.650`, which is the intended timing-sensitive failure mode.
+
+Pilot importer evidence is deliberately scoped. `data/pilot_events.jsonl` contains 9 scripted local events with measured wall-clock timing, and `data/pilot.jsonl` maps them into 2 alias pairs. The pilot rule harness reaches TAA `1.00`; the hard-suite checkpoint reaches TAA `0.50` on those examples, which is a reminder that this first release has not solved out-of-distribution real-event generalization.
 
 ## 8. Ablations
 
@@ -217,6 +226,17 @@ Measured noisy-suite retraining ablations:
 | No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
 | No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
 
+Adversarial negative controls:
+
+| Control | Temporal aliasing accuracy | Drop from base | Interpretation |
+| --- | ---: | ---: | --- |
+| Base noisy seed-7 checkpoint | `0.9625` | n/a | intended signal intact |
+| Timing scrambled | `0.4000` | `0.5625` | temporal order broken |
+| Critical streams mismatched | `0.3375` | `0.6250` | decisive non-transcript state broken |
+| Held-out labels permuted | `0.2131` | `0.7494` | evaluator collapses under invalid labels |
+
+Transformer hard controls gate the architecture extension separately: critical stream mismatch drops TAA by `0.6417`, and held-out label permutation drops TAA by `0.7673`. Timing scrambling is not required to harm the hard suite, because the hard suite primarily uses categorical state streams; timing sensitivity is tested by the noisy no-timing ablation and noisy timing-scramble control.
+
 ## 9. Qualitative Examples
 
 The timeline renderer is the qualitative artifact. It should show:
@@ -241,6 +261,8 @@ A positive result would show that preserving micro-turn variables helps in a con
 
 The hard suite primarily tests state-stream aliasing. The noisy suite adds timing-only alias pairs and is the release evidence that timestamp values can be decisive under controlled construction.
 
+A scripted local pilot trace is not real-world validation. It only shows that raw event rows with measured timing can be converted into nanoIM examples and audited for alias-pair shape.
+
 A negative result is possible. If the micro-turn model does not beat transcript-only baselines, the project should inspect label consistency, feature sufficiency, split leakage, model capacity, and training stability, then report the result honestly.
 
 ## 11. Reproducibility Checklist
@@ -249,7 +271,9 @@ A negative result is possible. If the micro-turn model does not beat transcript-
 - [x] Train/eval split policy is documented.
 - [x] Transcript-only features are inspectable in `nanoim/features.py`.
 - [x] Anti-leakage tests cover pair IDs, task IDs, timestamps, event labels, and target labels.
-- [x] Training configs are committed in `configs/tiny.yaml`, `configs/hard.yaml`, and `configs/noisy.yaml`.
+- [x] Training configs are committed in `configs/tiny.yaml`, `configs/hard.yaml`, `configs/noisy.yaml`, and `configs/transformer_hard.yaml`.
+- [x] Pilot event import is committed in `nanoim/data/pilot.py`, with raw events in `data/pilot_events.jsonl`.
+- [x] Adversarial controls are committed in `nanoim/controls.py` and gated by `reports/adversarial_controls.json`.
 - [x] Scorecards are saved as JSON under `reports/`.
 - [x] Failure examples are preserved in scorecards.
 - [x] Timeline HTML artifacts are reproducible from `reports/example_trace.jsonl`.
@@ -263,4 +287,4 @@ Reproduction environment for the recorded run: Python 3.12.10, PyTorch 2.12.0, m
 
 ## 12. Conclusion
 
-nanoIM is a small testbed for a simple representational claim. If two streams flatten to the same transcript but require different actions, the transcript is not enough. The hard and noisy suite results support that claim with paired symbolic traces, stronger transcript-only baselines, a rule harness that is no longer perfect, a tiny from-scratch micro-turn model, per-timestep trajectory metrics, multi-seed ablations, reproducible scorecards, release gates, artifact hashes, and visual timelines.
+nanoIM is a small testbed for a simple representational claim. If two streams flatten to the same transcript but require different actions, the transcript is not enough. The hard and noisy suite results support that claim with paired symbolic traces, stronger transcript-only baselines, a rule harness that is no longer perfect, tiny GRU and Transformer micro-turn models trained from scratch, per-timestep trajectory metrics, multi-seed ablations, adversarial controls, reproducible scorecards, release gates, artifact hashes, and visual timelines.

@@ -42,6 +42,10 @@ class ModelConfig:
     text_embedding_dim: int = 16
     hidden_size: int = 48
     dropout: float = 0.05
+    architecture: str = "gru"
+    attention_heads: int = 4
+    transformer_layers: int = 2
+    max_positions: int = 256
 
 
 def _get(value: Any, key: str, default: Any = None) -> Any:
@@ -264,6 +268,79 @@ class MicroTurnTiny(nn.Module):
         return logits[batch_indices, last_indices]
 
 
+class MicroTurnTransformer(nn.Module):
+    def __init__(
+        self,
+        *,
+        field_vocab_sizes: list[int],
+        text_vocab_size: int,
+        label_count: int,
+        config: ModelConfig,
+    ) -> None:
+        super().__init__()
+        self.config = config
+        self.field_embeddings = nn.ModuleList(
+            [
+                nn.Embedding(size, config.field_embedding_dim, padding_idx=0)
+                for size in field_vocab_sizes
+            ]
+        )
+        self.text_embedding = nn.Embedding(text_vocab_size, config.text_embedding_dim, padding_idx=0)
+        if config.hidden_size % config.attention_heads != 0:
+            raise ValueError(
+                f"hidden_size={config.hidden_size} must be divisible by attention_heads={config.attention_heads}"
+            )
+        input_size = (
+            len(field_vocab_sizes) * config.field_embedding_dim
+            + config.text_embedding_dim
+            + len(NUMERIC_FEATURES)
+        )
+        self.input_proj = nn.Sequential(
+            nn.Linear(input_size, config.hidden_size),
+            nn.GELU(),
+            nn.Dropout(config.dropout),
+        )
+        self.position_embedding = nn.Embedding(config.max_positions, config.hidden_size)
+        layer = nn.TransformerEncoderLayer(
+            d_model=config.hidden_size,
+            nhead=config.attention_heads,
+            dim_feedforward=config.hidden_size * 4,
+            dropout=config.dropout,
+            batch_first=True,
+            activation="gelu",
+        )
+        self.encoder = nn.TransformerEncoder(layer, num_layers=config.transformer_layers)
+        self.classifier = nn.Sequential(
+            nn.LayerNorm(config.hidden_size),
+            nn.Dropout(config.dropout),
+            nn.Linear(config.hidden_size, label_count),
+        )
+
+    def _inputs(self, field_ids: Tensor, text_ids: Tensor, numeric: Tensor) -> Tensor:
+        field_embeds = [
+            embedding(field_ids[:, :, index])
+            for index, embedding in enumerate(self.field_embeddings)
+        ]
+        x = torch.cat([*field_embeds, self.text_embedding(text_ids), numeric], dim=-1)
+        x = self.input_proj(x)
+        positions = torch.arange(x.size(1), device=x.device).clamp(max=self.config.max_positions - 1)
+        return x + self.position_embedding(positions).unsqueeze(0)
+
+    def sequence_logits(self, field_ids: Tensor, text_ids: Tensor, numeric: Tensor) -> Tensor:
+        x = self._inputs(field_ids, text_ids, numeric)
+        causal_mask = torch.triu(
+            torch.ones(x.size(1), x.size(1), device=x.device, dtype=torch.bool),
+            diagonal=1,
+        )
+        return self.classifier(self.encoder(x, mask=causal_mask))
+
+    def forward(self, field_ids: Tensor, text_ids: Tensor, numeric: Tensor, lengths: Tensor) -> Tensor:
+        logits = self.sequence_logits(field_ids, text_ids, numeric)
+        last_indices = torch.clamp(lengths, min=1) - 1
+        batch_indices = torch.arange(logits.size(0), device=logits.device)
+        return logits[batch_indices, last_indices]
+
+
 def make_model_from_vocab(
     vocab: dict[str, Any],
     *,
@@ -271,15 +348,26 @@ def make_model_from_vocab(
     text_embedding_dim: int = 16,
     hidden_size: int = 48,
     dropout: float = 0.05,
-) -> MicroTurnTiny:
+    architecture: str = "gru",
+    attention_heads: int = 4,
+    transformer_layers: int = 2,
+    max_positions: int = 256,
+) -> MicroTurnTiny | MicroTurnTransformer:
     config = ModelConfig(
         field_embedding_dim=field_embedding_dim,
         text_embedding_dim=text_embedding_dim,
         hidden_size=hidden_size,
         dropout=dropout,
+        architecture=architecture,
+        attention_heads=attention_heads,
+        transformer_layers=transformer_layers,
+        max_positions=max_positions,
     )
     field_vocab_sizes = [len(vocab["fields"][field]) for field in FEATURE_FIELDS]
-    return MicroTurnTiny(
+    model_cls = MicroTurnTransformer if architecture == "transformer" else MicroTurnTiny
+    if architecture not in {"gru", "transformer"}:
+        raise ValueError(f"unknown architecture: {architecture}")
+    return model_cls(
         field_vocab_sizes=field_vocab_sizes,
         text_vocab_size=len(vocab["text"]),
         label_count=len(vocab["labels"]),

@@ -506,6 +506,7 @@ def build_scorecard(
     return {
         "run_id": datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ"),
         "model": baseline_name,
+        "architecture": getattr(predictor, "architecture", baseline_name),
         "suite": suite,
         "eval_split": eval_split if scored_examples != examples else "all",
         "ablations": list(ablations),
@@ -543,15 +544,21 @@ class MicroTurnCheckpointPredictor:
 
     def __init__(self, checkpoint_path: str | Path) -> None:
         self.checkpoint_path = Path(checkpoint_path)
-        checkpoint = torch.load(self.checkpoint_path, map_location="cpu", weights_only=False)
+        checkpoint = torch.load(self.checkpoint_path, map_location="cpu", weights_only=True)
         self.vocab = checkpoint["vocab"]
         config = checkpoint["model_config"]
+        self.architecture = str(config.get("architecture", "gru"))
+        self.name = str(checkpoint.get("model_name", f"microturn_tiny_{self.architecture}"))
         self.model = make_model_from_vocab(
             self.vocab,
             field_embedding_dim=int(config["field_embedding_dim"]),
             text_embedding_dim=int(config["text_embedding_dim"]),
             hidden_size=int(config["hidden_size"]),
             dropout=0.0,
+            architecture=self.architecture,
+            attention_heads=int(config.get("attention_heads", 4)),
+            transformer_layers=int(config.get("transformer_layers", 2)),
+            max_positions=int(config.get("max_positions", 256)),
         )
         self.model.load_state_dict(checkpoint["state_dict"])
         self.model.eval()

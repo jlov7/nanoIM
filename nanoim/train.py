@@ -247,15 +247,20 @@ def save_checkpoint(
     epoch: int,
 ) -> None:
     id_to_label = {index: label for label, index in vocab["labels"].items()}
+    architecture = str(config.get("architecture", "gru"))
     checkpoint = {
         "checkpoint_version": 1,
-        "model_name": "microturn_tiny",
+        "model_name": f"microturn_tiny_{architecture}",
         "state_dict": model.state_dict(),
         "model_config": {
+            "architecture": architecture,
             "field_embedding_dim": int(config["field_embedding_dim"]),
             "text_embedding_dim": int(config["text_embedding_dim"]),
             "hidden_size": int(config["hidden_size"]),
             "dropout": float(config["dropout"]),
+            "attention_heads": int(config.get("attention_heads", 4)),
+            "transformer_layers": int(config.get("transformer_layers", 2)),
+            "max_positions": int(config.get("max_positions", 256)),
         },
         "vocab": vocab,
         "label_to_id": vocab["labels"],
@@ -289,6 +294,10 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "dropout": 0.05,
     "max_seq_len": 128,
     "sequence_loss_weight": 0.35,
+    "architecture": "gru",
+    "attention_heads": 4,
+    "transformer_layers": 2,
+    "max_positions": 256,
     "device": "auto",
     "train_split": "train",
     "val_split": "val",
@@ -340,6 +349,10 @@ def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
         text_embedding_dim=int(config["text_embedding_dim"]),
         hidden_size=int(config["hidden_size"]),
         dropout=float(config["dropout"]),
+        architecture=str(config.get("architecture", "gru")),
+        attention_heads=int(config.get("attention_heads", 4)),
+        transformer_layers=int(config.get("transformer_layers", 2)),
+        max_positions=int(config.get("max_positions", 256)),
     ).to(device)
     optimizer = AdamW(
         model.parameters(),

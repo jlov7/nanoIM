@@ -1,6 +1,7 @@
 {
   "ablation_name": "full",
   "ablations": [],
+  "architecture": "gru",
   "by_split": {
     "test": {
       "action_accuracy": 1.0,
@@ -300,8 +301,8 @@
     "turn_based_baseline_delta": 0.7,
     "wait_vs_speak_accuracy": 1.0
   },
-  "model": "microturn_tiny",
-  "run_id": "20260521T132910Z",
+  "model": "microturn_tiny_gru",
+  "run_id": "20260521T135439Z",
   "suite": "mini",
   "transcript_naive_bayes": {
     "metrics": {

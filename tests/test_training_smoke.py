@@ -7,8 +7,9 @@ from pathlib import Path
 
 import pytest
 
+from nanoim.eval import MicroTurnCheckpointPredictor
 from nanoim.model import build_vocab, encode_example, make_model_from_vocab
-from nanoim.train import collate_batch
+from nanoim.train import collate_batch, save_checkpoint
 
 
 torch = pytest.importorskip("torch")
@@ -107,7 +108,7 @@ def test_training_cli_writes_eval_ready_checkpoint(tmp_path: Path) -> None:
         map_location="cpu",
         weights_only=False,
     )
-    assert checkpoint["model_name"] == "microturn_tiny"
+    assert checkpoint["model_name"] == "microturn_tiny_gru"
     assert "state_dict" in checkpoint
     assert checkpoint["feature_schema"]["feature_fields"] == [
         "user_audio_state",
@@ -117,6 +118,7 @@ def test_training_cli_writes_eval_ready_checkpoint(tmp_path: Path) -> None:
         "policy_event",
     ]
     assert checkpoint["feature_schema"]["sequence_target"] == "timesteps[].target_action"
+    assert checkpoint["model_config"]["architecture"] == "gru"
     assert checkpoint["label_to_id"]["WAIT"] != checkpoint["label_to_id"]["SPEAK"]
     assert checkpoint["vocab"]["fields"]["user_audio_state"]["hesitation"] > 0
     assert checkpoint["train_metrics"]["train_examples"] == 4
@@ -150,3 +152,47 @@ def test_sequence_labels_and_logits_shape() -> None:
         len(vocab["labels"]),
     )
     assert batch["step_labels"].shape == (2, len(examples[0]["timesteps"]))
+
+    transformer = make_model_from_vocab(
+        vocab,
+        field_embedding_dim=4,
+        text_embedding_dim=4,
+        hidden_size=12,
+        dropout=0.0,
+        architecture="transformer",
+    )
+    transformer_logits = transformer.sequence_logits(batch["field_ids"], batch["text_ids"], batch["numeric"])
+    assert transformer_logits.shape == logits.shape
+
+
+def test_transformer_checkpoint_loads_with_safe_metadata(tmp_path: Path) -> None:
+    examples = [
+        _example("train-wait-1", "train", "hesitation", "WAIT"),
+        _example("train-speak-1", "train", "silence", "SPEAK"),
+    ]
+    vocab = build_vocab(examples)
+    config = {
+        "architecture": "transformer",
+        "field_embedding_dim": 4,
+        "text_embedding_dim": 4,
+        "hidden_size": 12,
+        "dropout": 0.0,
+        "attention_heads": 4,
+        "transformer_layers": 2,
+        "max_positions": 32,
+    }
+    model = make_model_from_vocab(vocab, **config)
+    checkpoint_path = tmp_path / "transformer.pt"
+
+    save_checkpoint(
+        checkpoint_path,
+        model=model,
+        vocab=vocab,
+        config=config,
+        metrics={"loss": 0.0},
+        epoch=1,
+    )
+    predictor = MicroTurnCheckpointPredictor(checkpoint_path)
+
+    assert predictor.name == "microturn_tiny_transformer"
+    assert predictor.architecture == "transformer"

@@ -29,6 +29,7 @@ After `source .venv/bin/activate`, the same commands work with bare `python`.
 uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
 uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
 uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
+uv run python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
 uv run python -m nanoim.train --config configs/tiny.yaml
 uv run python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
 uv run python -m nanoim.eval --baseline transcript --suite mini --out reports/transcript_scorecard.json
@@ -38,13 +39,19 @@ uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite 
 uv run python -m nanoim.eval --baseline transcript --suite hard --data data/hard.jsonl --out reports/hard_transcript_scorecard.json
 uv run python -m nanoim.eval --baseline transcript_nb --suite hard --data data/hard.jsonl --out reports/hard_transcript_nb_scorecard.json
 uv run python -m nanoim.eval --baseline rule --suite hard --data data/hard.jsonl --out reports/hard_rule_scorecard.json
+uv run python -m nanoim.train --config configs/transformer_hard.yaml
+uv run python -m nanoim.eval --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/transformer_hard_scorecard.json
+uv run python -m nanoim.controls --data data/hard.jsonl --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --out reports/transformer_hard_controls.json
 uv run python -m nanoim.train --config configs/noisy.yaml
 uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/noisy_scorecard.json
 uv run python -m nanoim.eval --baseline transcript --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_scorecard.json
 uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_nb_scorecard.json
 uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
+uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json
+uv run python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json
 uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
 uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
@@ -59,3 +66,15 @@ uv run python -m nanoim.grade_release --out reports/release_grade.json
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.
 - `reports/failure_report.md`: preserved model failures and interpretation.
+- `reports/transformer_hard_scorecard.json`: second model-family comparator.
+- `reports/adversarial_controls.json`: negative controls for timing, stream mismatch, and label permutation.
+- `reports/transformer_hard_controls.json`: Transformer stream/label negative controls.
+- `data/pilot_events.jsonl` and `data/pilot.jsonl`: scripted local event pilot and converted alias pairs.
+
+To capture fresh live timings instead of replaying the committed pilot events, run:
+
+```bash
+uv run python -m nanoim.data.pilot --capture-live --events data/pilot_events.jsonl --out data/pilot.jsonl
+```
+
+Fresh capture intentionally changes `t_ms`; use the replay command for release reproduction.

@@ -9,9 +9,12 @@ Chat collapses time. nanoIM restores it.
 - Deterministic symbolic micro-turn data generation for `mini`, `hard`, and `noisy` suites.
 - Ten required task families covering yield, hesitation, interruption, self-correction, backchanneling, clarification, visual cues, approval boundaries, async tools, and background result integration.
 - Transcript-only majority and naive Bayes baselines, a rule harness, and a tiny GRU micro-turn model trained from scratch.
+- A tiny Transformer comparator trained from scratch on the same micro-turn representation.
 - Per-timestep sequence supervision and trajectory metrics.
 - Anti-leakage tests proving alias pairs share transcripts and do not leak metadata or event labels into transcript features.
 - Multi-seed sweeps and ablations, including a noisy timing-removal drop.
+- Adversarial negative controls for timing scrambling, stream mismatch, and label permutation.
+- A scripted local event pilot importer with raw events and converted alias pairs.
 - Smaller-model ablation showing the hard suite remains learnable with halved model capacity.
 - Self-contained timeline HTML showing paired same-transcript examples with different timing and different correct actions.
 - Release verification, release grading, and reproducibility hashes.
@@ -21,11 +24,15 @@ Chat collapses time. nanoIM restores it.
 The local release gate passes and the release grader reports `ready=true`, `100/100`. The headline evidence is:
 
 - hard suite: micro-turn TAA `0.95`, transcript oracle TAA `0.50`;
+- hard suite Transformer: micro-turn TAA `0.95`, transcript oracle TAA `0.50`;
 - noisy suite: micro-turn TAA `0.9625`, transcript oracle TAA `0.50`;
 - hard small-model ablation: multi-seed TAA `0.950`;
 - noisy no-timing ablation: TAA drops to `0.650`;
+- adversarial controls: timing-scrambled TAA drop `0.5625`, stream-mismatch drop `0.6250`, label-permutation drop `0.7494`;
+- Transformer controls: stream-mismatch drop `0.6417`, label-permutation drop `0.7673`;
+- pilot importer: 9 raw local events converted into 2 alias pairs, with rule-harness TAA `1.00`;
 - transcript paired separation: `0.00`.
 
 ## Scope Boundary
 
-nanoIM is a symbolic interaction-model lab. It does not claim production conversational intelligence, ASR, TTS, real video understanding, or frontier-model parity.
+nanoIM is a symbolic interaction-model lab. Its pilot artifact is scripted local event capture with measured timing, not natural audio/video data. It does not claim production conversational intelligence, ASR, TTS, real video understanding, or frontier-model parity.

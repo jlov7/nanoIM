@@ -2,11 +2,11 @@
 
 > Chat collapses time. nanoIM restores it.
 
-nanoIM is a tiny, from-scratch interaction-model lab for studying temporal aliasing: two time-aligned interactions can flatten to the same final transcript while requiring different model actions. It is deliberately small and inspectable: symbolic 200 ms-style micro-turn traces, transcript-only baselines, a native micro-turn model trained from scratch, per-timestep trajectory metrics, scorecards, release gates, and a timeline visualizer.
+nanoIM is a tiny, from-scratch interaction-model lab for studying temporal aliasing: two time-aligned interactions can flatten to the same final transcript while requiring different model actions. It is deliberately small and inspectable: symbolic 200 ms-style micro-turn traces, transcript-only baselines, native GRU and Transformer micro-turn models trained from scratch, per-timestep trajectory metrics, adversarial controls, scorecards, release gates, a pilot event importer, and a timeline visualizer.
 
 ## Current Status
 
-nanoIM is public-release ready within its declared scope: a controlled symbolic lab for the representation bottleneck, not a natural audio/video benchmark. The release gate in `reports/release_verification.json` asserts the alias contracts, transcript baseline ceiling, score thresholds, critical-turn shortcut audit, noisy timing-ablation drop, multi-seed sweeps, and timeline artifact.
+nanoIM is public-release ready within its declared scope: a controlled symbolic lab for the representation bottleneck, not a natural audio/video benchmark. The release gate in `reports/release_verification.json` asserts the alias contracts, transcript baseline ceiling, score thresholds, Transformer comparator, pilot importer contract, critical-turn shortcut audit, adversarial controls, noisy timing-ablation drop, multi-seed sweeps, and timeline artifact.
 The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`.
 
 Held-out `test` split, hard suite:
@@ -17,7 +17,8 @@ Held-out `test` split, hard suite:
 | Transcript naive Bayes temporal aliasing accuracy | `0.467` |
 | Transcript oracle upper bound | `0.50` |
 | Rule-harness temporal aliasing accuracy | `0.75` |
-| Micro-turn model temporal aliasing accuracy | `0.95` seed 7; `0.956 +/- 0.0079` over seeds 3/7/11 |
+| Micro-turn GRU temporal aliasing accuracy | `0.95` seed 7; `0.956 +/- 0.0079` over seeds 3/7/11 |
+| Micro-turn Transformer temporal aliasing accuracy | `0.95` seed 7 |
 | Micro-turn paired separation rate | `0.90` seed 7; `0.911 +/- 0.0157` over seeds 3/7/11 |
 | Micro-turn delta vs transcript majority | `+0.65` seed 7 |
 | Micro-turn delta vs transcript oracle bound | `+0.45` seed 7 |
@@ -36,6 +37,29 @@ Held-out `test` split, noisy counterbalanced suite:
 | Micro-turn paired separation rate | `0.925` seed 7; `0.892 +/- 0.0257` over seeds 3/7/11 |
 | Micro-turn sequence action accuracy | `0.995` seed 7; `0.994 +/- 0.0012` over seeds 3/7/11 |
 | No-timing temporal aliasing accuracy | `0.650 +/- 0.0000` over seeds 3/7/11 |
+
+Adversarial controls on noisy seed 7:
+
+| Control | Result |
+| --- | ---: |
+| Base micro-turn TAA | `0.9625` |
+| Timing-scrambled TAA | `0.4000` |
+| Stream-mismatch TAA | `0.3375` |
+| Label-permutation TAA | `0.2131` |
+| Timing-scrambled drop | `0.5625` |
+| Stream-mismatch drop | `0.6250` |
+| Label-permutation drop | `0.7494` |
+
+Pilot importer evidence:
+
+| Artifact | Result |
+| --- | --- |
+| Raw local event trace | `data/pilot_events.jsonl`, 9 measured events |
+| Converted micro-turn examples | `data/pilot.jsonl`, 2 alias pairs |
+| Pilot rule-harness TAA | `1.00` |
+| Synthetic-trained hard checkpoint transfer TAA | `0.50` |
+
+The pilot artifact is deliberately modest: it proves a raw event stream can be mapped into nanoIM alias pairs. It is not claimed as natural audio/video generalization.
 
 Mini-suite smoke result:
 
@@ -57,6 +81,11 @@ Artifacts:
 - `reports/hard_sweep.json`
 - `reports/noisy_scorecard.json`
 - `reports/noisy_sweep.json`
+- `reports/transformer_hard_scorecard.json`
+- `reports/pilot_scorecard.json`
+- `reports/pilot_rule_scorecard.json`
+- `reports/adversarial_controls.json`
+- `reports/transformer_hard_controls.json`
 - `reports/release_verification.json`
 - `reports/release_grade.json`
 - `reports/reproducibility.json`
@@ -112,6 +141,7 @@ Full release reproduction:
 uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
 uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
 uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
+uv run python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
 uv run python -m nanoim.train --config configs/tiny.yaml
 uv run python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
 uv run python -m nanoim.eval --baseline transcript --suite mini --out reports/transcript_scorecard.json
@@ -122,12 +152,18 @@ uv run python -m nanoim.eval --baseline transcript --suite hard --data data/hard
 uv run python -m nanoim.eval --baseline transcript_nb --suite hard --data data/hard.jsonl --out reports/hard_transcript_nb_scorecard.json
 uv run python -m nanoim.eval --baseline rule --suite hard --data data/hard.jsonl --out reports/hard_rule_scorecard.json
 uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
+uv run python -m nanoim.train --config configs/transformer_hard.yaml
+uv run python -m nanoim.eval --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/transformer_hard_scorecard.json
+uv run python -m nanoim.controls --data data/hard.jsonl --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --out reports/transformer_hard_controls.json
 uv run python -m nanoim.train --config configs/noisy.yaml
 uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/noisy_scorecard.json
 uv run python -m nanoim.eval --baseline transcript --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_scorecard.json
 uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_nb_scorecard.json
 uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
+uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json
+uv run python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json
 uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
@@ -201,9 +237,10 @@ The first release compares three policies:
 | --- | --- | --- |
 | Transcript-only baseline | flattened transcript only | Shows the structural limit under temporal aliasing |
 | Rule harness | symbolic micro-turn features | Establishes obvious timing heuristics |
-| MicroTurn Tiny | full micro-turn stream | Tests whether a small from-scratch model learns timing-sensitive behavior |
+| MicroTurn Tiny GRU | full micro-turn stream | Tests whether a small recurrent model learns timing-sensitive behavior |
+| MicroTurn Tiny Transformer | full micro-turn stream | Checks that the result is not tied to a single recurrent architecture |
 
-The current `microturn_tiny` model is a small PyTorch GRU. It trains from scratch on generated JSONL suites, supervises both the critical final action and the per-timestep action trajectory, and saves compact checkpoints under `runs/`. It runs on CPU by default but uses MPS/CUDA when available; the recorded local run used MPS on an Apple M4 Max MacBook Pro with 48 GB RAM.
+The default `microturn_tiny` model is a small PyTorch GRU. The optional Transformer comparator uses the same stream/time inputs and causal per-timestep action head. Both train from scratch on generated JSONL suites, supervise the critical final action and the per-timestep action trajectory, and save compact checkpoints under `runs/`. They run on CPU by default but use MPS/CUDA when available; the recorded local run used MPS on an Apple M4 Max MacBook Pro with 48 GB RAM.
 
 ## Ablations
 
@@ -228,6 +265,21 @@ The noisy suite is counterbalanced with decoy events and timing-only alias cases
 | No background | `0.792 +/- 0.0666` | `0.583 +/- 0.1332` | tool/result state |
 | No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
 | No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
+
+## Adversarial Controls
+
+The release also runs destructive controls against the noisy seed-7 checkpoint:
+
+| Control | TAA | Drop from base |
+| --- | ---: | ---: |
+| Base | `0.9625` | n/a |
+| Scramble `t_ms` within each trace | `0.4000` | `0.5625` |
+| Mismatch critical non-transcript streams across examples | `0.3375` | `0.6250` |
+| Permute held-out target labels | `0.2131` | `0.7494` |
+
+These are not extra baselines; they are sanity checks that the trained model is using the intended temporal and stream information, and that the evaluator collapses when labels are broken.
+
+The Transformer hard checkpoint also has release-gated stream and label controls: stream mismatch drops TAA by `0.6417`, and label permutation drops TAA by `0.7673`. Timing scrambling is not required to drop the hard suite because the hard suite mostly depends on categorical state streams; the noisy suite is the timing-specific gate.
 
 ## Metrics
 
@@ -254,6 +306,7 @@ Scorecards should be machine-readable JSON and include at least:
 ## Scope Boundaries
 
 - The substrate is symbolic, not real audio/video.
+- The pilot importer uses scripted local events with measured timing; it proves an ingestion path, not natural audio/video competence.
 - The result shows representation value in a controlled lab, not broad conversational intelligence.
 - Alias-pair construction must be audited for leakage; task IDs, pair IDs, timestamps, event labels, and action labels must not enter transcript-only features.
 - The hard suite primarily tests state-stream aliasing; the noisy suite adds counterbalanced timing-only cases and is the timing-ablation evidence.

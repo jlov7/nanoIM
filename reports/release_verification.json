@@ -1,4 +1,11 @@
 {
+  "adversarial_controls": {
+    "architecture": "gru",
+    "base_temporal_aliasing_accuracy": 0.9625,
+    "label_permutation_taa_drop": 0.7493852459016394,
+    "stream_mismatch_taa_drop": 0.625,
+    "timing_scrambled_taa_drop": 0.5625
+  },
   "alias_contract": {
     "hard": {
       "examples": 360,
@@ -47,6 +54,36 @@
     "purity": 1.0,
     "t_ms": 3000
   },
+  "pilot_checkpoint_transfer": {
+    "architecture": "gru",
+    "delta_vs_transcript_oracle": 0.25,
+    "false_interrupt_rate": 1.0,
+    "missed_interrupt_rate": 0.0,
+    "model": "microturn_tiny_gru",
+    "paired_separation_rate": 0.0,
+    "temporal_aliasing_accuracy": 0.5
+  },
+  "pilot_contract": {
+    "event_kinds": [
+      "policy",
+      "text",
+      "tool_result",
+      "tool_start",
+      "vad",
+      "visual"
+    ],
+    "events": 9,
+    "examples": 4,
+    "note": "Pilot traces are scripted local events with measured wall-clock timing; they are an importer/proof-of-shape artifact, not a real audio/video benchmark.",
+    "pairs": 2
+  },
+  "pilot_rule": {
+    "delta_vs_transcript_oracle": 0.75,
+    "missed_target_rate": 0.0,
+    "sequence_action_accuracy": 0.7,
+    "temporal_aliasing_accuracy": 1.0,
+    "transcript_oracle_temporal_aliasing_accuracy": 0.25
+  },
   "status": "pass",
   "sweeps": {
     "hard": {
@@ -63,6 +100,10 @@
     }
   },
   "thresholds": {
+    "control_min_base_taa": 0.9,
+    "control_min_label_permutation_drop": 0.5,
+    "control_min_stream_mismatch_drop": 0.4,
+    "control_min_timing_scrambled_drop": 0.4,
     "hard_min_delta_oracle": 0.35,
     "hard_min_taa": 0.9,
     "hard_small_model_min_taa_mean": 0.8,
@@ -76,7 +117,12 @@
     "noisy_min_timing_drop": 0.2,
     "noisy_no_timing_max_taa_mean": 0.75,
     "noisy_sweep_min_delta_oracle_mean": 0.4,
-    "noisy_sweep_min_taa_mean": 0.9
+    "noisy_sweep_min_taa_mean": 0.9,
+    "pilot_max_transcript_oracle": 0.25,
+    "pilot_rule_min_delta_oracle": 0.7,
+    "pilot_rule_min_taa": 1.0,
+    "transformer_min_delta_oracle": 0.35,
+    "transformer_min_taa": 0.9
   },
   "transcript_baselines": {
     "hard": {
@@ -87,5 +133,19 @@
       "paired_separation_rate": 0.0,
       "temporal_aliasing_accuracy": 0.4
     }
+  },
+  "transformer_hard": {
+    "delta_vs_transcript_oracle": 0.44999999999999996,
+    "missed_target_rate": 0.07142857142857142,
+    "sequence_action_accuracy": 0.9946996466431095,
+    "temporal_aliasing_accuracy": 0.95,
+    "transcript_oracle_temporal_aliasing_accuracy": 0.5
+  },
+  "transformer_hard_controls": {
+    "architecture": "transformer",
+    "base_temporal_aliasing_accuracy": 0.95,
+    "label_permutation_taa_drop": 0.7673076923076922,
+    "stream_mismatch_taa_drop": 0.6416666666666666,
+    "timing_scrambled_taa_drop": 0.0
   }
 }
