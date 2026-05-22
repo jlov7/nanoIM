@@ -25,6 +25,8 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Refresh scorecards, visualizer traces, reproducibility manifest, README, and paper around hard + noisy evidence.
 - [x] Run final tests, local CI-equivalent commands, and adversarial review before declaring release candidate status.
 - [x] Add a frontier-lab judgement rubric and command that scores the repo against elite-review criteria rather than only release-contract compliance.
+- [x] Add a public-grade README first impression: badges, animated SVG, diagrams, evidence map, review path, and personal-work disclaimer.
+- [ ] Commit and push to a private GitHub repo after local gates pass.
 
 ## Surprises & Discoveries
 
@@ -48,6 +50,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Discovery: `reports/release_grade.json` proves the release contract, but it does not separately encode the user's "would this impress an elite frontier-lab reviewer?" bar.
   Impact: Add a distinct frontier judgement rubric and CLI so progress can be judged against harsher external-review criteria without diluting the normal release gate.
 
+- Date: 2026-05-21
+  Discovery: The current README is scientifically dense but lacks the visual first impression expected from a top-tier public launch.
+  Impact: Add dedicated README assets, evidence badges, and audit checks so the repo presents like a polished research artifact without weakening the claims.
+
 ## Decision Log
 
 - Date: 2026-05-21
@@ -70,10 +76,16 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: Release readiness and elite-review impressiveness overlap but are not the same; a separate command can be stricter, more opinionated, and clearer about residual external-validity risk.
   Alternatives considered: inflating the existing release grader.
 
+- Date: 2026-05-21
+  Decision: Make README polish evidence-bound rather than decorative.
+  Rationale: The top-level page should look elite, but every badge and headline number must resolve to committed scorecards or gates.
+  Alternatives considered: a purely visual README rewrite with no audit integration.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
 - Completed in current pass: per-timestep sequence loss, causal per-timestep evaluation, noisy fixed-prefix suite, timing-only aliases, critical-turn categorical shortcut release audit, release verification command, noisy sweep evidence, and docs/paper refresh.
+- Completed in README pass: animated SVG hero, proof-spine graphic, evidence badges, stronger reviewer path, personal-work disclaimer, and audit/repro wiring for README assets.
 - Risks left: Remote GitHub CI cannot be proven until a remote exists; public claims must distinguish controlled symbolic proof from real audio/video competence.
 - Follow-ups: Push to a remote when the user wants hosted CI/public launch proof; local artifacts deliberately do not claim hosted CI status.
 

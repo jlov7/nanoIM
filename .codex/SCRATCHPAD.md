@@ -1,10 +1,10 @@
 ## Current Task
 
-Add a harsher frontier-lab judgement layer for nanoIM: a rubric and command that score whether the repo is likely to impress a skeptical frontier AI lab researcher within the declared symbolic temporal-aliasing scope.
+Upgrade nanoIM's public-facing README and GitHub launch surface so the first impression matches the release evidence: polished visuals, badges, diagrams, reviewer paths, honest boundaries, and employer-independent disclaimer.
 
 ## Status
 
-In progress. Release candidate is locally clean at commit `828c9d8`; adding the frontier judgement system as a new focused release layer.
+README launch-surface work implemented locally. Gate stack is green: audit pass, release grade 100/100, frontier judgement 99/100, pytest 35 passed. Next step is commit and private GitHub push.
 
 ## Plan
 
@@ -21,6 +21,8 @@ In progress. Release candidate is locally clean at commit `828c9d8`; adding the 
 11. [x] Train/evaluate noisy suite, refresh artifacts, docs, and paper.
 12. [x] Run final verification, subagent review, and commit a clean release-candidate state.
 13. [x] Add frontier-lab judgement rubric, CLI, report artifact, tests, docs, and CI gate.
+14. [x] Add frontier-grade README visuals, badges, diagrams, and personal-work disclaimer.
+15. [ ] Re-run audit/repro/tests and push private GitHub remote.
 
 ## Decisions Made
 
@@ -39,3 +41,4 @@ In progress. Release candidate is locally clean at commit `828c9d8`; adding the 
 - Release verification passes with hard seed-7 TAA `0.95`, noisy seed-7 TAA `0.9625`, and noisy critical categorical shortcut purity worst case `0.667`.
 - A plain release score is not enough for the latest goal; the new judgement layer should score against external-review impressiveness while preserving explicit scope limits.
 - Frontier judgement currently reports `frontier_ready=true`, `score=99/100`, and no hard blockers after the manifest/grade/judge stabilization loop.
+- There is no configured git remote. `gh` is authenticated as `jlov7`, and `jlov7/nanoIM` does not currently exist, so the private repo can be created after the README commit.

@@ -73,7 +73,7 @@
     },
     "readme_launch_readiness": {
       "checks": [
-        "README has thesis and quickstart",
+        "README has thesis, quickstart, headline results, visuals, and disclaimer",
         "hostile review and author response are present",
         "dataset and model cards are scoped"
       ],

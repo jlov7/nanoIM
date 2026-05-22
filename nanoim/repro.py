@@ -24,6 +24,8 @@ DEFAULT_ARTIFACTS = (
     "CLAIM_LEDGER.md",
     "GOAL_RUN_LOG.md",
     "README.md",
+    "assets/readme/nanoim-hero.svg",
+    "assets/readme/proof-spine.svg",
     "NANOIM_FRONTIER_RELEASE_SPEC.md",
     "SOURCE_MAP.md",
     "RELATED_WORK_MAP.md",

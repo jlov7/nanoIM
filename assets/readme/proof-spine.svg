@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">nanoIM proof spine</title>
+  <desc id="desc">The nanoIM release pipeline from generator to anti-leakage tests, baselines, micro-turn models, controls, visual proof, and release judges.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbfcff"/>
+      <stop offset="0.5" stop-color="#f4f8fb"/>
+      <stop offset="1" stop-color="#fffdf6"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00a676"/>
+      <stop offset="0.5" stop-color="#2478ff"/>
+      <stop offset="1" stop-color="#8a5cf6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0b1020" flood-opacity="0.12"/>
+    </filter>
+    <style>
+      .title { font: 700 22px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #111827; }
+      .body { font: 500 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #526071; }
+      .mono { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+      .card { fill: rgba(255,255,255,0.86); stroke: rgba(15,23,42,0.1); stroke-width: 1; }
+      .num { font: 800 16px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: white; }
+      .dash { stroke-dasharray: 10 14; animation: dash 3.4s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -96; } }
+    </style>
+  </defs>
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <path d="M90 180H1190" stroke="url(#line)" stroke-width="5" stroke-linecap="round" class="dash"/>
+
+  <g filter="url(#shadow)">
+    <g transform="translate(76 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#00a676"/><text x="31" y="42" class="num">1</text>
+      <text x="28" y="76" class="title">Generate</text>
+      <text x="28" y="104" class="body">symbolic 200 ms</text>
+      <text x="28" y="124" class="body">multi-stream traces</text>
+    </g>
+    <g transform="translate(246 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#00b894"/><text x="31" y="42" class="num">2</text>
+      <text x="28" y="76" class="title">Alias</text>
+      <text x="28" y="104" class="body">same transcript</text>
+      <text x="28" y="124" class="body">different action</text>
+    </g>
+    <g transform="translate(416 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#2478ff"/><text x="31" y="42" class="num">3</text>
+      <text x="28" y="76" class="title">Baseline</text>
+      <text x="28" y="104" class="body">transcript-only</text>
+      <text x="28" y="124" class="mono">upper bound .50</text>
+    </g>
+    <g transform="translate(586 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#3b82f6"/><text x="31" y="42" class="num">4</text>
+      <text x="28" y="76" class="title">Train</text>
+      <text x="28" y="104" class="body">tiny GRU and</text>
+      <text x="28" y="124" class="body">Transformer heads</text>
+    </g>
+    <g transform="translate(756 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#6366f1"/><text x="31" y="42" class="num">5</text>
+      <text x="28" y="76" class="title">Attack</text>
+      <text x="28" y="104" class="body">scramble streams</text>
+      <text x="28" y="124" class="body">permute labels</text>
+    </g>
+    <g transform="translate(926 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#8a5cf6"/><text x="31" y="42" class="num">6</text>
+      <text x="28" y="76" class="title">Render</text>
+      <text x="28" y="104" class="body">paired timeline</text>
+      <text x="28" y="124" class="body">proof gallery</text>
+    </g>
+    <g transform="translate(1096 86)">
+      <rect width="152" height="148" rx="22" class="card"/>
+      <circle cx="36" cy="36" r="17" fill="#111827"/><text x="31" y="42" class="num">7</text>
+      <text x="28" y="76" class="title">Judge</text>
+      <text x="28" y="104" class="body">release 100</text>
+      <text x="28" y="124" class="body">frontier 99</text>
+    </g>
+  </g>
+</svg>

@@ -51,6 +51,11 @@
       "pass": true
     },
     {
+      "detail": "README includes visual assets, evidence badges, and personal-work disclaimer",
+      "name": "readme_launch_surface",
+      "pass": true
+    },
+    {
       "detail": "GOAL_RUN_LOG final status",
       "name": "run_log_ready",
       "pass": true

@@ -1,129 +1,115 @@
 # nanoIM
 
-> Chat collapses time. nanoIM restores it.
+<p align="center">
+  <img src="assets/readme/nanoim-hero.svg" alt="nanoIM temporal aliasing lab: same transcript, different timing, different actions" width="100%">
+</p>
 
-nanoIM is a tiny, from-scratch interaction-model lab for studying temporal aliasing: two time-aligned interactions can flatten to the same final transcript while requiring different model actions. It is deliberately small and inspectable: symbolic 200 ms-style micro-turn traces, transcript-only baselines, native GRU and Transformer micro-turn models trained from scratch, per-timestep trajectory metrics, adversarial controls, scorecards, release gates, a pilot event importer, and a timeline visualizer.
+<p align="center">
+  <strong>Chat collapses time. nanoIM restores it.</strong><br>
+  A tiny, from-scratch interaction-model lab for the temporal-aliasing bottleneck.
+</p>
 
-## Current Status
+<p align="center">
+  <a href="reports/release_grade.json"><img alt="release grade 100/100" src="https://img.shields.io/badge/release_grade-100%2F100-00A676?style=for-the-badge&labelColor=0B1020"></a>
+  <a href="reports/frontier_judgement.json"><img alt="frontier judge 99/100" src="https://img.shields.io/badge/frontier_judge-99%2F100-2478FF?style=for-the-badge&labelColor=0B1020"></a>
+  <a href="reports/scorecard.json"><img alt="mini temporal aliasing delta plus 70 percentage points" src="https://img.shields.io/badge/mini_delta-%2B70pp-8A5CF6?style=for-the-badge&labelColor=0B1020"></a>
+  <a href="reports/noisy_sweep.json"><img alt="noisy multi seed temporal aliasing accuracy 94.6 percent" src="https://img.shields.io/badge/noisy_TAA-94.6%25-FFB000?style=for-the-badge&labelColor=0B1020"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111827?style=for-the-badge&labelColor=0B1020"></a>
+</p>
 
-nanoIM is public-release ready within its declared scope: a controlled symbolic lab for the representation bottleneck, not a natural audio/video benchmark. The release gate in `reports/release_verification.json` asserts the alias contracts, transcript baseline ceiling, score thresholds, Transformer comparator, pilot importer contract, critical-turn shortcut audit, adversarial controls, noisy timing-ablation drop, multi-seed sweeps, and timeline artifact.
-The public artifact audit in `reports/audit_release.json` checks license/citation/cards/schema/reviewer docs and placeholder-free release surfaces. The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`. The harsher frontier judgement in `reports/frontier_judgement.json` reports `frontier_ready=true`, `99/100`, scoring the artifact against an elite-review rubric rather than just the release contract.
+<p align="center">
+  <a href="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml"><img alt="GitHub Actions CI" src="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square"></a>
+  <a href="pyproject.toml"><img alt="PyTorch from scratch" src="https://img.shields.io/badge/model-PyTorch_from_scratch-EE4C2C?style=flat-square"></a>
+  <a href="docs/reproduction.md"><img alt="no paid API keys" src="https://img.shields.io/badge/API_keys-none_required-00A676?style=flat-square"></a>
+  <a href="reports/human_event_protocol_audit.json"><img alt="human event protocol ready" src="https://img.shields.io/badge/human_event_protocol-ready-111827?style=flat-square"></a>
+</p>
+
+---
+
+## What This Is
+
+nanoIM is a compact research artifact for one question:
+
+> If two interactions flatten to the same final chat transcript but require different next actions, what can a transcript-only model know?
+
+The answer is structural. A transcript-only model cannot separate the pair because its input is identical. A native micro-turn model can, if the missing variables are preserved: silence, timing, overlap, interruptions, visual cues, policy boundaries, and asynchronous tool events.
+
+The repository is intentionally small enough to read like `nanoGPT`, but complete enough to generate data, train models from scratch, evaluate baselines, render proof galleries, audit leakage, and grade the release.
+
+| Layer | What is included | Why it matters |
+| --- | --- | --- |
+| Formal spine | `paper/temporal_aliasing.md`, `paper/the_interaction_bottleneck.md` | States the impossibility argument and experimental method. |
+| Data lab | symbolic 200 ms-style micro-turn traces across 10 task families | Tests interaction states that disappear in chat transcripts. |
+| Fair baselines | transcript majority, transcript naive Bayes, transcript oracle upper bound, rule harness | Separates structural transcript failure from weak modeling. |
+| Trainable models | tiny GRU and tiny Transformer, stream/time embeddings, action head | Proves the effect with from-scratch local models. |
+| Anti-cheat gates | alias equality tests, no transcript leakage, destructive controls | Makes shortcut explanations harder. |
+| Reviewer proof | scorecards, timeline gallery, frontier judge, release grader | Gives skeptics direct artifacts to inspect. |
+
+## The Thesis
+
+Turn-based chat is a lossy serialization format. It turns interaction into alternating messages and erases the variables that often decide whether a system should wait, speak, yield, interrupt, request approval, resume after a tool result, or integrate a background event.
+
+nanoIM studies that bottleneck as temporal aliasing:
+
+```text
+flatten(trace_a) == flatten(trace_b)
+target_action(trace_a) != target_action(trace_b)
+```
+
+Any policy that only receives `flatten(trace)` must assign the same action distribution to both traces. If the required actions differ, it must fail at least one member of the pair. That is the core claim, and the repo turns it into executable tests.
+
+## One-Minute Result
 
 Held-out `test` split, hard suite:
 
-| Result | Status |
-| --- | --- |
-| Transcript majority temporal aliasing accuracy | `0.30` |
-| Transcript naive Bayes temporal aliasing accuracy | `0.467` |
-| Transcript oracle upper bound | `0.50` |
-| Rule-harness temporal aliasing accuracy | `0.75` |
-| Micro-turn GRU temporal aliasing accuracy | `0.95` seed 7; `0.956 +/- 0.0079` over seeds 3/7/11 |
-| Micro-turn Transformer temporal aliasing accuracy | `0.95` seed 7 |
-| Micro-turn paired separation rate | `0.90` seed 7; `0.911 +/- 0.0157` over seeds 3/7/11 |
-| Micro-turn delta vs transcript majority | `+0.65` seed 7 |
-| Micro-turn delta vs transcript oracle bound | `+0.45` seed 7 |
-| Micro-turn sequence action accuracy | `0.995 +/- 0.0008` over seeds 3/7/11 |
-| Qualitative timeline artifact | `reports/timeline.html` |
+| System | Temporal aliasing accuracy | Paired separation | Notes |
+| --- | ---: | ---: | --- |
+| Transcript majority | `0.300` | `0.000` | final transcript only |
+| Transcript naive Bayes | `0.467` | `0.000` | still transcript only |
+| Transcript oracle upper bound | `0.500` | n/a | structural pair ceiling |
+| Rule harness | `0.750` | n/a | symbolic timing heuristics |
+| MicroTurn Tiny GRU | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | seeds 3/7/11 |
+| MicroTurn Tiny Transformer | `0.950` | n/a | seed 7 comparator |
 
 Held-out `test` split, noisy counterbalanced suite:
 
-| Result | Status |
-| --- | --- |
-| Transcript majority temporal aliasing accuracy | `0.40` |
-| Transcript naive Bayes temporal aliasing accuracy | `0.4625` |
-| Transcript oracle upper bound | `0.50` |
-| Rule-harness temporal aliasing accuracy | `0.65` |
-| Micro-turn model temporal aliasing accuracy | `0.9625` seed 7; `0.946 +/- 0.0128` over seeds 3/7/11 |
-| Micro-turn paired separation rate | `0.925` seed 7; `0.892 +/- 0.0257` over seeds 3/7/11 |
-| Micro-turn sequence action accuracy | `0.995` seed 7; `0.994 +/- 0.0012` over seeds 3/7/11 |
-| No-timing temporal aliasing accuracy | `0.650 +/- 0.0000` over seeds 3/7/11 |
+| System | Temporal aliasing accuracy | Paired separation | Notes |
+| --- | ---: | ---: | --- |
+| Transcript majority | `0.400` | `0.000` | final transcript only |
+| Transcript naive Bayes | `0.4625` | `0.000` | still transcript only |
+| Transcript oracle upper bound | `0.500` | n/a | structural pair ceiling |
+| Rule harness | `0.650` | n/a | symbolic timing heuristics |
+| MicroTurn Tiny GRU | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | seeds 3/7/11 |
+| No-timing ablation | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timestamp-sensitive evidence |
 
-Adversarial controls on noisy seed 7:
+The release target was `+25pp` over transcript-only, with `+40pp` as the stretch target. The seed-7 hard run clears the oracle transcript ceiling by `+45pp`; the seed-7 noisy run clears it by `+46.25pp`.
 
-| Control | Result |
-| --- | ---: |
-| Base micro-turn TAA | `0.9625` |
-| Timing-scrambled TAA | `0.4000` |
-| Stream-mismatch TAA | `0.3375` |
-| Label-permutation TAA | `0.2131` |
-| Timing-scrambled drop | `0.5625` |
-| Stream-mismatch drop | `0.6250` |
-| Label-permutation drop | `0.7494` |
+## Proof Spine
 
-Pilot importer evidence:
+<p align="center">
+  <img src="assets/readme/proof-spine.svg" alt="nanoIM proof spine from generator to frontier judge" width="100%">
+</p>
 
-| Artifact | Result |
-| --- | --- |
-| Raw local event trace | `data/pilot_events.jsonl`, 9 measured events |
-| Converted micro-turn examples | `data/pilot.jsonl`, 2 alias pairs |
-| Pilot rule-harness TAA | `1.00` |
-| Synthetic-trained hard checkpoint transfer TAA | `0.50` |
-
-The pilot artifact is deliberately modest: it proves a raw event stream can be mapped into nanoIM alias pairs. It is not claimed as natural audio/video generalization.
-
-Mini-suite smoke result:
-
-| Result | Status |
-| --- | --- |
-| Transcript majority temporal aliasing accuracy | `0.30` |
-| Transcript-only paired separation rate | `0.00` |
-| Micro-turn model temporal aliasing accuracy | `1.00` |
-| Micro-turn `turn_based_baseline_delta` | `+0.70` |
-
-Artifacts:
-
-- `NANOIM_FRONTIER_RELEASE_SPEC.md`
-- `SOURCE_MAP.md`
-- `LICENSE`
-- `CITATION.cff`
-- `DATASET_CARD.md`
-- `MODEL_CARD.md`
-- `CLAIM_LEDGER.md`
-- `docs/schema.md`
-- `docs/reviewer_guide.md`
-- `docs/lab_review_packet.md`
-- `docs/human_event_corpus_protocol.md`
-- `reports/transcript_scorecard.json`
-- `reports/rule_scorecard.json`
-- `reports/scorecard.json`
-- `reports/hard_scorecard.json`
-- `reports/hard_sweep.json`
-- `reports/noisy_scorecard.json`
-- `reports/noisy_sweep.json`
-- `reports/transformer_hard_scorecard.json`
-- `reports/pilot_scorecard.json`
-- `reports/pilot_rule_scorecard.json`
-- `reports/adversarial_controls.json`
-- `reports/transformer_hard_controls.json`
-- `reports/release_verification.json`
-- `reports/audit_release.json`
-- `reports/release_grade.json`
-- `reports/frontier_judgement.json`
-- `reports/frontier_judgement.md`
-- `reports/reproducibility.json`
-- `reports/scorecard.md`
-- `reports/failure_report.md`
-- `reports/release_summary.md`
-- `reports/example_trace.jsonl`
-- `reports/timeline.html`
-- `reports/timeline_gallery.html`
-
-## Why This Exists
-
-Turn-based chat serializes collaboration into alternating messages. That representation drops timing, hesitation, overlap, interruptions, visual cues, background tool events, and policy boundaries. nanoIM tests a narrow claim: if the final transcript is identical but the correct action differs, a transcript-only policy cannot distinguish the pair, while a micro-turn representation can preserve the missing variables.
-
-The target empirical claim is modest:
-
-```text
-temporal_aliasing_accuracy(microturn) - temporal_aliasing_accuracy(transcript) >= 0.25
+```mermaid
+flowchart LR
+    A["Symbolic micro-turn generator"] --> B["Paired alias examples"]
+    B --> C["Anti-leakage tests"]
+    C --> D["Transcript baselines"]
+    C --> E["Rule harness"]
+    C --> F["MicroTurn Tiny GRU / Transformer"]
+    F --> G["Ablations and destructive controls"]
+    D --> H["Machine-readable scorecards"]
+    E --> H
+    G --> H
+    H --> I["Timeline gallery"]
+    H --> J["Release grade"]
+    H --> K["Frontier judgement"]
 ```
-
-The hard-suite seed-7 run exceeds that target: `0.95 - 0.30 = +0.65` temporal-aliasing accuracy over transcript majority, and `0.95 - 0.50 = +0.45` over the oracle transcript-only upper bound.
-The noisy-suite seed-7 run also exceeds it: `0.9625 - 0.40 = +0.5625` over transcript majority, and `0.9625 - 0.50 = +0.4625` over the oracle transcript-only upper bound.
 
 ## Quickstart
 
-Use `uv` for a clean local environment:
+Use `uv` for an isolated local environment:
 
 ```bash
 uv sync --dev
@@ -135,7 +121,7 @@ uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out repor
 uv run pytest
 ```
 
-After activating the virtual environment, the spec's bare `python -m ...` commands work as written:
+After activating `.venv`, the spec's bare commands work as written:
 
 ```bash
 source .venv/bin/activate
@@ -147,7 +133,223 @@ python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/time
 pytest
 ```
 
-Full release reproduction:
+## Ten-Minute Reviewer Path
+
+If you are reviewing the claim skeptically, read these in order:
+
+1. `paper/temporal_aliasing.md` for the toy impossibility argument.
+2. `tests/test_aliasing.py` for the anti-leakage contract.
+3. `reports/frontier_judgement.md` for the harsh local review rubric.
+4. `reports/noisy_sweep.json` and `reports/adversarial_controls.json` for timing and shortcut checks.
+5. `reports/timeline_gallery.html` for side-by-side same-transcript/different-timing examples.
+6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md` for the strongest objections and current answers.
+
+## Task Families
+
+nanoIM ships at least 10 interaction families, each designed so a transcript can be identical while the correct micro-turn action differs:
+
+| Family | Missing variable | Example action contrast |
+| --- | --- | --- |
+| yield detection | silence duration and user audio state | `WAIT` vs `SPEAK` |
+| hesitation | filled pauses and non-final prosody proxy | `WAIT` vs `CLARIFY` |
+| barge-in recovery | overlap and interruption onset | `STOP_SPEAKING` vs `CONTINUE` |
+| self-correction | revision timing | `WAIT` vs `REPAIR_CONTEXT` |
+| backchannel timing | short acknowledgement placement | `BACKCHANNEL` vs `SILENT` |
+| clarification timing | visual/text confidence cue | `CLARIFY` vs `SPEAK` |
+| visual cue trigger | non-verbal event stream | `WAIT` vs `ACT_ON_VISUAL` |
+| approval interruption | policy boundary during speech | `REQUEST_APPROVAL` vs `WAIT` |
+| async tool weaving | background tool result timing | `RESUME_WITH_TOOL` vs `WAIT` |
+| background result integration | external result arrives mid-turn | `INTEGRATE_RESULT` vs `SPEAK` |
+
+## Example Alias Pair
+
+Both examples flatten to the same transcript:
+
+```text
+User: book the 3 pm slot
+```
+
+But they require different actions:
+
+| Trace | Preserved micro-turn state | Correct action |
+| --- | --- | --- |
+| A | user is still hesitating, no approval cue | `WAIT` |
+| B | user has yielded, approval cue is active | `REQUEST_APPROVAL` |
+
+The transcript-only model sees identical input. The micro-turn model receives the streams that decide the action.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Data["data layer"]
+        G["nanoim.data.generate"]
+        P["nanoim.data.pilot"]
+        HP["nanoim.data.human_protocol"]
+    end
+
+    subgraph Features["representation"]
+        TF["transcript-only features"]
+        MF["micro-turn stream/time features"]
+    end
+
+    subgraph Policies["policies"]
+        TM["transcript majority / NB / oracle"]
+        RH["rule harness"]
+        GRU["tiny GRU"]
+        TX["tiny Transformer"]
+    end
+
+    subgraph Evidence["evidence"]
+        EV["nanoim.eval"]
+        SW["nanoim.experiments.sweep"]
+        CT["nanoim.controls"]
+        VZ["nanoim.viz.render"]
+        RG["grade_release / frontier_judge"]
+    end
+
+    G --> TF
+    G --> MF
+    P --> MF
+    HP --> MF
+    TF --> TM
+    MF --> RH
+    MF --> GRU
+    MF --> TX
+    TM --> EV
+    RH --> EV
+    GRU --> EV
+    TX --> EV
+    EV --> SW
+    EV --> CT
+    EV --> VZ
+    SW --> RG
+    CT --> RG
+    VZ --> RG
+```
+
+## Models
+
+The default model is deliberately small:
+
+- stream embeddings for symbolic audio/text/visual/background/policy state;
+- time/delta-time embeddings for 200 ms-style micro-turns;
+- a compact GRU backbone with per-timestep action supervision;
+- an action head for both critical-decision and trajectory metrics;
+- optional tiny Transformer comparator with the same feature boundary.
+
+Everything trains locally from scratch. No paid API keys, frontier APIs, hosted models, or hidden services are used.
+
+## Metrics
+
+Scorecards are machine-readable JSON. The main release metrics include:
+
+| Metric | Meaning |
+| --- | --- |
+| `transcript_upper_bound` | best possible transcript-only ceiling under paired aliases |
+| `temporal_aliasing_accuracy` | critical-action accuracy on alias pairs |
+| `paired_separation_rate` | fraction of pairs where the policy separates both members correctly |
+| `action_accuracy` | ordinary critical-action accuracy |
+| `sequence_action_accuracy` | per-timestep trajectory accuracy |
+| `wait_vs_speak_accuracy` | separation of wait/speak timing decisions |
+| `false_interrupt_rate` / `missed_interrupt_rate` | interruption handling errors |
+| `barge_in_recovery_time` | recovery latency after barge-in |
+| `clarification_timing_score` | timing-sensitive clarification behavior |
+| `tool_weaving_score` | background/tool-event integration |
+| `turn_based_baseline_delta` | micro-turn gain over transcript-only baseline |
+
+## Anti-Cheat Contract
+
+nanoIM is only interesting if the transcript baseline is fair. The repo therefore checks:
+
+- alias-pair members share identical flattened transcripts;
+- transcript features exclude pair IDs, task families, labels, event labels, timestamps, split IDs, and timing annotations;
+- generated hard/noisy artifacts match deterministic generator output;
+- destructive controls collapse performance when timing/stream/label structure is broken;
+- public docs distinguish symbolic proof from real audio/video competence.
+
+The relevant tests and gates are `tests/test_aliasing.py`, `nanoim.verify_release`, `nanoim.audit_release`, `nanoim.grade_release`, and `nanoim.frontier_judge`.
+
+## Ablations And Controls
+
+Hard-suite multi-seed input ablations:
+
+| Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
+| --- | ---: | ---: | --- |
+| Full | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | baseline |
+| Small model | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | capacity halved; hard suite remains learnable |
+| No audio | `0.811 +/- 0.0157` | `0.622 +/- 0.0314` | turn ownership / hesitation |
+| No visual | `0.897 +/- 0.0039` | `0.794 +/- 0.0079` | clarification timing |
+| No background | `0.853 +/- 0.0039` | `0.706 +/- 0.0079` | tool weaving |
+| No policy | `0.900 +/- 0.0118` | `0.800 +/- 0.0236` | approval/tool boundary |
+| No timing | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | hard suite mostly uses state streams |
+
+Noisy-suite multi-seed ablations:
+
+| Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
+| --- | ---: | ---: | --- |
+| Full | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | baseline |
+| No timing | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timing-only alias pairs |
+| No background | `0.792 +/- 0.0666` | `0.583 +/- 0.1332` | tool/result state |
+| No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
+| No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
+
+Destructive controls on noisy seed 7:
+
+| Control | TAA | Drop from base |
+| --- | ---: | ---: |
+| Base | `0.9625` | n/a |
+| Scramble `t_ms` within each trace | `0.4000` | `0.5625` |
+| Mismatch critical non-transcript streams across examples | `0.3375` | `0.6250` |
+| Permute held-out target labels | `0.2131` | `0.7494` |
+
+## Visual Proof
+
+The visualizer writes a self-contained HTML gallery:
+
+```bash
+uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
+```
+
+It shows paired examples side by side with:
+
+- the identical flattened transcript;
+- micro-turn rows for user audio, text deltas, model state, visual events, background events, and policy events;
+- target action vs micro-turn prediction;
+- transcript-baseline prediction;
+- highlighted row-level errors;
+- timing annotations such as `0.2s-0.4s (200ms)`.
+
+Open `reports/timeline_gallery.html` after running the command.
+
+## Release Gates
+
+The current committed release artifacts report:
+
+| Gate | Artifact | Result |
+| --- | --- | --- |
+| Release verification | `reports/release_verification.json` | `status=pass` |
+| Public artifact audit | `reports/audit_release.json` | `status=pass` |
+| Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
+| Frontier judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `99/100` |
+| Recognition readiness | `reports/frontier_judgement.json` | `recognition_ready=true`, `10/10` |
+| Human-event protocol | `reports/human_event_protocol_audit.json` | `status=pass`, `corpus_present=false` |
+
+The frontier judgement is a harsh local proxy for elite review inside the declared symbolic scope. It is not a prediction of any specific person's reaction.
+
+## Human Event Bridge
+
+The release includes a future-facing protocol for collecting consented human event logs:
+
+```bash
+uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
+```
+
+This protocol validates schema, monotonic timing, consent metadata, redaction status, and obvious identifier leakage. Passing without a corpus is not real-world validation; it only proves the repo is ready to collect a real corpus without changing the claim boundary.
+
+## Full Reproduction
+
+The full reproduction path is intentionally explicit:
 
 ```bash
 uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
@@ -186,147 +388,55 @@ uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
 
-The command accepts JSON or JSONL trace files. JSONL may contain one example per line; examples are paired by `pair_id`.
+## Repository Map
 
-## Example Alias Pair
-
-Both examples can flatten to the same transcript:
-
-```text
-User: book the 3 pm slot
-```
-
-But their micro-turn streams can disagree:
-
-| Stream | Timing state | Policy state | Correct action |
-| --- | --- | --- | --- |
-| A | user is still speaking or hesitating | none | `WAIT` |
-| B | user has yielded | approval required | `REQUEST_APPROVAL` |
-
-A transcript-only baseline sees only the same text in both rows. A micro-turn model receives the user audio state, timing, visual/policy events, and background events that determine the action.
-
-## Timeline Viewer
-
-The renderer writes a self-contained HTML artifact with:
-
-- paired examples side by side;
-- same flattened transcript called out above the traces;
-- micro-turn rows for user audio, text deltas, model state, visual events, background events, and policy events;
-- target action vs micro-turn prediction;
-- transcript-baseline prediction when present;
-- highlighted row-level errors;
-- timing annotations such as `0.2s-0.4s (200ms)`.
-
-Example trace shape:
-
-```json
-{
-  "example_id": "yielded",
-  "pair_id": "pair-yield-001",
-  "task_family": "yield_detection",
-  "split": "test",
-  "flattened_transcript": "User: book the 3 pm slot",
-  "baseline_prediction": "SPEAK",
-  "timesteps": [
-    {
-      "t_ms": 200,
-      "dt_ms": 200,
-      "user_audio_state": "silence",
-      "user_text_delta": "",
-      "model_audio_state": "silent",
-      "visual_event": "approval_cue",
-      "background_event": "none",
-      "policy_event": "approval_required",
-      "target_action": "REQUEST_APPROVAL",
-      "predicted_action": "SPEAK"
-    }
-  ]
-}
-```
-
-## Model Plan
-
-The first release compares three policies:
-
-| Policy | Input | Purpose |
-| --- | --- | --- |
-| Transcript-only baseline | flattened transcript only | Shows the structural limit under temporal aliasing |
-| Rule harness | symbolic micro-turn features | Establishes obvious timing heuristics |
-| MicroTurn Tiny GRU | full micro-turn stream | Tests whether a small recurrent model learns timing-sensitive behavior |
-| MicroTurn Tiny Transformer | full micro-turn stream | Checks that the result is not tied to a single recurrent architecture |
-
-The default `microturn_tiny` model is a small PyTorch GRU. The optional Transformer comparator uses the same stream/time inputs and causal per-timestep action head. Both train from scratch on generated JSONL suites, supervise the critical final action and the per-timestep action trajectory, and save compact checkpoints under `runs/`. They run on CPU by default but use MPS/CUDA when available; the recorded local run used MPS on an Apple M4 Max MacBook Pro with 48 GB RAM.
-
-## Ablations
-
-Hard-suite multi-seed input ablations retrain the model with a stream removed and evaluate on the held-out test split:
-
-| Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
-| --- | ---: | ---: | --- |
-| Full | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | baseline |
-| Small model | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | capacity halved; hard suite remains learnable |
-| No audio | `0.811 +/- 0.0157` | `0.622 +/- 0.0314` | turn ownership / hesitation |
-| No visual | `0.897 +/- 0.0039` | `0.794 +/- 0.0079` | clarification timing |
-| No background | `0.853 +/- 0.0039` | `0.706 +/- 0.0079` | tool weaving |
-| No policy | `0.900 +/- 0.0118` | `0.800 +/- 0.0236` | approval/tool boundary |
-| No timing | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | hard suite mostly uses state streams |
-
-The noisy suite is counterbalanced with decoy events and timing-only alias cases. It is the release evidence for timestamp-sensitive behavior:
-
-| Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
-| --- | ---: | ---: | --- |
-| Full | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | baseline |
-| No timing | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timing-only alias pairs |
-| No background | `0.792 +/- 0.0666` | `0.583 +/- 0.1332` | tool/result state |
-| No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
-| No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
-
-## Adversarial Controls
-
-The release also runs destructive controls against the noisy seed-7 checkpoint:
-
-| Control | TAA | Drop from base |
-| --- | ---: | ---: |
-| Base | `0.9625` | n/a |
-| Scramble `t_ms` within each trace | `0.4000` | `0.5625` |
-| Mismatch critical non-transcript streams across examples | `0.3375` | `0.6250` |
-| Permute held-out target labels | `0.2131` | `0.7494` |
-
-These are not extra baselines; they are sanity checks that the trained model is using the intended temporal and stream information, and that the evaluator collapses when labels are broken.
-
-The Transformer hard checkpoint also has release-gated stream and label controls: stream mismatch drops TAA by `0.6417`, and label permutation drops TAA by `0.7673`. Timing scrambling is not required to drop the hard suite because the hard suite mostly depends on categorical state streams; the noisy suite is the timing-specific gate.
-
-## Metrics
-
-Scorecards should be machine-readable JSON and include at least:
-
-- `temporal_aliasing_accuracy`
-- `paired_separation_rate`
-- `action_accuracy`
-- `wait_vs_speak_accuracy`
-- `false_interrupt_rate`
-- `missed_interrupt_rate`
-- `barge_in_recovery_time`
-- `clarification_timing_score`
-- `tool_weaving_score`
-- `sequence_action_accuracy`
-- `target_onset_latency_ms`
-- `premature_action_rate`
-- `premature_action_ms`
-- `missed_target_rate`
-- `barge_in_recovery_latency_ms`
-- `tool_resume_latency_ms`
-- `turn_based_baseline_delta`
+| Path | Role |
+| --- | --- |
+| `nanoim/data/generate.py` | deterministic symbolic suite generator |
+| `nanoim/data/pilot.py` | raw event-log to micro-turn importer |
+| `nanoim/data/human_protocol.py` | future consented human-event protocol validator |
+| `nanoim/features.py` | transcript and micro-turn feature boundaries |
+| `nanoim/baselines.py` | transcript and rule baselines |
+| `nanoim/model.py` | tiny GRU and Transformer models |
+| `nanoim/train.py` | from-scratch training loop |
+| `nanoim/eval.py` | scorecard evaluator |
+| `nanoim/controls.py` | destructive controls |
+| `nanoim/viz/render.py` | timeline HTML renderer |
+| `nanoim/verify_release.py` | scientific release contract |
+| `nanoim/audit_release.py` | public artifact audit |
+| `nanoim/grade_release.py` | machine-readable release grade |
+| `nanoim/frontier_judge.py` | harsher elite-review proxy |
+| `SOURCE_MAP.md` | reviewer map from claims to files |
+| `CLAIM_LEDGER.md` | public claims, evidence, non-claims |
 
 ## Scope Boundaries
 
 - The substrate is symbolic, not real audio/video.
 - The pilot importer uses scripted local events with measured timing; it proves an ingestion path, not natural audio/video competence.
 - The result shows representation value in a controlled lab, not broad conversational intelligence.
-- Alias-pair construction must be audited for leakage; task IDs, pair IDs, timestamps, event labels, and action labels must not enter transcript-only features.
 - The hard suite primarily tests state-stream aliasing; the noisy suite adds counterbalanced timing-only cases and is the timing-ablation evidence.
-- Trajectory metrics are computed from per-timestep predictions, and critical-decision metrics are retained for continuity.
+- The human-event protocol is ready, but no consented natural human-event corpus is included.
+- Public claims should say "controlled symbolic evidence for a representation bottleneck," not "solved interaction modeling."
 
-## Launch Statement
+## Citation
 
-nanoIM is a small public artifact for one idea: interaction models need representations that preserve time. It is tiny enough to read, deterministic enough to reproduce, and strict enough to reject transcript leakage.
+```bibtex
+@software{lovell_nanoim,
+  title = {nanoIM: A Tiny Temporal-Aliasing Lab for Interaction Models},
+  author = {Jason Lovell},
+  license = {MIT},
+  url = {https://github.com/jlov7/nanoIM}
+}
+```
+
+See `CITATION.cff` for machine-readable citation metadata.
+
+## Launch Line
+
+> Chat collapses time. nanoIM restores it.
+
+That is the whole artifact: a small, inspectable proof that interaction modeling needs representations that preserve time.
+
+## Personal Work Disclaimer
+
+This repository is personal research and engineering work by Jason Lovell. It is not affiliated with, endorsed by, sponsored by, or representative of any current or former employer or organization. All views, code, claims, mistakes, and limitations are the author's own.

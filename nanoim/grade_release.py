@@ -73,6 +73,8 @@ def grade(root: Path) -> dict[str, Any]:
 
     required_files = (
         "README.md",
+        "assets/readme/nanoim-hero.svg",
+        "assets/readme/proof-spine.svg",
         "LICENSE",
         "CITATION.cff",
         "DATASET_CARD.md",
@@ -244,7 +246,17 @@ def grade(root: Path) -> dict[str, Any]:
         ),
         "readme_launch_readiness": SectionGrade(
             5
-            if _has_all(readme, ("Chat collapses time. nanoIM restores it.", "Quickstart", "Current Status"))
+            if _has_all(
+                readme,
+                (
+                    "Chat collapses time. nanoIM restores it.",
+                    "Quickstart",
+                    "One-Minute Result",
+                    "assets/readme/nanoim-hero.svg",
+                    "assets/readme/proof-spine.svg",
+                    "Personal Work Disclaimer",
+                ),
+            )
             and _has_all(hostile_review, ("synthetic", "leakage", "baseline"))
             and _has_all(author_response, ("fix", "limitation", "evidence"))
             and _has_all(dataset_card, ("Anti-Leakage", "Out Of Scope", "Limitations"))
@@ -252,7 +264,7 @@ def grade(root: Path) -> dict[str, Any]:
             else 0,
             5,
             [
-                "README has thesis and quickstart",
+                "README has thesis, quickstart, headline results, visuals, and disclaimer",
                 "hostile review and author response are present",
                 "dataset and model cards are scoped",
             ],

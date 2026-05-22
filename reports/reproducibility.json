@@ -55,16 +55,28 @@
       "sha256": "fbcd3ab31e8a112a5ec16669b4ab05d49813c6fa274e59ce441c5982a798db41"
     },
     {
-      "bytes": 51705,
+      "bytes": 54803,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "6e76df8a36c9cf1de180737acba96ddd82a617490e623b449a3e26f2b22f960e"
+      "sha256": "9cd3c335ee79e0cf4cd8b88b30c04d043b59215006f170666ba56d5a0335308f"
     },
     {
-      "bytes": 17576,
+      "bytes": 22493,
       "exists": true,
       "path": "README.md",
-      "sha256": "e15d9a6fdb0f99291e58bb9a159474ed8ada1844a683ee0a58ad86c8cb232297"
+      "sha256": "c5b83fbaf09ee05a5992cd012b1faea7fc03a9fa5f05248b37d068806c18b91b"
+    },
+    {
+      "bytes": 6271,
+      "exists": true,
+      "path": "assets/readme/nanoim-hero.svg",
+      "sha256": "f1a7e7581c19b117e38ad8a1bc06a097907ac3fd3155bb965ae9db0bd20f1b95"
+    },
+    {
+      "bytes": 4562,
+      "exists": true,
+      "path": "assets/readme/proof-spine.svg",
+      "sha256": "d28a8d556950bfa25ee3f39925352cefc05c58307bea5a4ba3cca08b633a414a"
     },
     {
       "bytes": 8092,
@@ -73,10 +85,10 @@
       "sha256": "91a0009d9a50eda3c3a01ebf49dfcdc35fe104794b28b9a0d1d4de26c15a2dc4"
     },
     {
-      "bytes": 6485,
+      "bytes": 6603,
       "exists": true,
       "path": "SOURCE_MAP.md",
-      "sha256": "ee70ac7e3d38be874ee3f604948140078e89deca679126afb77737d59a9af800"
+      "sha256": "08d0092e8191b7cb62c25c537fd60252ccd71eb98bed9eb26af3142b962832d2"
     },
     {
       "bytes": 11606,
@@ -175,10 +187,10 @@
       "sha256": "9cd8e636b29b5eee8f1a81255066cd347429b78169b3a9b22cffeb78296c36f9"
     },
     {
-      "bytes": 6307,
+      "bytes": 7137,
       "exists": true,
       "path": "nanoim/audit_release.py",
-      "sha256": "cb07409e804b709c310ee31b63c2a2c2478e90b0d1940e434afc80da51225326"
+      "sha256": "dab03b288be884fe8bcb9326a9bacb3c1683a7bfd7181b1e529718c8c0cd7115"
     },
     {
       "bytes": 5595,
@@ -241,10 +253,10 @@
       "sha256": "09a119df422c0ee0cbb44c7dd81cfdad35e85abe3e5b29ea6b904790b65100a4"
     },
     {
-      "bytes": 13774,
+      "bytes": 14179,
       "exists": true,
       "path": "nanoim/grade_release.py",
-      "sha256": "baa8cee3d0cfe021a454b621d5e9bc420939752cd9e2146ad30ffbbb8c9d3459"
+      "sha256": "0e48b0653c9d681d609d073bcbf3f3a2a2b4dd97d24b771b21da18731985c86b"
     },
     {
       "bytes": 11964,
@@ -253,10 +265,10 @@
       "sha256": "a0ed2dbd619ab6d9989e538762a153816d0bb90cf3bc824740b40d8718322b6c"
     },
     {
-      "bytes": 6253,
+      "bytes": 6327,
       "exists": true,
       "path": "nanoim/repro.py",
-      "sha256": "af9992e0941174d179bc816ff9702909798ab0fede3b0c45acc2285ad8ebd92c"
+      "sha256": "24bf9b7ba2d96d473ba846dec789837f79d2026d39535664f5682e810ebf7a72"
     },
     {
       "bytes": 3859,
@@ -553,10 +565,10 @@
       "sha256": "ff651c4887f3ba11717c688acfc0f74d4df4e8f89e8bac996421f8b6f9da2f70"
     },
     {
-      "bytes": 1441,
+      "bytes": 1608,
       "exists": true,
       "path": "reports/audit_release.json",
-      "sha256": "7bbc5b1dfd78e25efbc14fd5a2c6bab27ba13bcd0d7173b4383caae3878e2e51"
+      "sha256": "b379fd6c0ade59290b8179eaf9dfdb47cb88dc5b91956ff1da80770479159b2c"
     },
     {
       "bytes": 445,
@@ -626,5 +638,5 @@
     },
     "uv": "uv 0.11.15 (Homebrew 2026-05-18 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-22T02:43:29Z"
+  "generated_at": "2026-05-22T02:58:40Z"
 }

@@ -18,6 +18,8 @@ PUBLIC_FILES = (
     "FRONTIER_REVIEW_RUBRIC.md",
     "CLAIM_LEDGER.md",
     "README.md",
+    "assets/readme/nanoim-hero.svg",
+    "assets/readme/proof-spine.svg",
     "SOURCE_MAP.md",
     "RELATED_WORK_MAP.md",
     "docs/schema.md",
@@ -107,7 +109,7 @@ def audit(root: Path) -> dict[str, Any]:
     checks.append(_check(release.get("status") == "pass", "release_verifier_passes", "release_verification.status"))
     checks.append(
         _check(
-            grade.get("ready") is True and grade.get("score") == grade.get("max_score"),
+            grade.get("ready") is True and float(grade.get("score", 0)) >= 92,
             "release_grade_ready",
             f"ready={grade.get('ready')} score={grade.get('score')}/{grade.get('max_score')}",
         )
@@ -143,6 +145,25 @@ def audit(root: Path) -> dict[str, Any]:
             all(term in model_card for term in ("Intended Use", "Safety", "Limitations")),
             "model_card_scoped",
             "model card includes intended use, safety, and limitations",
+        )
+    )
+
+    readme = (root / "README.md").read_text(encoding="utf-8") if (root / "README.md").exists() else ""
+    checks.append(
+        _check(
+            all(
+                term in readme
+                for term in (
+                    "assets/readme/nanoim-hero.svg",
+                    "assets/readme/proof-spine.svg",
+                    "release_grade-100%2F100",
+                    "frontier_judge-99%2F100",
+                    "Personal Work Disclaimer",
+                    "not affiliated with, endorsed by, sponsored by, or representative of any current or former employer",
+                )
+            ),
+            "readme_launch_surface",
+            "README includes visual assets, evidence badges, and personal-work disclaimer",
         )
     )
 

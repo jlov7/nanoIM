@@ -567,3 +567,45 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: Collect a small consented event-log corpus under this protocol, then add a real-data scorecard and independent replication note.
 - Blockers: Real human-event data requires consent, privacy review, and participant collection; it cannot be fabricated locally.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
+
+## Loop 17 - Frontier README and private-push prep
+
+- Milestone: Rebuilt the top-level README into a launch-quality research front door with evidence badges, animated SVG hero, proof-spine diagram, reviewer path, architecture diagrams, anti-cheat contract, full reproduction path, scope boundaries, and personal-work disclaimer.
+- Commands run:
+  - `git status --short --branch --untracked-files=all`
+  - `git remote -v`
+  - `gh auth status`
+  - `gh repo view jlov7/nanoIM --json nameWithOwner,isPrivate,url,defaultBranchRef`
+  - `sed -n '1,260p' README.md`
+  - `sed -n '260,620p' README.md`
+  - `sed -n '1,260p' nanoim/audit_release.py`
+  - `sed -n '1,280p' nanoim/grade_release.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `git diff --check`
+- Scores:
+  - Public release audit: `status=pass`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Frontier judgement: `frontier_ready=true`, `score=99/100`, `verdict=exceptional-symbolic-release-candidate`.
+  - Recognition readiness: `recognition_ready=true`, `score=10/10`.
+  - Human-event protocol readiness: `human_event_protocol_ready=true`, `score=10/10`.
+  - Tests: `pytest` 35 passed.
+- Failures:
+  - First gate rerun dropped release grade to `95/100` because the old README readiness check expected the prior `Current Status` phrasing rather than the stronger new launch structure.
+  - Updating the grader exposed a bootstrap cycle: the public audit required a perfect release grade while the release grade also required a passing public audit and current hashes.
+- Fixes:
+  - Added `assets/readme/nanoim-hero.svg` and `assets/readme/proof-spine.svg`.
+  - Rebuilt `README.md` around thesis, evidence, diagrams, reviewer workflow, exact commands, anti-cheat contract, limitations, citation, and personal-work disclaimer.
+  - Added README asset/disclaimer checks to `nanoim.audit_release`.
+  - Added README assets to reproducibility hashing and the source map.
+  - Updated `nanoim.grade_release` so README launch readiness checks the new stronger surface.
+  - Removed the audit/grader bootstrap knot by making `audit_release` require release-grade readiness while `grade_release` remains the numeric authority.
+- Design changes:
+  - README polish is now gated as evidence-bound launch readiness, not decorative copy.
+  - The top-level page can use GitHub badges and local SVG assets while preserving the repo's no-overclaim stance.
+- Next experiment: Commit this launch-surface pass, create `jlov7/nanoIM` as a private GitHub repo, push `main`, and inspect hosted CI kickoff.
+- Blockers: No local blocker. Hosted CI status requires pushing the private repo.
+- STATUS: READY FOR HUMAN RELEASE REVIEW

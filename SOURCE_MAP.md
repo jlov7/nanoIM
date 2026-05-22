@@ -111,6 +111,8 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 
 ## Visual Proof
 
+- README animated hero: `assets/readme/nanoim-hero.svg`
+- README proof spine diagram: `assets/readme/proof-spine.svg`
 - Example trace: `reports/example_trace.jsonl`
 - Timeline: `reports/timeline.html`
 - Timeline gallery: `reports/timeline_gallery.html`
