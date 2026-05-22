@@ -37,7 +37,8 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - pilot importer: 9 raw local events converted into 2 alias pairs, with rule-harness TAA `1.00`;
 - transcript paired separation: `0.00`.
 - public release audit: `status=pass`.
-- frontier judgement: `frontier_ready=true`, `99/100`, no hard blockers.
+- frontier judgement: `frontier_ready=true`, `100/100`, no hard blockers.
+- external-validity sidecar: `natural_human_event_corpus_present=false`, `0/1`; natural data is not claimed in this symbolic release.
 
 ## Scope Boundary
 

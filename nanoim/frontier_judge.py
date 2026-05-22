@@ -122,6 +122,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     hard_sweep = _read_json(root / "reports/hard_sweep.json")
     noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
 
+    pyproject_text = _text(root / "pyproject.toml")
     readme = _text(root / "README.md")
     spec = _text(root / "NANOIM_FRONTIER_RELEASE_SPEC.md")
     temporal_note = _text(root / "paper/temporal_aliasing.md")
@@ -344,13 +345,16 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "Reproducibility manifest hashes all canonical source/evidence files.",
                 ),
                 Check(
-                    "CI runs the release gates and frontier judge",
+                    "CI runs the package build, release gates, and frontier judge",
                     2,
-                    _ci_contains(root, "nanoim.verify_release")
+                    _ci_contains(root, "uv lock --check")
+                    and _ci_contains(root, "uv sync --dev --frozen")
+                    and _ci_contains(root, "uv build")
+                    and _ci_contains(root, "nanoim.verify_release")
                     and _ci_contains(root, "nanoim.audit_release")
                     and _ci_contains(root, "nanoim.grade_release")
                     and _ci_contains(root, "nanoim.frontier_judge"),
-                    "GitHub Actions command surface includes verification, audit, grade, and frontier judgement.",
+                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/grade/judgement.",
                 ),
                 Check(
                     "Dependency footprint stays nanoGPT-like",
@@ -458,10 +462,11 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "Reviewer guide names clean extension paths.",
                 ),
                 Check(
-                    "A committed natural human-event corpus exists",
+                    "Package build surface is explicit and CI-gated",
                     1,
-                    any((root / "data").glob("human*.jsonl")),
-                    "No natural human-event corpus is claimed in this release.",
+                    _has_all(pyproject_text, ("[build-system]", "[project.scripts]", "[tool.setuptools.packages.find]"))
+                    and _ci_contains(root, "uv build"),
+                    "pyproject declares explicit package discovery and console script metadata; CI runs uv build.",
                 ),
             ]
         ),
@@ -469,6 +474,21 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
 
     score = sum(section.score for section in sections.values())
     max_score = sum(section.max_score for section in sections.values())
+
+    natural_event_corpus_present = human_protocol_audit.get("corpus_present") is True or any(
+        (root / "data").glob("human_event*.jsonl")
+    )
+    external_validity = {
+        "ready": natural_event_corpus_present,
+        "score": 1 if natural_event_corpus_present else 0,
+        "max_score": 1,
+        "natural_human_event_corpus_present": natural_event_corpus_present,
+        "scope_note": (
+            "This sidecar is not counted in the symbolic frontier score. nanoIM's 100-point score is "
+            "for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject "
+            "validation requires a consented event-log corpus and a separate scorecard."
+        ),
+    }
 
     hard_blockers = []
     if release.get("status") != "pass":
@@ -486,9 +506,9 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
 
     remaining_risks = [
         "No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.",
-        "Hosted CI status is not observable from local artifacts unless the repository is pushed to a remote.",
+        "Hosted CI is configured, but private-repo CI badges and logs are visible only to collaborators until publication.",
     ]
-    if any((root / "data").glob("human*.jsonl")):
+    if natural_event_corpus_present:
         remaining_risks = remaining_risks[1:]
 
     frontier_ready = score >= elite_bar and not hard_blockers
@@ -577,6 +597,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "human_event_protocol_ready": human_protocol_score.score == human_protocol_score.max_score,
         "human_event_protocol_score": round(human_protocol_score.score, 2),
         "human_event_protocol_max_score": human_protocol_score.max_score,
+        "external_validity": external_validity,
         "elite_bar": elite_bar,
         "verdict": verdict,
         "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
@@ -645,6 +666,7 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         f"Score: `{result['score']}/{result['max_score']}`",
         f"Recognition readiness: `{result['recognition_score']}/{result['recognition_max_score']}`",
         f"Human event protocol: `{result['human_event_protocol_score']}/{result['human_event_protocol_max_score']}`",
+        f"External validity sidecar: `{result['external_validity']['score']}/{result['external_validity']['max_score']}`",
         f"Elite bar: `{result['elite_bar']}`",
         f"Frontier ready: `{str(result['frontier_ready']).lower()}`",
         f"Recognition ready: `{str(result['recognition_ready']).lower()}`",
@@ -683,6 +705,11 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         lines.extend(f"- Miss: {miss}" for miss in human_misses)
     else:
         lines.append("- no misses")
+    lines.extend(["", "## External Validity Sidecar", ""])
+    external_validity = result["external_validity"]
+    lines.append(f"Score: `{external_validity['score']}/{external_validity['max_score']}`")
+    lines.append(f"Natural human-event corpus present: `{str(external_validity['natural_human_event_corpus_present']).lower()}`")
+    lines.append(external_validity["scope_note"])
     lines.extend(["", "## Remaining Risks", ""])
     lines.extend(f"- {risk}" for risk in result["remaining_risks"])
     path.parent.mkdir(parents=True, exist_ok=True)

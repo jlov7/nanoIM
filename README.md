@@ -10,19 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="reports/release_grade.json"><img alt="release grade 100/100" src="https://img.shields.io/badge/release_grade-100%2F100-00A676?style=for-the-badge&labelColor=0B1020"></a>
-  <a href="reports/frontier_judgement.json"><img alt="frontier judge 99/100" src="https://img.shields.io/badge/frontier_judge-99%2F100-2478FF?style=for-the-badge&labelColor=0B1020"></a>
-  <a href="reports/scorecard.json"><img alt="mini temporal aliasing delta plus 70 percentage points" src="https://img.shields.io/badge/mini_delta-%2B70pp-8A5CF6?style=for-the-badge&labelColor=0B1020"></a>
-  <a href="reports/noisy_sweep.json"><img alt="noisy multi seed temporal aliasing accuracy 94.6 percent" src="https://img.shields.io/badge/noisy_TAA-94.6%25-FFB000?style=for-the-badge&labelColor=0B1020"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111827?style=for-the-badge&labelColor=0B1020"></a>
+  <img src="assets/readme/release-badges.svg" alt="local release gate 100/100; local review proxy 100/100; mini temporal aliasing delta plus 70 percentage points; noisy multi seed temporal aliasing accuracy 94.6 percent; package build gated; no paid API keys" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml"><img alt="GitHub Actions CI" src="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square"></a>
-  <a href="pyproject.toml"><img alt="PyTorch from scratch" src="https://img.shields.io/badge/model-PyTorch_from_scratch-EE4C2C?style=flat-square"></a>
-  <a href="docs/reproduction.md"><img alt="no paid API keys" src="https://img.shields.io/badge/API_keys-none_required-00A676?style=flat-square"></a>
-  <a href="reports/human_event_protocol_audit.json"><img alt="human event protocol ready" src="https://img.shields.io/badge/human_event_protocol-ready-111827?style=flat-square"></a>
+  <sub>All top badges are committed local assets, not live badge-service claims. Hosted CI is enabled; private-repo CI visibility depends on collaborator access.</sub>
 </p>
 
 ---
@@ -119,6 +111,7 @@ uv run python -m nanoim.train --config configs/tiny.yaml
 uv run python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run pytest
+uv build
 ```
 
 After activating `.venv`, the spec's bare commands work as written:
@@ -133,7 +126,19 @@ python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/time
 pytest
 ```
 
-## Ten-Minute Reviewer Path
+## Start Here For Reviewers
+
+If you have ten minutes and want to attack the claim instead of reading marketing copy, start here:
+
+1. `docs/lab_review_packet.md` - short claim/evidence packet for a busy technical reviewer.
+2. `CLAIM_LEDGER.md` - public claims tied to exact evidence, reviewer attacks, and non-claims.
+3. `SOURCE_MAP.md` - where every artifact, command, model, report, and test lives.
+4. `reports/failure_report.md` - preserved failure analysis and interpretation.
+5. `reports/timeline_gallery.html` - local visual proof gallery for same-transcript/different-timing pairs.
+
+The commands below refresh committed artifact paths. Use `--out /tmp/...` for no-diff smoke runs.
+
+## Ten-Minute Command Path
 
 If you are reviewing the claim skeptically, read these in order:
 
@@ -142,7 +147,8 @@ If you are reviewing the claim skeptically, read these in order:
 3. `reports/frontier_judgement.md` for the harsh local review rubric.
 4. `reports/noisy_sweep.json` and `reports/adversarial_controls.json` for timing and shortcut checks.
 5. `reports/timeline_gallery.html` for side-by-side same-transcript/different-timing examples.
-6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md` for the strongest objections and current answers.
+6. `reports/failure_report.md` for known failures and interpretation.
+7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md` for the strongest objections and current answers.
 
 ## Task Families
 
@@ -331,11 +337,12 @@ The current committed release artifacts report:
 | Release verification | `reports/release_verification.json` | `status=pass` |
 | Public artifact audit | `reports/audit_release.json` | `status=pass` |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
-| Frontier judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `99/100` |
+| Frontier judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `100/100` |
 | Recognition readiness | `reports/frontier_judgement.json` | `recognition_ready=true`, `10/10` |
 | Human-event protocol | `reports/human_event_protocol_audit.json` | `status=pass`, `corpus_present=false` |
+| External validity sidecar | `reports/frontier_judgement.json` | `natural_human_event_corpus_present=false`, `0/1` |
 
-The frontier judgement is a harsh local proxy for elite review inside the declared symbolic scope. It is not a prediction of any specific person's reaction.
+The frontier judgement is a harsh local proxy for elite review inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic score.
 
 ## Human Event Bridge
 
@@ -353,6 +360,7 @@ The full reproduction path is intentionally explicit:
 
 ```bash
 uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
+uv build
 uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
 uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
 uv run python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl

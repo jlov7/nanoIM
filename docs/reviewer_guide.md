@@ -7,12 +7,15 @@ This guide is for a skeptical researcher cloning nanoIM for the first time.
 ```bash
 uv sync --dev
 uv run pytest
+uv build
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
+
+These commands refresh committed artifact paths. For no-diff smoke runs, use alternate outputs such as `--out /tmp/release_verification.json`.
 
 Expected result:
 
@@ -29,10 +32,11 @@ Expected result:
 3. `tests/test_aliasing.py`: anti-leakage assertions.
 4. `reports/timeline_gallery.html`: qualitative paired examples.
 5. `reports/release_verification.json`: machine-readable scientific gate.
-6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
-7. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
-8. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
-9. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
+6. `reports/failure_report.md`: preserved failures and interpretation.
+7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
+8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
+9. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
+10. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
 
 ## Claims That Should Survive Review
 

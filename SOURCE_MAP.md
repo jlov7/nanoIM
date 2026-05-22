@@ -112,6 +112,7 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 ## Visual Proof
 
 - README animated hero: `assets/readme/nanoim-hero.svg`
+- README local release badges: `assets/readme/release-badges.svg`
 - README proof spine diagram: `assets/readme/proof-spine.svg`
 - Example trace: `reports/example_trace.jsonl`
 - Timeline: `reports/timeline.html`
@@ -136,7 +137,7 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 
-CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, grades the release, and runs the frontier judgement rubric.
+CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, grades the release, and runs the frontier judgement rubric.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction

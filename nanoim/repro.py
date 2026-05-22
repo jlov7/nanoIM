@@ -15,6 +15,7 @@ import sys
 DEFAULT_ARTIFACTS = (
     "pyproject.toml",
     "uv.lock",
+    ".gitignore",
     ".github/workflows/ci.yml",
     "LICENSE",
     "CITATION.cff",
@@ -25,6 +26,7 @@ DEFAULT_ARTIFACTS = (
     "GOAL_RUN_LOG.md",
     "README.md",
     "assets/readme/nanoim-hero.svg",
+    "assets/readme/release-badges.svg",
     "assets/readme/proof-spine.svg",
     "NANOIM_FRONTIER_RELEASE_SPEC.md",
     "SOURCE_MAP.md",

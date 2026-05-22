@@ -74,6 +74,7 @@ def grade(root: Path) -> dict[str, Any]:
     required_files = (
         "README.md",
         "assets/readme/nanoim-hero.svg",
+        "assets/readme/release-badges.svg",
         "assets/readme/proof-spine.svg",
         "LICENSE",
         "CITATION.cff",
@@ -253,6 +254,7 @@ def grade(root: Path) -> dict[str, Any]:
                     "Quickstart",
                     "One-Minute Result",
                     "assets/readme/nanoim-hero.svg",
+                    "assets/readme/release-badges.svg",
                     "assets/readme/proof-spine.svg",
                     "Personal Work Disclaimer",
                 ),

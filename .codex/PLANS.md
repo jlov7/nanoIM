@@ -27,6 +27,11 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Add a frontier-lab judgement rubric and command that scores the repo against elite-review criteria rather than only release-contract compliance.
 - [x] Add a public-grade README first impression: badges, animated SVG, diagrams, evidence map, review path, and personal-work disclaimer.
 - [x] Commit and push to a private GitHub repo after local gates pass.
+- [x] Add package metadata, explicit package discovery, and `nanoim` console script so `uv build` produces sdist/wheel artifacts.
+- [x] Harden CI with pinned actions, read-only permissions, lockfile check, frozen uv sync, and package build.
+- [x] Replace dynamic README badge services with a committed local release-badge SVG.
+- [x] Separate symbolic frontier readiness from natural human-event external validity in `nanoim.frontier_judge`.
+- [ ] Push hardened release and verify hosted CI after final local gates.
 
 ## Surprises & Discoveries
 
@@ -53,6 +58,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - Date: 2026-05-21
   Discovery: The current README is scientifically dense but lacks the visual first impression expected from a top-tier public launch.
   Impact: Add dedicated README assets, evidence badges, and audit checks so the repo presents like a polished research artifact without weakening the claims.
+
+- Date: 2026-05-21
+  Discovery: Dynamic README badges and private GitHub CI badges weaken the public/private transition, and package builds were not originally part of the release gate.
+  Impact: Use committed local badge art for evidence claims, add build metadata, and gate `uv build` in CI.
 
 ## Decision Log
 
@@ -81,13 +90,19 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: The top-level page should look elite, but every badge and headline number must resolve to committed scorecards or gates.
   Alternatives considered: a purely visual README rewrite with no audit integration.
 
+- Date: 2026-05-21
+  Decision: Move the absent natural human-event corpus out of the counted symbolic frontier score and into an explicit `external_validity` sidecar.
+  Rationale: The symbolic release can be judged on its declared scope, while natural-data validity must remain visible and unclaimed until consented data exists.
+  Alternatives considered: leaving the release at `99/100`, or claiming natural-data credit without a corpus.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
 - Completed in current pass: per-timestep sequence loss, causal per-timestep evaluation, noisy fixed-prefix suite, timing-only aliases, critical-turn categorical shortcut release audit, release verification command, noisy sweep evidence, and docs/paper refresh.
 - Completed in README pass: animated SVG hero, proof-spine graphic, evidence badges, stronger reviewer path, personal-work disclaimer, and audit/repro wiring for README assets.
+- Completed in hardened release pass: package metadata and build gate, pinned/frozen CI, committed local badge strip, `100/100` symbolic frontier score, and explicit `0/1` external-validity sidecar for absent natural data.
 - Risks left: Public claims must distinguish controlled symbolic proof from real audio/video competence.
-- Follow-ups: The next scientific extension is a consented human-event corpus; the private repo and hosted CI are now established.
+- Follow-ups: The next scientific extension is a consented human-event corpus; the private repo and hosted CI are established.
 
 ## Verification Evidence
 

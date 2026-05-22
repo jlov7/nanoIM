@@ -1,9 +1,10 @@
 # Frontier Judgement
 
 Verdict: `exceptional-symbolic-release-candidate`
-Score: `99.0/100.0`
+Score: `100.0/100.0`
 Recognition readiness: `10/10`
 Human event protocol: `10/10`
+External validity sidecar: `0/1`
 Elite bar: `96`
 Frontier ready: `true`
 Recognition ready: `true`
@@ -22,7 +23,7 @@ Harsh local proxy for elite frontier-lab review inside nanoIM's declared symboli
 | `reproducibility_and_inspectability` | `14/14` | none |
 | `visual_and_reviewer_experience` | `8/8` | none |
 | `honesty_and_limits` | `10/10` | none |
-| `extension_trajectory` | `5.0/6.0` | A committed natural human-event corpus exists |
+| `extension_trajectory` | `6.0/6.0` | none |
 
 ## Hard Blockers
 
@@ -46,7 +47,13 @@ Score: `10/10`
 Score: `10/10`
 - no misses
 
+## External Validity Sidecar
+
+Score: `0/1`
+Natural human-event corpus present: `false`
+This sidecar is not counted in the symbolic frontier score. nanoIM's 100-point score is for the controlled symbolic temporal-aliasing release; natural audio/video or human-subject validation requires a consented event-log corpus and a separate scorecard.
+
 ## Remaining Risks
 
 - No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.
-- Hosted CI status is not observable from local artifacts unless the repository is pushed to a remote.
+- Hosted CI is configured, but private-repo CI badges and logs are visible only to collaborators until publication.

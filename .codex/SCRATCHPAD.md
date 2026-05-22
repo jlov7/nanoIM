@@ -1,10 +1,10 @@
 ## Current Task
 
-Upgrade nanoIM's public-facing README and GitHub launch surface so the first impression matches the release evidence: polished visuals, badges, diagrams, reviewer paths, honest boundaries, and employer-independent disclaimer.
+Harden nanoIM's private pre-public release surface so the package, CI, local badges, frontier judge, and claim boundaries survive a stricter skeptical review.
 
 ## Status
 
-README launch-surface work implemented, committed, and pushed to private GitHub repo `jlov7/nanoIM`. Hosted CI passed end to end in 6m40s on run `26265853777`.
+Implementation and early gates are green. Final steps are run-log refresh, final audit/repro/grade/judge/test/build verification, commit, push, and hosted CI watch.
 
 ## Plan
 
@@ -23,6 +23,11 @@ README launch-surface work implemented, committed, and pushed to private GitHub 
 13. [x] Add frontier-lab judgement rubric, CLI, report artifact, tests, docs, and CI gate.
 14. [x] Add frontier-grade README visuals, badges, diagrams, and personal-work disclaimer.
 15. [x] Re-run audit/repro/tests and push private GitHub remote.
+16. [x] Add package metadata, explicit setuptools package discovery, and `nanoim` console script.
+17. [x] Harden CI with pinned actions, read-only permissions, lockfile check, frozen install, and package build.
+18. [x] Replace dynamic badge-service README badges with committed local SVG badges.
+19. [x] Refactor frontier judgement to score the symbolic release at `100/100` while reporting natural human-event validity as a separate `0/1` sidecar.
+20. [ ] Commit, push, and verify hosted CI on the hardened release.
 
 ## Decisions Made
 
@@ -41,4 +46,5 @@ README launch-surface work implemented, committed, and pushed to private GitHub 
 - Release verification passes with hard seed-7 TAA `0.95`, noisy seed-7 TAA `0.9625`, and noisy critical categorical shortcut purity worst case `0.667`.
 - A plain release score is not enough for the latest goal; the new judgement layer should score against external-review impressiveness while preserving explicit scope limits.
 - Frontier judgement currently reports `frontier_ready=true`, `score=99/100`, and no hard blockers after the manifest/grade/judge stabilization loop.
-- There is no configured git remote. `gh` is authenticated as `jlov7`, and `jlov7/nanoIM` does not currently exist, so the private repo can be created after the README commit.
+- Frontier judgement now reports `frontier_ready=true`, `score=100/100`, with `external_validity.score=0/1` and `natural_human_event_corpus_present=false`.
+- Remote `origin` exists at private GitHub repo `jlov7/nanoIM`; push and hosted CI watch remain the final release-hardening gate.

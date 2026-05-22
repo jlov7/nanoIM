@@ -616,3 +616,63 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: None in the current repo-controlled release scope; the next scientific extension is a consented human-event corpus.
 - Blockers: No local or hosted-CI blockers.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
+
+## Loop 18 - Package, CI, badge, and judgement hardening
+
+- Milestone: Tightened the private pre-public release into a more defensible artifact: package builds are first-class, CI is pinned/frozen, README evidence badges are committed local assets, and the frontier judge now reports `100/100` for the declared symbolic scope while keeping natural human-event validity separate.
+- Commands run:
+  - `git status --short --branch --untracked-files=all`
+  - `sed -n '1,240p' nanoim/frontier_judge.py`
+  - `sed -n '240,560p' nanoim/frontier_judge.py`
+  - `sed -n '560,920p' nanoim/frontier_judge.py`
+  - `sed -n '1,220p' .github/workflows/ci.yml`
+  - `sed -n '1,260p' tests/test_frontier_judge.py`
+  - `sed -n '1,220p' /Users/jasonlovell/.codex/plugins/cache/openai-curated/superpowers/004da724/skills/verification-before-completion/SKILL.md`
+  - `sed -n '1,240p' FRONTIER_REVIEW_RUBRIC.md`
+  - `sed -n '1,260p' nanoim/audit_release.py`
+  - `sed -n '1,220p' nanoim/repro.py`
+  - `sed -n '1,180p' README.md`
+  - `sed -n '1,240p' CLAIM_LEDGER.md`
+  - `python3 -m py_compile nanoim/frontier_judge.py nanoim/audit_release.py nanoim/repro.py nanoim/grade_release.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `uv lock --check`
+  - `uv build`
+  - `uv run nanoim --help`
+  - `git diff --stat`
+  - `git diff -- .github/workflows/ci.yml pyproject.toml README.md nanoim/frontier_judge.py tests/test_frontier_judge.py`
+  - `git diff -- reports/frontier_judgement.md reports/frontier_judgement.json reports/release_grade.json reports/audit_release.json reports/reproducibility.json`
+  - `git diff -- docs/lab_review_packet.md docs/launch_packet.md docs/reviewer_guide.md CLAIM_LEDGER.md FRONTIER_REVIEW_RUBRIC.md SOURCE_MAP.md reports/release_summary.md nanoim/audit_release.py nanoim/grade_release.py nanoim/repro.py`
+- Scores:
+  - Public release audit: `status=pass`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Frontier judgement: `frontier_ready=true`, `score=100/100`, `verdict=exceptional-symbolic-release-candidate`, `hard_blockers=[]`.
+  - Recognition readiness: `recognition_ready=true`, `score=10/10`.
+  - Human-event protocol readiness: `human_event_protocol_ready=true`, `score=10/10`.
+  - External validity sidecar: `ready=false`, `score=0/1`, `natural_human_event_corpus_present=false`.
+  - Tests: `pytest` 35 passed.
+  - Packaging: `uv lock --check` passed; `uv build` produced sdist and wheel.
+  - CLI: `uv run nanoim --help` printed the installed console-script help.
+- Failures:
+  - The previous README badge surface depended on external badge services and a private GitHub Actions badge, which is weaker for a private-to-public transition.
+  - The CI workflow did not pin actions, did not enforce lockfile freshness/frozen installation, and did not build the package.
+  - `uv build` initially failed until explicit setuptools package discovery and modern license metadata were added.
+  - The previous frontier score mixed an absent natural human-event corpus into the symbolic release score, making the scoring target less precise.
+- Fixes:
+  - Added explicit package metadata, build backend, package discovery, project URLs, and the `nanoim` console script in `pyproject.toml`.
+  - Added `.gitignore` coverage for package build outputs.
+  - Hardened CI with read-only permissions, pinned action SHAs, `uv lock --check`, `uv sync --dev --frozen`, and `uv build`.
+  - Added `assets/readme/release-badges.svg` and replaced dynamic README badges with a committed local badge strip.
+  - Updated public audit, release grader, reproducibility manifest, source map, reviewer guide, lab packet, launch packet, claim ledger, release summary, and frontier rubric for the hardened release surface.
+  - Refactored `nanoim.frontier_judge` so extension trajectory awards the in-scope package/build gate and reports natural human-event data as a separate `external_validity` sidecar.
+  - Added tests asserting the `100/100` symbolic score and visible `0/1` external-validity sidecar.
+- Design changes:
+  - `frontier_ready` now means the controlled symbolic temporal-aliasing release clears the harsh local proxy at full score.
+  - Natural audio/video or human-subject evidence is no longer part of the symbolic score; it is a visible non-ready sidecar until a consented corpus exists.
+  - README launch polish now avoids network badge dependencies and private CI visibility traps.
+- Next experiment: The next scientific extension remains a consented natural event-log corpus with a separate data card, scorecard, and external-validity gate.
+- Blockers: No local blockers. Public recognition still depends on publication and independent reviewer engagement; no repo-controlled work can guarantee that.
+- STATUS: READY FOR HUMAN RELEASE REVIEW

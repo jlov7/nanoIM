@@ -19,6 +19,7 @@ PUBLIC_FILES = (
     "CLAIM_LEDGER.md",
     "README.md",
     "assets/readme/nanoim-hero.svg",
+    "assets/readme/release-badges.svg",
     "assets/readme/proof-spine.svg",
     "SOURCE_MAP.md",
     "RELATED_WORK_MAP.md",
@@ -155,9 +156,12 @@ def audit(root: Path) -> dict[str, Any]:
                 term in readme
                 for term in (
                     "assets/readme/nanoim-hero.svg",
+                    "assets/readme/release-badges.svg",
                     "assets/readme/proof-spine.svg",
-                    "release_grade-100%2F100",
-                    "frontier_judge-99%2F100",
+                    "local release gate 100/100",
+                    "local review proxy 100/100",
+                    "Hosted CI is enabled",
+                    "Start Here For Reviewers",
                     "Personal Work Disclaimer",
                     "not affiliated with, endorsed by, sponsored by, or representative of any current or former employer",
                 )

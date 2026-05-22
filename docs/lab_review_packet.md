@@ -11,11 +11,14 @@ Chat collapses time. nanoIM restores it: paired interactions can share the same 
 ```bash
 uv sync --dev
 uv run pytest
+uv build
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
+
+These commands refresh committed artifact paths. For no-diff smoke runs, write to `/tmp` with the same `--out` flags.
 
 Then inspect:
 
@@ -40,14 +43,17 @@ Then inspect:
 
 | Evidence | Value |
 | --- | ---: |
-| Hard GRU TAA | `0.95` |
-| Hard Transformer TAA | `0.95` |
-| Noisy GRU TAA | `0.9625` |
+| Hard GRU TAA, seed 7 | `0.95` |
+| Hard GRU TAA, seeds 3/7/11 mean | `0.956 +/- 0.0079` |
+| Hard Transformer TAA, seed 7 | `0.95` |
+| Noisy GRU TAA, seed 7 | `0.9625` |
+| Noisy GRU TAA, seeds 3/7/11 mean | `0.946 +/- 0.0128` |
 | Hard/noisy transcript oracle TAA | `0.50` |
 | Noisy timing-scramble drop | `0.5625` |
 | Noisy stream-mismatch drop | `0.6250` |
 | Noisy label-permutation drop | `0.7494` |
-| Frontier judgement | `99/100`, `frontier_ready=true` |
+| Frontier judgement | `100/100`, `frontier_ready=true` |
+| External validity sidecar | `0/1`, `natural_human_event_corpus_present=false` |
 
 ## How To Attack It
 

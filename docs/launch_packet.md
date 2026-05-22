@@ -58,7 +58,7 @@ These controls are release-gated. If timing or non-transcript stream information
 
 - nanoIM is a symbolic interaction-model lab, not a speech model, video model, or production assistant.
 - The frontier judgement score is a harsh local proxy for external-review quality; it cannot guarantee that any specific researcher will be impressed.
-- Hosted CI and public attention still require publishing the repository to a remote and letting independent reviewers rerun the commands.
+- Hosted CI is configured on the private repository; public confidence still requires independent reviewers rerunning the commands after publication.
 
 ## Reviewer Path
 

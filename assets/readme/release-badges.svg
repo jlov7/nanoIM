@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="112" viewBox="0 0 1280 112" role="img" aria-labelledby="title desc">
+  <title id="title">nanoIM local release badges</title>
+  <desc id="desc">Committed local badges for release grade, review proxy, temporal aliasing delta, noisy accuracy, package build, and no API keys.</desc>
+  <style>
+    .bg { fill: #07111f; }
+    .pill { rx: 12; ry: 12; stroke-width: 1.4; }
+    .label { font: 700 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d7e0ec; letter-spacing: 0; }
+    .value { font: 800 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; letter-spacing: 0; }
+    .small { font: 650 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #9fb1c6; letter-spacing: 0; }
+  </style>
+  <rect class="bg" width="1280" height="112" rx="18"/>
+  <g transform="translate(20 18)">
+    <rect class="pill" x="0" y="0" width="190" height="76" fill="#0b2b20" stroke="#00a676"/>
+    <text class="label" x="18" y="29">release gate</text>
+    <text class="value" x="18" y="58">100/100</text>
+  </g>
+  <g transform="translate(224 18)">
+    <rect class="pill" x="0" y="0" width="198" height="76" fill="#0a244a" stroke="#2478ff"/>
+    <text class="label" x="18" y="29">review proxy</text>
+    <text class="value" x="18" y="58">100/100</text>
+  </g>
+  <g transform="translate(436 18)">
+    <rect class="pill" x="0" y="0" width="180" height="76" fill="#261c47" stroke="#8a5cf6"/>
+    <text class="label" x="18" y="29">mini delta</text>
+    <text class="value" x="18" y="58">+70pp</text>
+  </g>
+  <g transform="translate(630 18)">
+    <rect class="pill" x="0" y="0" width="202" height="76" fill="#3a2a00" stroke="#ffb000"/>
+    <text class="label" x="18" y="29">noisy TAA</text>
+    <text class="value" x="18" y="58">94.6%</text>
+  </g>
+  <g transform="translate(846 18)">
+    <rect class="pill" x="0" y="0" width="184" height="76" fill="#202632" stroke="#c7d2fe"/>
+    <text class="label" x="18" y="29">package</text>
+    <text class="value" x="18" y="58">uv build</text>
+  </g>
+  <g transform="translate(1044 18)">
+    <rect class="pill" x="0" y="0" width="216" height="76" fill="#11261f" stroke="#62d6a1"/>
+    <text class="label" x="18" y="29">API keys</text>
+    <text class="value" x="18" y="58">none</text>
+  </g>
+  <text class="small" x="28" y="104">Local, committed badges. Numbers are backed by reports/release_grade.json, reports/frontier_judgement.json, and scorecards in reports/.</text>
+</svg>

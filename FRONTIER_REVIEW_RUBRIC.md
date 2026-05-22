@@ -27,6 +27,8 @@ The same command also emits a separate `recognition_readiness` score. That score
 
 It also reports `human_event_protocol_ready`, a bridge score for the future natural event-log corpus. That score is not counted as a natural-data result; it only checks that consent, redaction, schema, and non-claim boundaries are in place.
 
+The command also emits an `external_validity` sidecar. That sidecar reports whether a consented natural human-event corpus is actually committed. It is intentionally not counted in the symbolic `100/100` frontier score, because the score is for nanoIM's declared controlled temporal-aliasing release, not for natural audio/video validation.
+
 ## Sections
 
 | Section | Points | What It Rewards |
@@ -35,10 +37,10 @@ It also reports `human_event_protocol_ready`, a bridge score for the future natu
 | Structural impossibility and fair baselines | 16 | Identical transcript pairs, oracle ceiling, stronger transcript baselines, anti-leakage tests, placeholder-free public surfaces. |
 | Empirical strength | 18 | Hard/noisy/Transformer temporal-aliasing accuracy, delta over transcript oracle, multi-seed sweeps, trajectory quality, ten task families. |
 | Anti-shortcut and negative controls | 16 | Timing ablation, stream/label corruption controls, small-model evidence, categorical shortcut audit. |
-| Reproducibility and inspectability | 14 | Release grade, artifact audit, reproducibility hashes, CI command surface, small dependency footprint, source/schema/reviewer maps. |
+| Reproducibility and inspectability | 14 | Release grade, artifact audit, reproducibility hashes, frozen-lock CI and package build surface, small dependency footprint, source/schema/reviewer maps. |
 | Visual and reviewer experience | 8 | Timeline gallery, example trace, reviewer guide, launch packet, scorecard/failure reports. |
 | Honesty and limits | 10 | Hostile review, author response, scoped dataset/model cards, explicit pilot limitation. |
-| Extension trajectory | 6 | Second model family, pilot importer, schema for future real event logs, and explicit next research path. |
+| Extension trajectory | 6 | Second model family, pilot importer, schema for future real event logs, explicit next research path, and build-gated package metadata. |
 
 ## Interpretation
 
@@ -47,4 +49,4 @@ It also reports `human_event_protocol_ready`, a bridge score for the future natu
 - `80-91`: credible research prototype with meaningful blockers.
 - `<80`: not ready for public attention.
 
-The score is intentionally scoped. nanoIM can clear the elite local bar while still not claiming natural speech/video competence, production assistant quality, or frontier-model parity.
+The score is intentionally scoped. nanoIM can clear the elite local bar while still not claiming natural speech/video competence, production assistant quality, or frontier-model parity. Natural human-event data belongs in the separate external-validity sidecar until a consented corpus and scorecard exist.
