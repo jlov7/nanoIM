@@ -35,4 +35,5 @@ nanoIM is not a chatbot, not an agent framework, not a wrapper around a frontier
 - `paper/temporal_aliasing.md` for the formal toy argument.
 - `reports/timeline.html` for paired visual examples.
 - `docs/launch_packet.md` for the public evidence map.
+- `CLAIM_LEDGER.md` and `docs/lab_review_packet.md` for quotable claims and a fast skeptical-review path.
 - `reports/release_verification.json` and `reports/release_grade.json` for machine-readable release evidence.

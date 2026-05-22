@@ -31,6 +31,7 @@ Expected result:
 5. `reports/release_verification.json`: machine-readable scientific gate.
 6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
 7. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the harsher external-review score.
+8. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
 
 ## Claims That Should Survive Review
 

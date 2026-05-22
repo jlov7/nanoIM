@@ -43,34 +43,40 @@
       "sha256": "13b7a156f1cb0fbf018688e92aecede25a8e4183b1fb7e1845f0d4b659e3780f"
     },
     {
-      "bytes": 2750,
+      "bytes": 3193,
       "exists": true,
       "path": "FRONTIER_REVIEW_RUBRIC.md",
-      "sha256": "e605c164f70ebab6cb43b4c5791f8ce0c3677d66a509c134f1db3ff402ebfbd9"
+      "sha256": "89b8c48e3fe0ed8c6d42b724bc18a7cce6cff20d3249745a1087c5001fe45649"
     },
     {
-      "bytes": 44577,
+      "bytes": 3503,
+      "exists": true,
+      "path": "CLAIM_LEDGER.md",
+      "sha256": "b63a2a3587dc8bbd17356470f9f3475b4cad4462d8702a11e9e2b8583b703395"
+    },
+    {
+      "bytes": 48266,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "b7fc2f3f55a0b22ffd7aeada713d05f26d2a5a8dbd3e0faed894d8e30fb97787"
+      "sha256": "3a3acd0558874b9bcdc20b200149bda871484982251561bd56be16b3b25a6b78"
     },
     {
-      "bytes": 17396,
+      "bytes": 17446,
       "exists": true,
       "path": "README.md",
-      "sha256": "49fb989871ca6beef97f3b134d0e5bd99c425ad12f53f0a483f9b12c66bfffe7"
+      "sha256": "134f6c79dc31edfcf386656c0d59d53dd1b62a221f6983ca72a3bcc13daac8d0"
     },
     {
-      "bytes": 7734,
+      "bytes": 7848,
       "exists": true,
       "path": "NANOIM_FRONTIER_RELEASE_SPEC.md",
-      "sha256": "3a4f0c17b929e702647aad5296a4e8e3c68a0b7c9dead5111bb246e01a9f91b2"
+      "sha256": "bbccddef0e916dfe48a8e28236bd7aa75a1de910d27336788bc903eefdaddb68"
     },
     {
-      "bytes": 6201,
+      "bytes": 6284,
       "exists": true,
       "path": "SOURCE_MAP.md",
-      "sha256": "0ca93b0e69ceccac94f45759fa18f62ca4da0ca8056403f13afb2ae64c18c12b"
+      "sha256": "37957454c060144c8bfe9a372ffbd7dda7615ba77aaa4b78a76931273c2d4aa5"
     },
     {
       "bytes": 11606,
@@ -121,16 +127,22 @@
       "sha256": "409548ba7792348080513712823c609c5919cc061ca2434a8edb537099bc962f"
     },
     {
-      "bytes": 2268,
+      "bytes": 2396,
       "exists": true,
       "path": "docs/reviewer_guide.md",
-      "sha256": "e47840783a1a9e0ec9ba46f65c99aa2780e7051e5eedbe0caa6b4b0e693567bd"
+      "sha256": "36170db926f28b9226246f8e54dd9706babf09b518aa46e5d6a26df000e5fecb"
     },
     {
-      "bytes": 2626,
+      "bytes": 2948,
+      "exists": true,
+      "path": "docs/lab_review_packet.md",
+      "sha256": "67851c3f72250ad6cbe408895c31f6b127752a9bffc98e287d6b7987a82130b1"
+    },
+    {
+      "bytes": 2732,
       "exists": true,
       "path": "docs/launch_post_draft.md",
-      "sha256": "cf828bed3c3f434c90b7b95deeb6b76748eaa75ecc841bead95fb89123189f51"
+      "sha256": "cae46c49bb7ca0fc1c64405b35e6011d257df9f90fb3d45c892d0c44afca0c60"
     },
     {
       "bytes": 3610,
@@ -157,10 +169,10 @@
       "sha256": "9cd8e636b29b5eee8f1a81255066cd347429b78169b3a9b22cffeb78296c36f9"
     },
     {
-      "bytes": 6161,
+      "bytes": 6217,
       "exists": true,
       "path": "nanoim/audit_release.py",
-      "sha256": "3eff1445d6ff6d585cefb016ea69bf75ed09281a4876aca056a2762dde39fa13"
+      "sha256": "8985afb6fed731a38d3084bb0cf00c6377451df17e544e7e33044cad9e10c3de"
     },
     {
       "bytes": 5595,
@@ -211,10 +223,10 @@
       "sha256": "6cca5eb7f7916193bc53bbcab8723e7c38440e948762215fb59de2a8821a88fe"
     },
     {
-      "bytes": 26963,
+      "bytes": 30282,
       "exists": true,
       "path": "nanoim/frontier_judge.py",
-      "sha256": "3806efa8a346f1860913c5f3060b10c675ba038926f7afd766ab3a53dbfeccde"
+      "sha256": "c6069c432597408be704702facfb842232038bc89ef6c2e3c2adf687494c20d3"
     },
     {
       "bytes": 13774,
@@ -229,10 +241,10 @@
       "sha256": "a0ed2dbd619ab6d9989e538762a153816d0bb90cf3bc824740b40d8718322b6c"
     },
     {
-      "bytes": 6110,
+      "bytes": 6090,
       "exists": true,
       "path": "nanoim/repro.py",
-      "sha256": "e2307cc878fb47316644ada1e130423a248b63315f7cc965c749afac5efa3dc7"
+      "sha256": "55fb70e452df59c49ac0968518481584b01f0565e6a6846bdfd8861fffbbaac0"
     },
     {
       "bytes": 3859,
@@ -283,10 +295,10 @@
       "sha256": "5febf2424d06e889718730028cb69bba1a77a4cde0f3dc9d6f4d866a72298e67"
     },
     {
-      "bytes": 923,
+      "bytes": 1114,
       "exists": true,
       "path": "tests/test_frontier_judge.py",
-      "sha256": "2aa8af68325c69f5bb48217b3b29f9428afa577c97370cb407e2c21ed31f9cfa"
+      "sha256": "6ddb82bc581561138203503435c9dcf627c2ec2b219b75c45d3d2a98e4a07135"
     },
     {
       "bytes": 2256,
@@ -487,10 +499,10 @@
       "sha256": "fd10403365c9e774ea9575f38dc628dc68c7dfacf00b19e3147b39d328ab4bf4"
     },
     {
-      "bytes": 2725,
+      "bytes": 2811,
       "exists": true,
       "path": "reports/release_summary.md",
-      "sha256": "69f8eb2112d5d261b1e9654b196befadba523fe9334c4177604862870f70da81"
+      "sha256": "d399ac864a37bf00acceb1f3c1b4cfea0f37c15929d65b80dd27757252f71cfc"
     },
     {
       "bytes": 2542,
@@ -527,18 +539,6 @@
       "exists": true,
       "path": "reports/audit_release.json",
       "sha256": "7bbc5b1dfd78e25efbc14fd5a2c6bab27ba13bcd0d7173b4383caae3878e2e51"
-    },
-    {
-      "bytes": 10044,
-      "exists": true,
-      "path": "reports/frontier_judgement.json",
-      "sha256": "ab99af0e12970e9c2eac63f63e344be7e8136c9d0062ebf1767372a141ba00f1"
-    },
-    {
-      "bytes": 1501,
-      "exists": true,
-      "path": "reports/frontier_judgement.md",
-      "sha256": "5794d08b5d5aa931749e6658c4b8607f286e9d24d8156cd5fcba10c6975f506a"
     },
     {
       "bytes": 87793,
@@ -602,5 +602,5 @@
     },
     "uv": "uv 0.11.15 (Homebrew 2026-05-18 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-22T02:00:14Z"
+  "generated_at": "2026-05-22T02:36:44Z"
 }

@@ -3,6 +3,46 @@
   "frontier_ready": true,
   "hard_blockers": [],
   "max_score": 100.0,
+  "recognition_max_score": 10,
+  "recognition_readiness": {
+    "checks": [
+      {
+        "evidence": "CLAIM_LEDGER.md is designed to prevent unsupported public claims.",
+        "label": "Claim ledger ties public claims to evidence",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "docs/lab_review_packet.md gives a concise route for busy reviewers.",
+        "label": "Lab review packet gives a short expert path",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Public-facing recognition artifacts explicitly avoid real-world overclaims.",
+        "label": "Recognition material keeps the scope boundary visible",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Judgement artifacts exist for reviewers and automation.",
+        "label": "Frontier judgement is shareable in human and machine form",
+        "pass": true,
+        "points": 2
+      },
+      {
+        "evidence": "Launch draft directs readers to machine-readable evidence and non-claims.",
+        "label": "Launch copy points readers to evidence, not hype",
+        "pass": true,
+        "points": 2
+      }
+    ],
+    "max_score": 10,
+    "misses": [],
+    "score": 10
+  },
+  "recognition_ready": true,
+  "recognition_score": 10,
   "remaining_risks": [
     "No natural audio/video or human-subject corpus is included; the result is a controlled symbolic representation proof.",
     "Hosted CI status is not observable from local artifacts unless the repository is pushed to a remote."
@@ -286,7 +326,7 @@
           "points": 2
         },
         {
-          "evidence": "Human-readable launch, scorecard, and failure artifacts exist.",
+          "evidence": "Human-readable launch, claim ledger, lab-review packet, scorecard, and failure artifacts exist.",
           "label": "Launch packet and failure report are present",
           "pass": true,
           "points": 2

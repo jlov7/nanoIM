@@ -111,6 +111,7 @@ The public-grade release also ships these scrutiny-oriented extensions:
 6. Public release metadata: `LICENSE`, `CITATION.cff`, `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`.
 7. Public artifact audit: `python -m nanoim.audit_release --out reports/audit_release.json`.
 8. Frontier-lab judgement rubric: `python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
+9. Recognition packet: `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`, both tied to machine-readable evidence.
 
 The pilot importer must be described honestly. It is a scripted local event trace with measured wall-clock event timing. It is not evidence of real audio/video understanding.
 

@@ -132,6 +132,8 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     model_card = _text(root / "MODEL_CARD.md")
     reviewer_guide = _text(root / "docs/reviewer_guide.md")
     launch_packet = _text(root / "docs/launch_packet.md")
+    claim_ledger = _text(root / "CLAIM_LEDGER.md")
+    lab_review_packet = _text(root / "docs/lab_review_packet.md")
     source_map = _text(root / "SOURCE_MAP.md")
     schema_doc = _text(root / "docs/schema.md")
 
@@ -390,8 +392,10 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     2,
                     _has_all(launch_packet, ("Thesis", "Evidence", "Limitations"))
                     and (root / "reports/failure_report.md").exists()
-                    and (root / "reports/scorecard.md").exists(),
-                    "Human-readable launch, scorecard, and failure artifacts exist.",
+                    and (root / "reports/scorecard.md").exists()
+                    and _has_all(claim_ledger, ("Public Claim", "Evidence", "Reproduction Command", "Claims Not Made"))
+                    and _has_all(lab_review_packet, ("Ten-Minute Review Path", "How To Attack It")),
+                    "Human-readable launch, claim ledger, lab-review packet, scorecard, and failure artifacts exist.",
                 ),
             ]
         ),
@@ -490,10 +494,49 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     if frontier_ready and score >= 99:
         verdict = "exceptional-symbolic-release-candidate"
 
+    recognition_checks = [
+        Check(
+            "Claim ledger ties public claims to evidence",
+            2,
+            _has_all(claim_ledger, ("Public Claim", "Evidence", "Reviewer Attack", "Claims Not Made")),
+            "CLAIM_LEDGER.md is designed to prevent unsupported public claims.",
+        ),
+        Check(
+            "Lab review packet gives a short expert path",
+            2,
+            _has_all(lab_review_packet, ("One-Sentence Claim", "Ten-Minute Review Path", "Exact Headline Numbers")),
+            "docs/lab_review_packet.md gives a concise route for busy reviewers.",
+        ),
+        Check(
+            "Recognition material keeps the scope boundary visible",
+            2,
+            _has_all(lab_review_packet, ("symbolic release", "consent", "privacy"))
+            and _has_all(claim_ledger, ("does not claim natural audio/video understanding",)),
+            "Public-facing recognition artifacts explicitly avoid real-world overclaims.",
+        ),
+        Check(
+            "Frontier judgement is shareable in human and machine form",
+            2,
+            (root / "reports/frontier_judgement.json").exists()
+            and (root / "reports/frontier_judgement.md").exists(),
+            "Judgement artifacts exist for reviewers and automation.",
+        ),
+        Check(
+            "Launch copy points readers to evidence, not hype",
+            2,
+            _has_all(_text(root / "docs/launch_post_draft.md"), ("What It Is Not", "reports/release_verification.json")),
+            "Launch draft directs readers to machine-readable evidence and non-claims.",
+        ),
+    ]
+    recognition = _section(recognition_checks)
+
     return {
         "frontier_ready": frontier_ready,
         "score": round(score, 2),
         "max_score": max_score,
+        "recognition_ready": recognition.score == recognition.max_score,
+        "recognition_score": round(recognition.score, 2),
+        "recognition_max_score": recognition.max_score,
         "elite_bar": elite_bar,
         "verdict": verdict,
         "scope": "Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.",
@@ -515,6 +558,20 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             }
             for name, section in sections.items()
         },
+        "recognition_readiness": {
+            "score": round(recognition.score, 2),
+            "max_score": recognition.max_score,
+            "misses": [check.label for check in recognition.checks if not check.passed],
+            "checks": [
+                {
+                    "label": check.label,
+                    "points": check.points,
+                    "pass": check.passed,
+                    "evidence": check.evidence,
+                }
+                for check in recognition.checks
+            ],
+        },
         "top_strengths": [
             "Formal temporal-aliasing claim is paired with executable alias contracts.",
             "Transcript-only baselines are structurally bounded and anti-leakage tested.",
@@ -532,8 +589,10 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         "",
         f"Verdict: `{result['verdict']}`",
         f"Score: `{result['score']}/{result['max_score']}`",
+        f"Recognition readiness: `{result['recognition_score']}/{result['recognition_max_score']}`",
         f"Elite bar: `{result['elite_bar']}`",
         f"Frontier ready: `{str(result['frontier_ready']).lower()}`",
+        f"Recognition ready: `{str(result['recognition_ready']).lower()}`",
         "",
         result["scope"],
         "",
@@ -552,6 +611,14 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         lines.append("- none")
     lines.extend(["", "## Top Strengths", ""])
     lines.extend(f"- {strength}" for strength in result["top_strengths"])
+    lines.extend(["", "## Recognition Readiness", ""])
+    recognition = result["recognition_readiness"]
+    lines.append(f"Score: `{recognition['score']}/{recognition['max_score']}`")
+    misses = recognition["misses"]
+    if misses:
+        lines.extend(f"- Miss: {miss}" for miss in misses)
+    else:
+        lines.append("- no misses")
     lines.extend(["", "## Remaining Risks", ""])
     lines.extend(f"- {risk}" for risk in result["remaining_risks"])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -576,7 +643,7 @@ def main() -> None:
     if args.markdown_out:
         write_markdown(result, Path(args.markdown_out))
     print(json.dumps(result, indent=2, sort_keys=True))
-    if not result["frontier_ready"] or result["score"] < args.fail_under:
+    if not result["frontier_ready"] or not result["recognition_ready"] or result["score"] < args.fail_under:
         raise SystemExit(1)
 
 

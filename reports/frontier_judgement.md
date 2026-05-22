@@ -2,8 +2,10 @@
 
 Verdict: `exceptional-symbolic-release-candidate`
 Score: `99.0/100.0`
+Recognition readiness: `10/10`
 Elite bar: `96`
 Frontier ready: `true`
+Recognition ready: `true`
 
 Harsh local proxy for elite frontier-lab review inside nanoIM's declared symbolic temporal-aliasing scope; not a prediction of any person's reaction.
 
@@ -31,6 +33,11 @@ Harsh local proxy for elite frontier-lab review inside nanoIM's declared symboli
 - Micro-turn GRU and Transformer evidence both clear the +40pp oracle-delta bar.
 - Negative controls and ablations make shortcut explanations harder.
 - Public docs explicitly distinguish controlled symbolic evidence from real audio/video competence.
+
+## Recognition Readiness
+
+Score: `10/10`
+- no misses
 
 ## Remaining Risks
 

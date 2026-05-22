@@ -11,6 +11,8 @@ def test_frontier_judge_clears_elite_bar() -> None:
 
     assert result["frontier_ready"] is True
     assert result["score"] >= ELITE_BAR
+    assert result["recognition_ready"] is True
+    assert result["recognition_score"] == result["recognition_max_score"]
     assert not result["hard_blockers"]
 
 
@@ -20,6 +22,7 @@ def test_frontier_judgement_artifact_matches_recomputed_score() -> None:
 
     assert saved["score"] == current["score"]
     assert saved["frontier_ready"] == current["frontier_ready"]
+    assert saved["recognition_ready"] == current["recognition_ready"]
     assert saved["hard_blockers"] == current["hard_blockers"]
 
 

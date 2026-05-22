@@ -78,8 +78,10 @@ Artifacts:
 - `CITATION.cff`
 - `DATASET_CARD.md`
 - `MODEL_CARD.md`
+- `CLAIM_LEDGER.md`
 - `docs/schema.md`
 - `docs/reviewer_guide.md`
+- `docs/lab_review_packet.md`
 - `reports/transcript_scorecard.json`
 - `reports/rule_scorecard.json`
 - `reports/scorecard.json`

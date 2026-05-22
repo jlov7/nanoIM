@@ -21,6 +21,10 @@ The default elite bar is `96/100`. A run is `frontier_ready=true` only if:
 - micro-turn models beat the transcript-only oracle by at least `+0.40` on hard, noisy, and Transformer evidence;
 - the pilot result is described as an importer/proof-of-shape artifact, not real audio/video validation.
 
+The reproducibility manifest hashes the frontier judge source and rubric, but not the generated frontier judgement report. The report depends on the manifest, so hashing the report inside that same manifest would create a self-referential cycle.
+
+The same command also emits a separate `recognition_readiness` score. That score checks whether public-facing material ties claims to evidence without implying unsupported real-world competence.
+
 ## Sections
 
 | Section | Points | What It Rewards |

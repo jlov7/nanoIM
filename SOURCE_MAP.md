@@ -18,10 +18,12 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Author response: `AUTHOR_RESPONSE.md`
 - Dataset card: `DATASET_CARD.md`
 - Model card: `MODEL_CARD.md`
+- Claim ledger: `CLAIM_LEDGER.md`
 - Citation metadata: `CITATION.cff`
 - License: `LICENSE`
 - Schema guide: `docs/schema.md`
 - Reviewer guide: `docs/reviewer_guide.md`
+- Lab review packet: `docs/lab_review_packet.md`
 
 ## Package And CLI
 

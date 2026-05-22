@@ -20,6 +20,7 @@ Chat collapses time. nanoIM restores it.
 - Release verification, release grading, and reproducibility hashes.
 - Public release metadata: license, citation, dataset card, model card, schema guide, reviewer guide, and public artifact audit.
 - Frontier judgement rubric and machine-readable judgement report.
+- Claim ledger and lab-review packet for evidence-backed public recognition material.
 
 ## Release Verdict
 

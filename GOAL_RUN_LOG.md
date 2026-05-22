@@ -488,4 +488,44 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - The frontier judge intentionally withholds 1 point because no natural human-event corpus is claimed; this is a non-blocking residual scope limit, not a hidden gap.
 - Next experiment: None required inside the declared symbolic release scope. A real human-event corpus would be a separate research release, not a patch to this symbolic proof.
 - Blockers: No in-scope local blockers. Remote hosted CI/public launch proof still requires pushing to a remote.
+## Loop 15 - Recognition readiness packet
+
+- Milestone: Added evidence-backed public recognition material so the repo can be quoted, audited, and shared without hype or unsupported claims.
+- Commands run:
+  - `git status --short --branch --untracked-files=all`
+  - `jq '{frontier_ready,score,max_score,elite_bar,verdict,hard_blockers,remaining_risks}' reports/frontier_judgement.json`
+  - `sed -n '1,260p' nanoim/frontier_judge.py`
+  - `sed -n '1,220p' docs/launch_post_draft.md`
+  - `sed -n '1,220p' reports/scorecard.md`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `PATH="$PWD/.venv/bin:$PATH" uv lock --check`
+  - `git diff --check`
+- Scores:
+  - Starting frontier judgement: `frontier_ready=true`, `score=99/100`, `verdict=exceptional-symbolic-release-candidate`, `hard_blockers=[]`.
+  - Final frontier judgement: `frontier_ready=true`, `score=99/100`, `elite_bar=96`, `verdict=exceptional-symbolic-release-candidate`, `hard_blockers=[]`.
+  - Recognition readiness: `recognition_ready=true`, `score=10/10`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Public audit: `status=pass`.
+  - Tests: `pytest` 32 passed; `uv lock --check` passed; `git diff --check` clean.
+- Failures:
+  - The repo had a frontier judgement score, but no explicit claim ledger tying quotable public claims to exact evidence and reviewer attacks.
+  - The launch packet was complete, but a busy lab reviewer still needed to assemble the short review path from multiple files.
+  - First full gate rerun exposed a self-referential reproducibility issue: generated `reports/frontier_judgement.*` depended on the manifest but was also listed inside the manifest.
+- Fixes:
+  - Added `CLAIM_LEDGER.md` with public claims, evidence artifacts, reproduction commands, likely reviewer attacks, and non-claims.
+  - Added `docs/lab_review_packet.md` with a ten-minute review path, exact headline numbers, attack path, and next paper-grade extension.
+  - Extended `nanoim.frontier_judge` with a separate `recognition_readiness` score so public-recognition material is audited without inflating the core scientific score.
+  - Wired the new recognition artifacts into public audit, reproducibility hashing, source map, README, reviewer guide, launch draft, release summary, frontier rubric, and tests.
+  - Removed generated frontier judgement reports from the canonical hash manifest to avoid a self-referential hash loop; the manifest still hashes the judge source and rubric, while public audit requires the generated reports to exist.
+- Design changes:
+  - `frontier_ready` remains the scientific/release credibility gate.
+  - `recognition_ready` is now a separate communication-integrity gate for evidence-backed public attention.
+- Next experiment: None required in the symbolic release scope. The next true scientific extension remains a consented natural event-log corpus.
+- Blockers: No in-scope local blockers. Public recognition still depends on publishing and external reviewers actually engaging with the artifact.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
