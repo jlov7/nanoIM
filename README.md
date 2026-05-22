@@ -7,7 +7,7 @@ nanoIM is a tiny, from-scratch interaction-model lab for studying temporal alias
 ## Current Status
 
 nanoIM is public-release ready within its declared scope: a controlled symbolic lab for the representation bottleneck, not a natural audio/video benchmark. The release gate in `reports/release_verification.json` asserts the alias contracts, transcript baseline ceiling, score thresholds, Transformer comparator, pilot importer contract, critical-turn shortcut audit, adversarial controls, noisy timing-ablation drop, multi-seed sweeps, and timeline artifact.
-The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`.
+The public artifact audit in `reports/audit_release.json` checks license/citation/cards/schema/reviewer docs and placeholder-free release surfaces. The release grader in `reports/release_grade.json` reports `ready=true` and `100/100`.
 
 Held-out `test` split, hard suite:
 
@@ -74,6 +74,12 @@ Artifacts:
 
 - `NANOIM_FRONTIER_RELEASE_SPEC.md`
 - `SOURCE_MAP.md`
+- `LICENSE`
+- `CITATION.cff`
+- `DATASET_CARD.md`
+- `MODEL_CARD.md`
+- `docs/schema.md`
+- `docs/reviewer_guide.md`
 - `reports/transcript_scorecard.json`
 - `reports/rule_scorecard.json`
 - `reports/scorecard.json`
@@ -87,6 +93,7 @@ Artifacts:
 - `reports/adversarial_controls.json`
 - `reports/transformer_hard_controls.json`
 - `reports/release_verification.json`
+- `reports/audit_release.json`
 - `reports/release_grade.json`
 - `reports/reproducibility.json`
 - `reports/scorecard.md`
@@ -167,6 +174,7 @@ uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 ```

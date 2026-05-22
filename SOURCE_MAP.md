@@ -16,6 +16,12 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Related work map: `RELATED_WORK_MAP.md`
 - Hostile review: `HOSTILE_REVIEW.md`
 - Author response: `AUTHOR_RESPONSE.md`
+- Dataset card: `DATASET_CARD.md`
+- Model card: `MODEL_CARD.md`
+- Citation metadata: `CITATION.cff`
+- License: `LICENSE`
+- Schema guide: `docs/schema.md`
+- Reviewer guide: `docs/reviewer_guide.md`
 
 ## Package And CLI
 
@@ -31,6 +37,7 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Sweep runner: `nanoim/experiments/sweep.py`
 - Release verifier: `nanoim/verify_release.py`
 - Release grader: `nanoim/grade_release.py`
+- Public-release auditor: `nanoim/audit_release.py`
 - Reproducibility manifest writer: `nanoim/repro.py`
 
 ## Data Suites
@@ -90,6 +97,7 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release summary: `reports/release_summary.md`
 - Reproduction transcript: `reports/reproduction_transcript.md`
 - Release verification: `reports/release_verification.json`
+- Release audit: `reports/audit_release.json`
 - Release grade: `reports/release_grade.json`
 - Artifact hashes: `reports/reproducibility.json`
 
@@ -111,12 +119,13 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Visualizer tests: `tests/test_visualizer.py`
 - Release-grade artifact test: `tests/test_release_grade.py`
 - Pilot/control tests: `tests/test_pilot_controls.py`
+- Public-release audit test: `tests/test_audit_release.py`
 
 ## CI
 
 - GitHub Actions workflow: `.github/workflows/ci.yml`
 
-CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, refreshes reproducibility hashes, and grades the release.
+CI regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, audits public metadata/docs, refreshes reproducibility hashes, and grades the release.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction
@@ -124,6 +133,7 @@ It also captures the pilot event trace, trains/evaluates the Transformer compara
 - Reproduction guide: `docs/reproduction.md`
 - Launch post draft: `docs/launch_post_draft.md`
 - Launch packet: `docs/launch_packet.md`
+- Reviewer guide: `docs/reviewer_guide.md`
 - README quickstart: `README.md`
 
 The clean-shell path uses `uv run python ...`; after activating `.venv`, the spec's bare `python -m ...` commands work.

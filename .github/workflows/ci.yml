@@ -70,6 +70,8 @@ jobs:
         run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
       - name: Verify release evidence
         run: uv run python -m nanoim.verify_release --out reports/release_verification.json
+      - name: Audit public release artifacts
+        run: uv run python -m nanoim.audit_release --out reports/audit_release.json
       - name: Hash release artifacts
         run: uv run python -m nanoim.repro --out reports/reproducibility.json
       - name: Grade release evidence

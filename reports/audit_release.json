@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "detail": "missing=[]",
+      "name": "public_files_present",
+      "pass": true
+    },
+    {
+      "detail": "LICENSE declares MIT License",
+      "name": "license_present",
+      "pass": true
+    },
+    {
+      "detail": "CITATION.cff includes title, author, and repository-code",
+      "name": "citation_present",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "no_placeholders",
+      "pass": true
+    },
+    {
+      "detail": "release_verification.status",
+      "name": "release_verifier_passes",
+      "pass": true
+    },
+    {
+      "detail": "ready=True score=100/100",
+      "name": "release_grade_ready",
+      "pass": true
+    },
+    {
+      "detail": "hard/noisy transcript paired separation remains zero",
+      "name": "transcript_pair_separation_zero",
+      "pass": true
+    },
+    {
+      "detail": "pilot transfer is weak and note explicitly limits claim",
+      "name": "pilot_scope_honest",
+      "pass": true
+    },
+    {
+      "detail": "dataset card includes anti-leakage, out-of-scope, and limitations",
+      "name": "dataset_card_scoped",
+      "pass": true
+    },
+    {
+      "detail": "model card includes intended use, safety, and limitations",
+      "name": "model_card_scoped",
+      "pass": true
+    },
+    {
+      "detail": "GOAL_RUN_LOG final status",
+      "name": "run_log_ready",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "status": "pass"
+}

@@ -18,6 +18,7 @@ Chat collapses time. nanoIM restores it.
 - Smaller-model ablation showing the hard suite remains learnable with halved model capacity.
 - Self-contained timeline HTML showing paired same-transcript examples with different timing and different correct actions.
 - Release verification, release grading, and reproducibility hashes.
+- Public release metadata: license, citation, dataset card, model card, schema guide, reviewer guide, and public artifact audit.
 
 ## Release Verdict
 
@@ -32,6 +33,7 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - Transformer controls: stream-mismatch drop `0.6417`, label-permutation drop `0.7673`;
 - pilot importer: 9 raw local events converted into 2 alias pairs, with rule-harness TAA `1.00`;
 - transcript paired separation: `0.00`.
+- public release audit: `status=pass`.
 
 ## Scope Boundary
 

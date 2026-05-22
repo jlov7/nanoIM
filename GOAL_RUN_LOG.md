@@ -416,4 +416,41 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - None. This loop is packaging and verification only.
 - Next experiment: None required inside the declared symbolic release scope.
 - Blockers: Remote hosted CI still cannot be observed until this local repo is pushed to a GitHub origin.
+## Loop 13 - Public metadata and artifact-audit hardening
+
+- Milestone: Added the public-release metadata layer expected of a serious open research artifact: license, citation, dataset card, model card, schema guide, reviewer guide, and a release audit command wired into CI, reproducibility, and grading.
+- Commands run:
+  - `sed -n '1,260p' NANOIM_FRONTIER_RELEASE_SPEC.md`
+  - `git status --short --branch --untracked-files=all`
+  - `find . -maxdepth 3 -type f | sort | sed -n '1,260p'`
+  - `jq '{ready,score,max_score,headline_metrics}' reports/release_grade.json`
+  - `sed -n '1,220p' nanoim/repro.py`
+  - `sed -n '220,420p' nanoim/grade_release.py`
+  - `sed -n '1,240p' .github/workflows/ci.yml`
+  - `sed -n '1,260p' nanoim/schema.py`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" pytest`
+  - `PATH="$PWD/.venv/bin:$PATH" uv lock --check`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json`
+  - `PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json`
+  - `git diff --check`
+  - `jq '{ready,score,max_score} + {audit_status: input.status}' reports/release_grade.json reports/audit_release.json`
+- Scores:
+  - Release grade at loop start: `ready=true`, `score=100/100`.
+  - Release audit after fixes: `status=pass`, 11/11 checks passing.
+  - Final gate bundle: `pytest` 28 passed, `uv lock --check` passed, release verifier `status=pass`, public audit `status=pass`, release grade `ready=true`, `score=100/100`, `git diff --check` clean.
+- Failures:
+  - First audit run failed on placeholder false positives because the run log records historical placeholder-search commands and README/spec mention placeholder-free release criteria.
+- Fixes:
+  - Added `nanoim.audit_release` and `reports/audit_release.json`.
+  - Tightened placeholder scanning to actionable placeholder markers and excluded historical run logs plus the audit implementation from self-scanning.
+  - Added `LICENSE`, `CITATION.cff`, `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`.
+  - Wired the audit into CI, `nanoim.repro`, `nanoim.grade_release`, README, source map, spec, reproduction docs, launch packet, paper checklist, release summary, and tests.
+- Design changes:
+  - Release grade now requires the public artifact audit to pass.
+  - Reproducibility hashes now include public metadata/card/reviewer artifacts and the audit result.
+- Next experiment: None required inside the declared symbolic release scope.
+- Blockers: Remote hosted CI still cannot be observed until this local repo is pushed to a GitHub origin.
 - STATUS: READY FOR HUMAN RELEASE REVIEW

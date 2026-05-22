@@ -1,0 +1,53 @@
+# Reviewer Guide
+
+This guide is for a skeptical researcher cloning nanoIM for the first time.
+
+## Fast Path
+
+```bash
+uv sync --dev
+uv run pytest
+uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.audit_release --out reports/audit_release.json
+uv run python -m nanoim.repro --out reports/reproducibility.json
+uv run python -m nanoim.grade_release --out reports/release_grade.json
+```
+
+Expected result:
+
+- tests pass;
+- release verifier reports `status=pass`;
+- release audit reports `status=pass`;
+- release grader reports `ready=true`.
+
+## What To Inspect First
+
+1. `paper/temporal_aliasing.md`: formal toy argument.
+2. `nanoim/features.py`: transcript-only boundary.
+3. `tests/test_aliasing.py`: anti-leakage assertions.
+4. `reports/timeline_gallery.html`: qualitative paired examples.
+5. `reports/release_verification.json`: machine-readable scientific gate.
+6. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
+
+## Claims That Should Survive Review
+
+- Transcript-only paired separation is `0.00`.
+- Transcript oracle upper bound is `0.50` on balanced alias pairs.
+- Micro-turn models beat transcript-only by more than `+0.40` TAA on the hard and noisy suites.
+- Noisy timing ablation and timing-scramble controls show timing can be decisive in the controlled construction.
+- Pilot import is an ingestion-contract artifact, not a real audio/video benchmark.
+
+## Claims Not Made
+
+- Real speech or video understanding.
+- Production dialogue quality.
+- Frontier-model parity.
+- Generalization to natural multimodal interaction.
+- Human-subject conclusions.
+
+## Extension Points
+
+- Replace symbolic streams with real event logs while preserving alias-pair construction.
+- Add non-symbolic audio/video encoders behind the same schema.
+- Add more model families while keeping transcript-only leakage tests unchanged.
+- Build a held-out human-event pilot as a separate dataset release.

@@ -108,6 +108,8 @@ The public-grade release also ships these scrutiny-oriented extensions:
 3. Adversarial negative controls: `python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json`.
 4. Release gates that fail if Transformer evidence, pilot alias contracts, adversarial-control drops, or reproducibility hashes go missing.
 5. A launch packet and reproduction transcript tying the machine-readable evidence to human-readable claims.
+6. Public release metadata: `LICENSE`, `CITATION.cff`, `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`.
+7. Public artifact audit: `python -m nanoim.audit_release --out reports/audit_release.json`.
 
 The pilot importer must be described honestly. It is a scripted local event trace with measured wall-clock event timing. It is not evidence of real audio/video understanding.
 
@@ -148,6 +150,7 @@ python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/
 python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
 python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
+python -m nanoim.audit_release --out reports/audit_release.json
 python -m nanoim.grade_release --out reports/release_grade.json
 pytest
 ```

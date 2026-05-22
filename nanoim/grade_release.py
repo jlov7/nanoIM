@@ -53,6 +53,7 @@ def grade(root: Path) -> dict[str, Any]:
     transformer = _read_json(root / "reports/transformer_hard_scorecard.json")
     hard_sweep = _read_json(root / "reports/hard_sweep.json")
     noisy_sweep = _read_json(root / "reports/noisy_sweep.json")
+    audit = _read_json(root / "reports/audit_release.json")
     repro = _read_json(root / "reports/reproducibility.json")
     manifest_entries = {
         item.get("path"): item
@@ -72,6 +73,10 @@ def grade(root: Path) -> dict[str, Any]:
 
     required_files = (
         "README.md",
+        "LICENSE",
+        "CITATION.cff",
+        "DATASET_CARD.md",
+        "MODEL_CARD.md",
         "NANOIM_FRONTIER_RELEASE_SPEC.md",
         "SOURCE_MAP.md",
         "RELATED_WORK_MAP.md",
@@ -81,6 +86,8 @@ def grade(root: Path) -> dict[str, Any]:
         "reports/failure_report.md",
         "reports/release_summary.md",
         "docs/reproduction.md",
+        "docs/schema.md",
+        "docs/reviewer_guide.md",
         "docs/launch_post_draft.md",
         "docs/launch_packet.md",
         "HOSTILE_REVIEW.md",
@@ -88,6 +95,7 @@ def grade(root: Path) -> dict[str, Any]:
         "reports/timeline.html",
         "reports/timeline_gallery.html",
         "reports/reproduction_transcript.md",
+        "reports/audit_release.json",
     )
     missing = [path for path in required_files if not (root / path).exists()]
 
@@ -115,6 +123,8 @@ def grade(root: Path) -> dict[str, Any]:
     readme = _text(root / "README.md")
     hostile_review = _text(root / "HOSTILE_REVIEW.md") if (root / "HOSTILE_REVIEW.md").exists() else ""
     author_response = _text(root / "AUTHOR_RESPONSE.md") if (root / "AUTHOR_RESPONSE.md").exists() else ""
+    dataset_card = _text(root / "DATASET_CARD.md") if (root / "DATASET_CARD.md").exists() else ""
+    model_card = _text(root / "MODEL_CARD.md") if (root / "MODEL_CARD.md").exists() else ""
     timeline = root / "reports/timeline.html"
     trace = root / "reports/example_trace.jsonl"
 
@@ -189,6 +199,7 @@ def grade(root: Path) -> dict[str, Any]:
             10
             if not missing
             and artifact_hashes_current
+            and audit.get("status") == "pass"
             and (root / "configs/noisy.yaml").exists()
             and (root / "configs/transformer_hard.yaml").exists()
             else 0,
@@ -196,6 +207,7 @@ def grade(root: Path) -> dict[str, Any]:
             [
                 "canonical artifacts exist",
                 "reproducibility manifest hashes all canonical evidence",
+                "public release audit passes",
                 "tiny/hard/noisy/transformer configs are committed",
             ],
         ),
@@ -235,9 +247,15 @@ def grade(root: Path) -> dict[str, Any]:
             if _has_all(readme, ("Chat collapses time. nanoIM restores it.", "Quickstart", "Current Status"))
             and _has_all(hostile_review, ("synthetic", "leakage", "baseline"))
             and _has_all(author_response, ("fix", "limitation", "evidence"))
+            and _has_all(dataset_card, ("Anti-Leakage", "Out Of Scope", "Limitations"))
+            and _has_all(model_card, ("Intended Use", "Safety", "Limitations"))
             else 0,
             5,
-            ["README has thesis and quickstart", "hostile review and author response are present"],
+            [
+                "README has thesis and quickstart",
+                "hostile review and author response are present",
+                "dataset and model cards are scoped",
+            ],
         ),
     }
 

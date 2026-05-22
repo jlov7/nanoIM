@@ -17,8 +17,11 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Machine scorecards | `reports/*.json` |
 | Visual proof gallery | `reports/timeline_gallery.html` |
 | Release verifier | `reports/release_verification.json` |
+| Public artifact audit | `reports/audit_release.json` |
 | Release grade | `reports/release_grade.json` |
 | Reproducibility hashes | `reports/reproducibility.json` |
+| Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
+| Reviewer guide | `docs/reviewer_guide.md` |
 
 ## Headline Numbers
 
@@ -56,6 +59,7 @@ These controls are release-gated. If timing or non-transcript stream information
 2. Run `uv sync --dev`.
 3. Run `uv run pytest`.
 4. Run `uv run python -m nanoim.verify_release --out reports/release_verification.json`.
-5. Open `reports/timeline_gallery.html`.
-6. Inspect `reports/adversarial_controls.json`.
-7. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.
+5. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
+6. Open `reports/timeline_gallery.html`.
+7. Inspect `reports/adversarial_controls.json`.
+8. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.

@@ -55,6 +55,7 @@ uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
 uv run python -m nanoim.verify_release --out reports/release_verification.json
+uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 ```
@@ -62,6 +63,7 @@ uv run python -m nanoim.grade_release --out reports/release_grade.json
 ## Reading the Evidence
 
 - `reports/release_verification.json`: pass/fail scientific gate.
+- `reports/audit_release.json`: public artifact audit for metadata, cards, docs, and claim hygiene.
 - `reports/release_grade.json`: 100-point release-readiness score.
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.
@@ -70,6 +72,7 @@ uv run python -m nanoim.grade_release --out reports/release_grade.json
 - `reports/adversarial_controls.json`: negative controls for timing, stream mismatch, and label permutation.
 - `reports/transformer_hard_controls.json`: Transformer stream/label negative controls.
 - `data/pilot_events.jsonl` and `data/pilot.jsonl`: scripted local event pilot and converted alias pairs.
+- `DATASET_CARD.md`, `MODEL_CARD.md`, `docs/schema.md`, and `docs/reviewer_guide.md`: reviewer-facing release context.
 
 To capture fresh live timings instead of replaying the committed pilot events, run:
 

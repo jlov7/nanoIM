@@ -49,6 +49,7 @@
       "checks": [
         "canonical artifacts exist",
         "reproducibility manifest hashes all canonical evidence",
+        "public release audit passes",
         "tiny/hard/noisy/transformer configs are committed"
       ],
       "max_score": 10,
@@ -73,7 +74,8 @@
     "readme_launch_readiness": {
       "checks": [
         "README has thesis and quickstart",
-        "hostile review and author response are present"
+        "hostile review and author response are present",
+        "dataset and model cards are scoped"
       ],
       "max_score": 5,
       "score": 5

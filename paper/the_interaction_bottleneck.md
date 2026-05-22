@@ -278,8 +278,10 @@ A negative result is possible. If the micro-turn model does not beat transcript-
 - [x] Failure examples are preserved in scorecards.
 - [x] Timeline HTML artifacts are reproducible from `reports/example_trace.jsonl`.
 - [x] Hardware and Python/PyTorch versions are recorded in `GOAL_RUN_LOG.md`.
+- [x] Dataset card, model card, schema guide, reviewer guide, license, and citation metadata are committed.
 - [x] Canonical artifact hashes are saved in `reports/reproducibility.json`.
 - [x] Release gates are saved in `reports/release_verification.json`.
+- [x] Public artifact audit is saved in `reports/audit_release.json`.
 - [x] Release grade is saved in `reports/release_grade.json`.
 - [x] Claims in README and paper match scorecard evidence.
 

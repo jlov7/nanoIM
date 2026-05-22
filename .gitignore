@@ -40,6 +40,7 @@ runs/*
 !reports/transformer_hard_controls.json
 !reports/release_verification.json
 !reports/release_grade.json
+!reports/audit_release.json
 !reports/reproducibility.json
 !reports/example_trace.jsonl
 !reports/timeline.html
