@@ -744,3 +744,32 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: The next real scientific extension remains a consented natural event-log corpus with its own dataset card, transfer scorecard, and external-validity gate.
 - Blockers: No local blockers after the final verification rerun. Hosted CI still must be watched after commit/push.
 - STATUS: READY FOR HUMAN RELEASE REVIEW
+
+## Loop 20 - Hosted CI watch
+
+- Milestone: Pushed the publication-grade release hardening to private GitHub and checked hosted CI.
+- Commands run:
+  - `git add -A && git status --short --untracked-files=all`
+  - `git diff --cached --stat`
+  - `git diff --cached --check`
+  - `git commit -m "chore: add publication-grade release gates" ...`
+  - `git push origin main`
+  - `gh run list --repo jlov7/nanoIM --branch main --limit 10 --json databaseId,headSha,workflowName,status,conclusion,createdAt,url`
+  - `gh run view 26292533229 --repo jlov7/nanoIM`
+  - `gh run view 26292533224 --repo jlov7/nanoIM`
+- Scores:
+  - Commit pushed: `dd64a51` on `main`.
+  - Local release grade before push: `ready=true`, `score=100/100`.
+  - Local symbolic release judgement before push: `frontier_ready=true`, `score=100/100`, `verdict=symbolic-release-gate-passed`, `hard_blockers=[]`.
+  - Local tests before push: `pytest` 39 passed.
+- Failures:
+  - Hosted `ci` run `26292533229` did not start; GitHub reported: "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+  - Hosted `security` run `26292533224` did not start for the same billing/spending-limit reason.
+  - No Linux test/build/audit logs were produced, so there is no remote code failure to debug from these runs.
+- Fixes:
+  - No code fix is indicated by the hosted logs. The blocker is account-level GitHub billing/spending configuration.
+- Design changes:
+  - None.
+- Next experiment: Resolve the GitHub account billing/spending-limit issue, then rerun the `ci` and `security` workflows for the current commit.
+- Blockers: Hosted CI is externally blocked by GitHub account billing/spending-limit configuration; local gates remain green.
+- STATUS: READY FOR HUMAN RELEASE REVIEW
