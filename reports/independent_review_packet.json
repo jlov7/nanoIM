@@ -15,6 +15,7 @@
     "reports/causal_counterfactual_controls.json",
     "reports/leave_one_family_out.json",
     "reports/field_oracle_scorecard.json",
+    "reports/unseen_seed_stress.json",
     "reports/hosted_ci_status.json",
     "reports/huggingface_public_validation.json",
     "reports/external_review_validation.json"
@@ -24,7 +25,7 @@
     "Micro-turn models beat transcript-only baselines in the controlled symbolic setting.",
     "The current release does not claim natural audio/video understanding or human-event transfer."
   ],
-  "generated_at": "2026-05-23T15:14:18Z",
+  "generated_at": "2026-05-23T19:07:14Z",
   "known_non_repo_blockers": [
     "No consented natural human-event corpus is committed.",
     "Hosted CI is controlled by GitHub account state.",

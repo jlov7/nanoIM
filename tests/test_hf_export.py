@@ -18,6 +18,8 @@ def test_hf_export_builds_dataset_model_and_space(tmp_path: Path) -> None:
     assert (out / "dataset/README.md").read_text(encoding="utf-8").startswith("---")
     assert (out / "dataset/data/noisy.jsonl").exists()
     assert (out / "model/checkpoints/noisy/best.pt").exists()
+    assert (out / "model/reports/unseen_seed_stress.json").exists()
+    assert (out / "model/reports/bootstrap_confidence_intervals.json").exists()
     assert "library_name: pytorch" in (out / "model/README.md").read_text(encoding="utf-8")
     assert (out / "space/index.html").exists()
     assert "sdk: static" in (out / "space/README.md").read_text(encoding="utf-8")

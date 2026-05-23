@@ -8,10 +8,10 @@
     "Actual external review or independent replication is recorded"
   ],
   "capped_score": 70.0,
-  "generated_at": "2026-05-23T15:14:18Z",
+  "generated_at": "2026-05-23T19:07:14Z",
   "interpretation": "This is the harsh critical-acclaim bar. It intentionally scores lower than the scoped symbolic release gate because elite public reception requires external validity, public reproducibility, positive transfer/generalization evidence, and independent scrutiny.",
   "max_score": 100,
-  "raw_score": 73.0,
+  "raw_score": 74.29,
   "score_caps": [
     {
       "cap": 70,
@@ -104,6 +104,15 @@
           "section": "empirical_strength"
         },
         {
+          "evidence": "unseen_seed.status=pass, minimums={'paired_separation_rate': 0.9875, 'temporal_aliasing_accuracy': 0.99375, 'transcript_upper_bound': 0.5}",
+          "evidence_class": "repo-controllable",
+          "label": "Unseen-generator-seed noisy stress test remains strong",
+          "pass": true,
+          "points": 5,
+          "remedy": "Regenerate reports/unseen_seed_stress.json and inspect seed-specific failures.",
+          "section": "empirical_strength"
+        },
+        {
           "evidence": "lofo.result=positive_invariant_transfer_with_negative_lookup_control, min_mean_taa=1.000",
           "evidence_class": "repo-controllable",
           "label": "Whole-family holdout is positive, not merely preserved as a negative result",
@@ -113,9 +122,9 @@
           "section": "empirical_strength"
         }
       ],
-      "max_score": 16.0,
+      "max_score": 21.0,
       "misses": [],
-      "score": 16.0
+      "score": 21.0
     },
     "engineering_taste": {
       "checks": [

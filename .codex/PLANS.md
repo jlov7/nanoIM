@@ -36,6 +36,8 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Replace the still-too-generous world-class score with a harsher critical-acclaim audit that penalizes missing natural data, public replication, and positive transfer/generalization.
 - [x] Add an external-review validator, split simulated-review scoring, fail release bundles on missing evidence, and reorder CI so final hashes follow world-class sidecar generation.
 - [x] Harden hosted-CI evidence with expected job-shape checks and GitHub failure-annotation capture.
+- [x] Add benchmark-aligned checkpoint selection and retrain hard/noisy/Transformer checkpoints to ceiling-level held-out alias performance.
+- [x] Add unseen-generator-seed stress evidence and export it through release/HF/repro artifacts.
 - [ ] Push hardened release and verify hosted CI after final local gates.
 
 ## Surprises & Discoveries
@@ -124,6 +126,11 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: A failed hosted check is materially different from a job GitHub refused to start for account billing, and a public-grade report should preserve that distinction.
   Alternatives considered: treating every hosted failure as the same blocker.
 
+- Date: 2026-05-23
+  Decision: Select checkpoints by validation temporal-aliasing accuracy, then paired separation, then loss for the hard/noisy/Transformer benchmark configs.
+  Rationale: The project is judged on alias-pair separation, so checkpoint selection should align with the benchmark rather than generic loss on a WAIT-heavy sequence distribution.
+  Alternatives considered: keep loss-only checkpointing, or add class weighting before proving selector alignment was enough.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
@@ -133,6 +140,7 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - Completed in HF/release pass: Hub-ready dataset/model/static Space templates, deterministic HF export, release-security audit, SBOM/checksum release bundle, Dependabot, security/release workflows, CI bundle artifact upload, and scoped public judgement wording.
 - Completed in hosted-CI hardening pass: expected hosted check validation, separate `release-security-audit` CI job, GitHub failure annotation capture, and docs explaining the billing-blocker boundary.
 - Risks left: Public claims must distinguish controlled symbolic proof from real audio/video competence.
+- Completed in benchmark-uplift pass: validation alias metrics during training, benchmark-aligned checkpoint selection, refreshed hard/noisy/Transformer checkpoints at `1.000` TAA, fresh noisy seed stress with min TAA `0.99375`, and docs/export updates for the stronger evidence.
 - Follow-ups: The next scientific extension is a consented human-event corpus; hosted CI still needs an account billing/spending-limit fix before it can turn green on GitHub.
 
 ## Verification Evidence

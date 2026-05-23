@@ -51,6 +51,7 @@ runs/*
 !reports/bootstrap_confidence_intervals.json
 !reports/causal_counterfactual_controls.json
 !reports/field_oracle_scorecard.json
+!reports/unseen_seed_stress.json
 !reports/fresh_clone_reproduction.json
 !reports/hosted_ci_status.json
 !reports/huggingface_public_validation.json

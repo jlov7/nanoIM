@@ -61,8 +61,8 @@ Held-out `test` split, hard suite:
 | Transcript naive Bayes | `0.467` | `0.000` | still transcript only |
 | Transcript oracle upper bound | `0.500` | n/a | structural pair ceiling |
 | Rule harness | `0.750` | n/a | symbolic timing heuristics |
-| MicroTurn Tiny GRU | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | seeds 3/7/11 |
-| MicroTurn Tiny Transformer | `0.950` | n/a | seed 7 comparator |
+| MicroTurn Tiny GRU | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | seeds 3/7/11 |
+| MicroTurn Tiny Transformer | `1.000` | `1.000` | seed 7 comparator |
 
 Held-out `test` split, noisy counterbalanced suite:
 
@@ -72,10 +72,10 @@ Held-out `test` split, noisy counterbalanced suite:
 | Transcript naive Bayes | `0.4625` | `0.000` | still transcript only |
 | Transcript oracle upper bound | `0.500` | n/a | structural pair ceiling |
 | Rule harness | `0.650` | n/a | symbolic timing heuristics |
-| MicroTurn Tiny GRU | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | seeds 3/7/11 |
+| MicroTurn Tiny GRU | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | seeds 3/7/11 |
 | No-timing ablation | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timestamp-sensitive evidence |
 
-The release target was `+25pp` over transcript-only, with `+40pp` as the stretch target. The seed-7 hard run clears the oracle transcript ceiling by `+45pp`; the seed-7 noisy run clears it by `+46.25pp`.
+The release target was `+25pp` over transcript-only, with `+40pp` as the stretch target. The current hard, noisy, and Transformer runs clear the oracle transcript ceiling by `+50pp`.
 
 ## Proof Spine
 
@@ -283,32 +283,32 @@ Hard-suite multi-seed input ablations:
 
 | Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
 | --- | ---: | ---: | --- |
-| Full | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | baseline |
-| Small model | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | capacity halved; hard suite remains learnable |
-| No audio | `0.811 +/- 0.0157` | `0.622 +/- 0.0314` | turn ownership / hesitation |
-| No visual | `0.897 +/- 0.0039` | `0.794 +/- 0.0079` | clarification timing |
-| No background | `0.853 +/- 0.0039` | `0.706 +/- 0.0079` | tool weaving |
-| No policy | `0.900 +/- 0.0118` | `0.800 +/- 0.0236` | approval/tool boundary |
+| Full | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | baseline |
+| Small model | `0.983 +/- 0.0236` | `0.967 +/- 0.0471` | capacity halved; hard suite remains learnable |
+| No audio | `0.847 +/- 0.0039` | `0.694 +/- 0.0079` | turn ownership / hesitation |
+| No visual | `0.942 +/- 0.0068` | `0.883 +/- 0.0136` | clarification timing |
+| No background | `0.894 +/- 0.0039` | `0.789 +/- 0.0079` | tool weaving |
+| No policy | `0.939 +/- 0.0079` | `0.878 +/- 0.0157` | approval/tool boundary |
 | No timing | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | hard suite mostly uses state streams |
 
 Noisy-suite multi-seed ablations:
 
 | Variant | Temporal aliasing accuracy | Paired separation | Main observed hit |
 | --- | ---: | ---: | --- |
-| Full | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | baseline |
+| Full | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | baseline |
 | No timing | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timing-only alias pairs |
-| No background | `0.792 +/- 0.0666` | `0.583 +/- 0.1332` | tool/result state |
-| No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
-| No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
+| No background | `0.935 +/- 0.0078` | `0.871 +/- 0.0156` | tool/result state |
+| No policy | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | approval boundaries |
+| No visual | `0.944 +/- 0.0051` | `0.887 +/- 0.0102` | visual cue trigger |
 
 Destructive controls on noisy seed 7:
 
 | Control | TAA | Drop from base |
 | --- | ---: | ---: |
-| Base | `0.9625` | n/a |
-| Scramble `t_ms` within each trace | `0.4000` | `0.5625` |
-| Mismatch critical non-transcript streams across examples | `0.3375` | `0.6250` |
-| Permute held-out target labels | `0.2131` | `0.7494` |
+| Base | `1.0000` | n/a |
+| Scramble `t_ms` within each trace | `0.4000` | `0.6000` |
+| Mismatch critical non-transcript streams across examples | `0.3188` | `0.6813` |
+| Permute held-out target labels | `0.1967` | `0.8033` |
 
 ## Visual Proof
 
@@ -341,6 +341,7 @@ The current committed release artifacts report:
 | Hugging Face bundle | `reports/huggingface_release_manifest.json` | dataset/model/static Space package |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
 | Symbolic release judgement | `reports/frontier_judgement.json` | `symbolic_release_ready=true`, `100/100`; `frontier_ready` is a legacy alias |
+| Unseen-seed stress benchmark | `reports/unseen_seed_stress.json` | fresh noisy seeds `13/99/123`; min TAA `0.99375`; transcript upper bound `0.50` |
 | Simulated reviewer gauntlet | `reports/simulated_reviewer_gauntlet.json` | `status=pass_with_external_limits`; resolved score `69.47/100`; answered-or-documented score `100/100`; not an external-review substitute |
 | World-class critical-acclaim sidecar | `reports/frontier_judgement.json`, `reports/critical_acclaim_audit.json` | `world_class_ready=false`, `70.00/100` |
 | Public claim hygiene | `reports/frontier_judgement.json` | `public_claim_hygiene_ready=true`, `10/10` |
@@ -350,7 +351,7 @@ The current committed release artifacts report:
 
 The symbolic release judgement is a harsh local proxy for evidence quality inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic release score. The JSON key `frontier_ready` is retained only as a backward-compatible alias for `symbolic_release_ready`.
 
-The world-class critical-acclaim sidecar is deliberately harsher than local release scoring. Its active score is `70.00/100`: the invariant rule harness now passes whole-family symbolic transfer while the field-lookup negative control remains weak, but the score is capped by missing external evidence. It cannot honestly pass until there is a `human_corpus_ready=true` consented natural human-event corpus, a human-event transfer scorecard, hosted CI green on the published commit, validated public Hugging Face URLs, and actual independent review or replication.
+The world-class critical-acclaim sidecar is deliberately harsher than local release scoring. Its active score is `70.00/100`: the invariant rule harness now passes whole-family symbolic transfer, the field-lookup negative control remains weak, and the trained noisy checkpoint survives fresh unseen generator seeds, but the score is capped by missing external evidence. It cannot honestly pass until there is a `human_corpus_ready=true` consented natural human-event corpus, a human-event transfer scorecard, hosted CI green on the published commit, validated public Hugging Face URLs, and actual independent review or replication.
 
 The simulated reviewer gauntlet is not scored as external review. Its resolved score is capped whenever a scenario requires evidence from outside the repository, even when the limitation is documented cleanly.
 

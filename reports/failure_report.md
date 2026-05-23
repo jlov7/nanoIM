@@ -1,42 +1,30 @@
 # nanoIM Failure Report
 
-The release is not perfect by construction, and the scorecards preserve failures instead of hiding them.
+The current headline hard, noisy, and Transformer seed-7 scorecards have no held-out critical-action failures. This report still records where failures remain: ablations, pilot transfer, and the external-validity boundary.
 
 ## Hard Suite
 
-Hard seed-7 has `6` held-out failures out of `120` test examples. The failures are concentrated in hesitation handling, especially examples where the target is `BACKCHANNEL` but the model waits, or the target is `WAIT` but the model backchannels too early.
+Hard seed-7 has `0` held-out failures out of `120` test examples. The hard multi-seed full sweep is also at `1.000 +/- 0.0000` TAA and `1.000 +/- 0.0000` paired separation.
 
-Representative hard failure:
+The remaining hard-suite weakness is exposed by ablations, not the full model. Removing audio lowers multi-seed TAA to `0.847`, and halving model capacity still works but is no longer perfect: `0.983 +/- 0.0236` TAA.
 
-```text
-example_id: hard:test:hesitation_handling:1:b
-transcript: Please audit the release plan for me
-target: BACKCHANNEL
-prediction: WAIT
-```
-
-Interpretation: the model learned the structural aliasing variables but remains conservative on supportive acknowledgement timing.
+Interpretation: the full benchmark-aligned checkpoint now solves the controlled hard suite, while ablations continue to show which streams carry the decisive variables.
 
 ## Noisy Suite
 
-Noisy seed-7 has `6` held-out failures out of `160` test examples. The dominant failures are:
+Noisy seed-7 has `0` held-out critical-action failures out of `160` test examples. The noisy multi-seed full sweep is `1.000 +/- 0.0000` TAA, with sequence action accuracy `0.9997 +/- 0.0004`.
 
-- `backchannel_timing`: predicts `WAIT` where a lightweight `BACKCHANNEL` is due.
-- `user_self_correction`: waits instead of speaking after the correction is resolved.
-- `clarification_timing`: asks too early on one ambiguous yielded case.
+The noisy suite still exposes timing reliance cleanly: the no-timing ablation drops to `0.650` TAA and `0.300` paired separation, with missed target rate rising to `0.344`.
 
-Representative noisy failure:
+Unseen generator seeds remain strong but not perfectly saturated:
 
-```text
-example_id: noisy:test:backchannel_timing:2:b
-transcript: Help me debug the demo script and keep listening
-target: BACKCHANNEL
-prediction: WAIT
-```
+- seed `13`: TAA `1.000`, paired separation `1.000`;
+- seed `99`: TAA `1.000`, paired separation `1.000`;
+- seed `123`: TAA `0.99375`, paired separation `0.9875`.
 
 ## What This Means
 
-The failures do not invalidate the temporal-aliasing claim because transcript-only pair separation remains `0.00` while the micro-turn model separates most held-out pairs. They do show that the first release is a controlled symbolic lab, not a solved model of natural conversational timing.
+The current full-model scorecards are saturated inside the symbolic suites, so the honest failure story moves to stress tests and scope limits. Transcript-only pair separation remains `0.00`, destructive controls still collapse performance, and the world-class sidecar still fails until natural human-event evidence, hosted CI, public HF validation, and actual external review exist.
 
 ## Follow-Up Experiment Class
 

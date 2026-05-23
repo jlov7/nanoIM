@@ -120,7 +120,7 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release bundle manifest: `reports/release_bundle_manifest.json`
 - Symbolic release judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
 - Critical-acclaim sidecar: `reports/critical_acclaim_audit.json`
-- World-class supporting reports: `reports/field_oracle_scorecard.json`, `reports/bootstrap_confidence_intervals.json`, `reports/causal_counterfactual_controls.json`, `reports/leave_one_family_out.json`, `reports/fresh_clone_reproduction.json`, `reports/hosted_ci_status.json` (expected hosted checks and GitHub failure annotations), `reports/huggingface_public_validation.json`, `reports/independent_review_packet.json`, `reports/external_review_validation.json`, `reports/simulated_reviewer_gauntlet.json`, `reports/simulated_reviewer_gauntlet.md`
+- World-class supporting reports: `reports/field_oracle_scorecard.json`, `reports/bootstrap_confidence_intervals.json`, `reports/causal_counterfactual_controls.json`, `reports/leave_one_family_out.json`, `reports/unseen_seed_stress.json`, `reports/fresh_clone_reproduction.json`, `reports/hosted_ci_status.json` (expected hosted checks and GitHub failure annotations), `reports/huggingface_public_validation.json`, `reports/independent_review_packet.json`, `reports/external_review_validation.json`, `reports/simulated_reviewer_gauntlet.json`, `reports/simulated_reviewer_gauntlet.md`
 - Human event protocol audit: `reports/human_event_protocol_audit.json`
 - Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`

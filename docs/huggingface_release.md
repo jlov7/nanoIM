@@ -11,7 +11,7 @@ The export creates three Hub-shaped directories:
 | Directory | Hub type | Contents |
 | --- | --- | --- |
 | `dist/huggingface/dataset` | Dataset repo | `README.md` dataset card with configs for `mini`, `hard`, `noisy`, and `pilot`; committed JSONL data; schema; license; citation. |
-| `dist/huggingface/model` | Model repo | `README.md` model card; tiny GRU and Transformer checkpoints; training configs; scorecards and sweeps. |
+| `dist/huggingface/model` | Model repo | `README.md` model card; tiny GRU and Transformer checkpoints; training configs; scorecards, sweeps, unseen-seed stress, bootstrap intervals, counterfactual controls, and field-oracle evidence. |
 | `dist/huggingface/space` | Static Space | `README.md` Space card; `index.html`; timeline gallery; README visual assets. |
 
 The templates live under `hf/`. They follow the shape documented by Hugging Face dataset cards, model cards, and Spaces configuration:

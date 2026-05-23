@@ -7,7 +7,7 @@ The scoped symbolic release can be excellent without being world-class-ready. A 
 ## True 100/100 Means
 
 1. The formal temporal-aliasing theorem is executable and every data/eval path preserves the anti-leakage boundary.
-2. The effect survives non-straw baselines, model families, seed sweeps, confidence intervals, causal counterfactuals, and destructive controls.
+2. The effect survives non-straw baselines, model families, seed sweeps, unseen generator seeds, confidence intervals, causal counterfactuals, and destructive controls.
 3. Whole-family and template holdouts show positive transfer rather than only a preserved negative result.
 4. A consented natural human-event corpus exists, with a transfer scorecard or an explicitly labeled negative result.
 5. Hosted CI, fresh-clone reproduction, public Hugging Face validation, and release-bundle checksums all pass on the same published commit.
@@ -17,7 +17,7 @@ The scoped symbolic release can be excellent without being world-class-ready. A 
 
 ## Current Interpretation
 
-The current repo is a strong controlled symbolic release, not a world-class external-validation artifact. The committed critical-acclaim sidecar scores it `70.00/100`: whole-family symbolic transfer is now positive, but the score remains capped because real external evidence is mandatory.
+The current repo is a strong controlled symbolic release, not a world-class external-validation artifact. The committed critical-acclaim sidecar scores it `70.00/100`: whole-family symbolic transfer is positive and the noisy checkpoint survives fresh unseen generator seeds, but the score remains capped because real external evidence is mandatory.
 
 The remaining high-value evidence is not another local polish pass. It is:
 

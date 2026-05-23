@@ -51,15 +51,16 @@ Then inspect:
 
 | Evidence | Value |
 | --- | ---: |
-| Hard GRU TAA, seed 7 | `0.95` |
-| Hard GRU TAA, seeds 3/7/11 mean | `0.956 +/- 0.0079` |
-| Hard Transformer TAA, seed 7 | `0.95` |
-| Noisy GRU TAA, seed 7 | `0.9625` |
-| Noisy GRU TAA, seeds 3/7/11 mean | `0.946 +/- 0.0128` |
+| Hard GRU TAA, seed 7 | `1.00` |
+| Hard GRU TAA, seeds 3/7/11 mean | `1.000 +/- 0.0000` |
+| Hard Transformer TAA, seed 7 | `1.00` |
+| Noisy GRU TAA, seed 7 | `1.000` |
+| Noisy GRU TAA, seeds 3/7/11 mean | `1.000 +/- 0.0000` |
+| Unseen noisy seeds 13/99/123 min TAA | `0.99375` |
 | Hard/noisy transcript oracle TAA | `0.50` |
-| Noisy timing-scramble drop | `0.5625` |
-| Noisy stream-mismatch drop | `0.6250` |
-| Noisy label-permutation drop | `0.7494` |
+| Noisy timing-scramble drop | `0.6000` |
+| Noisy stream-mismatch drop | `0.6813` |
+| Noisy label-permutation drop | `0.8033` |
 | Symbolic release judgement | `100/100`, `symbolic_release_ready=true`; `frontier_ready` is a legacy alias |
 | Simulated reviewer gauntlet | `pass_with_external_limits`, resolved score `69.47/100`, answered-or-documented score `100/100`, cannot satisfy external-review gate |
 | World-class critical-acclaim sidecar | `70.00/100`, `world_class_ready=false` |

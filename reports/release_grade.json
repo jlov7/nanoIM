@@ -1,23 +1,23 @@
 {
   "headline_metrics": {
-    "adversarial_label_permutation_taa_drop": 0.7493852459016394,
-    "adversarial_stream_mismatch_taa_drop": 0.625,
-    "adversarial_timing_scrambled_taa_drop": 0.5625,
-    "hard_delta_vs_transcript_oracle": 0.44999999999999996,
-    "hard_sequence_action_accuracy": 0.9946996466431095,
-    "hard_small_model_temporal_aliasing_accuracy": 0.95,
-    "hard_temporal_aliasing_accuracy": 0.95,
-    "noisy_delta_vs_transcript_oracle": 0.4625,
-    "noisy_sequence_action_accuracy": 0.995,
-    "noisy_temporal_aliasing_accuracy": 0.9625,
-    "noisy_timing_drop": 0.2958333333333333,
+    "adversarial_label_permutation_taa_drop": 0.8032786885245902,
+    "adversarial_stream_mismatch_taa_drop": 0.68125,
+    "adversarial_timing_scrambled_taa_drop": 0.6,
+    "hard_delta_vs_transcript_oracle": 0.5,
+    "hard_sequence_action_accuracy": 1.0,
+    "hard_small_model_temporal_aliasing_accuracy": 0.9833333333333333,
+    "hard_temporal_aliasing_accuracy": 1.0,
+    "noisy_delta_vs_transcript_oracle": 0.5,
+    "noisy_sequence_action_accuracy": 0.9991666666666666,
+    "noisy_temporal_aliasing_accuracy": 1.0,
+    "noisy_timing_drop": 0.35,
     "pilot_alias_pairs": 2,
     "pilot_checkpoint_transfer_temporal_aliasing_accuracy": 0.5,
-    "transformer_hard_delta_vs_transcript_oracle": 0.44999999999999996,
-    "transformer_hard_temporal_aliasing_accuracy": 0.95,
-    "transformer_label_permutation_taa_drop": 0.7673076923076922,
-    "transformer_sequence_action_accuracy": 0.9946996466431095,
-    "transformer_stream_mismatch_taa_drop": 0.6416666666666666
+    "transformer_hard_delta_vs_transcript_oracle": 0.5,
+    "transformer_hard_temporal_aliasing_accuracy": 1.0,
+    "transformer_label_permutation_taa_drop": 0.8461538461538461,
+    "transformer_sequence_action_accuracy": 1.0,
+    "transformer_stream_mismatch_taa_drop": 0.675
   },
   "max_score": 100,
   "missing_artifacts": [],
@@ -26,12 +26,12 @@
   "sections": {
     "ablations_robustness": {
       "checks": [
-        "hard full sweep TAA mean=0.9556",
-        "hard small-model TAA mean=0.9500",
-        "noisy full sweep TAA mean=0.9458",
-        "noisy no-timing drop=0.2958",
-        "adversarial drops: timing=0.5625, stream=0.6250, label=0.7494",
-        "transformer control drops: stream=0.6417, label=0.7673"
+        "hard full sweep TAA mean=1.0000",
+        "hard small-model TAA mean=0.9833",
+        "noisy full sweep TAA mean=1.0000",
+        "noisy no-timing drop=0.3500",
+        "adversarial drops: timing=0.6000, stream=0.6813, label=0.8033",
+        "transformer control drops: stream=0.6750, label=0.8462"
       ],
       "max_score": 10,
       "score": 10
@@ -59,9 +59,9 @@
     },
     "empirical_result": {
       "checks": [
-        "hard TAA=0.9500, delta_vs_oracle=0.4500",
-        "noisy TAA=0.9625, delta_vs_oracle=0.4625",
-        "transformer hard TAA=0.9500, delta_vs_oracle=0.4500"
+        "hard TAA=1.0000, delta_vs_oracle=0.5000",
+        "noisy TAA=1.0000, delta_vs_oracle=0.5000",
+        "transformer hard TAA=1.0000, delta_vs_oracle=0.5000"
       ],
       "max_score": 20,
       "score": 20

@@ -12,11 +12,11 @@ Transcript-only baselines cannot separate balanced alias pairs: they see the sam
 
 ## Result
 
-On the hard symbolic suite, the transcript oracle bound is `0.50` temporal-aliasing accuracy and paired separation remains `0.00`. The micro-turn model reaches `0.95` TAA on seed 7 and `0.956 +/- 0.0079` over seeds 3/7/11.
+On the hard symbolic suite, the transcript oracle bound is `0.50` temporal-aliasing accuracy and paired separation remains `0.00`. The micro-turn model reaches `1.00` TAA on seed 7 and `1.000 +/- 0.0000` over seeds 3/7/11.
 
-On the noisy counterbalanced suite, the micro-turn model reaches `0.9625` TAA on seed 7 and `0.946 +/- 0.0128` over seeds 3/7/11. Removing timing drops the noisy mean to `0.650`, which is the intended evidence that timestamps can be decisive in this construction.
+On the noisy counterbalanced suite, the micro-turn model reaches `1.00` TAA on seed 7 and `1.000 +/- 0.0000` over seeds 3/7/11. Removing timing drops the noisy mean to `0.650`, which is the intended evidence that timestamps can be decisive in this construction. Fresh noisy seeds `13/99/123` retain minimum TAA `0.99375`.
 
-A tiny Transformer trained from scratch on the hard suite reaches TAA `0.95`, matching the GRU seed-7 result. Destructive controls on the noisy checkpoint are also gated: scrambling timing drops TAA by `0.5625`, mismatching critical streams drops it by `0.6250`, and permuting held-out labels drops it by `0.7494`.
+A tiny Transformer trained from scratch on the hard suite reaches TAA `1.00`, matching the GRU seed-7 result. Destructive controls on the noisy checkpoint are also gated: scrambling timing drops TAA by `0.6000`, mismatching critical streams drops it by `0.6813`, and permuting held-out labels drops it by `0.8033`.
 
 There is also a small pilot importer: a scripted local event trace with measured timing is converted into 2 alias pairs. It is included to show the ingestion shape, not to claim real audio/video generalization.
 

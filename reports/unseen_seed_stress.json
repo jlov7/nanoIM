@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-05-23T19:07:13Z",
+  "method": "Generate fresh noisy symbolic traces from seeds not used for the committed noisy checkpoint, then evaluate the seed-7 micro-turn checkpoint on the held-out test split. Transcript-only upper bound must remain structurally capped at 0.5.",
+  "minimums": {
+    "paired_separation_rate": 0.9875,
+    "temporal_aliasing_accuracy": 0.99375,
+    "transcript_upper_bound": 0.5
+  },
+  "scope": "Synthetic unseen-generator-seed stress test. This strengthens the symbolic benchmark story but does not count as natural human-event transfer.",
+  "seeds": {
+    "123": {
+      "examples": 160,
+      "metrics": {
+        "action_accuracy": 0.99375,
+        "delta_vs_transcript_oracle": 0.49375,
+        "paired_separation_rate": 0.9875,
+        "temporal_aliasing_accuracy": 0.99375
+      },
+      "pairs": 80,
+      "transcript_upper_bound": {
+        "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    "13": {
+      "examples": 160,
+      "metrics": {
+        "action_accuracy": 1.0,
+        "delta_vs_transcript_oracle": 0.5,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "pairs": 80,
+      "transcript_upper_bound": {
+        "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    "99": {
+      "examples": 160,
+      "metrics": {
+        "action_accuracy": 1.0,
+        "delta_vs_transcript_oracle": 0.5,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "pairs": 80,
+      "transcript_upper_bound": {
+        "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+        "temporal_aliasing_accuracy": 0.5
+      }
+    }
+  },
+  "status": "pass",
+  "stress_seeds": [
+    13,
+    99,
+    123
+  ],
+  "suite": "noisy",
+  "thresholds": {
+    "max_transcript_upper_bound": 0.5,
+    "min_paired_separation_rate": 0.85,
+    "min_temporal_aliasing_accuracy": 0.9
+  },
+  "train_seed": 7
+}

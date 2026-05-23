@@ -23,10 +23,10 @@ model-index:
     metrics:
     - type: accuracy
       name: temporal_aliasing_accuracy
-      value: 0.95
+      value: 1.0
     - type: accuracy
       name: paired_separation_rate
-      value: 0.9
+      value: 1.0
 - name: nanoim-microturn-tiny-gru-noisy
   results:
   - task:
@@ -39,10 +39,10 @@ model-index:
     metrics:
     - type: accuracy
       name: temporal_aliasing_accuracy
-      value: 0.9625
+      value: 1.0
     - type: accuracy
       name: paired_separation_rate
-      value: 0.925
+      value: 1.0
 ---
 
 # nanoIM MicroTurn Tiny Models
@@ -78,9 +78,11 @@ uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite
 
 | Model | Suite | TAA | Delta vs transcript oracle |
 | --- | --- | ---: | ---: |
-| MicroTurn Tiny GRU | hard | `0.95` | `+0.45` |
-| MicroTurn Tiny GRU | noisy | `0.9625` | `+0.4625` |
-| MicroTurn Tiny Transformer | hard | `0.95` | `+0.45` |
+| MicroTurn Tiny GRU | hard | `1.00` | `+0.50` |
+| MicroTurn Tiny GRU | noisy | `1.00` | `+0.50` |
+| MicroTurn Tiny Transformer | hard | `1.00` | `+0.50` |
+
+Fresh noisy generator seeds `13/99/123` keep minimum TAA `0.99375` while the transcript upper bound remains `0.50`.
 
 Transcript-only paired separation remains `0.00` on the hard and noisy suites.
 

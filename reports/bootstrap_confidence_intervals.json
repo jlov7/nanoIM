@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-23T15:14:17Z",
+  "generated_at": "2026-05-23T19:07:12Z",
   "method": "Paired bootstrap over balanced alias-pair IDs on the held-out test split.",
   "samples": 2000,
   "seed": 7,
@@ -7,41 +7,41 @@
   "suites": {
     "hard": {
       "delta_vs_transcript_oracle_ci95": [
-        0.4083333333333333,
-        0.4833333333333333
+        0.5,
+        0.5
       ],
       "examples": 120,
-      "observed_temporal_aliasing_accuracy": 0.95,
+      "observed_temporal_aliasing_accuracy": 1.0,
       "pairs": 60,
       "temporal_aliasing_accuracy_ci95": [
-        0.9083333333333333,
-        0.9833333333333333
+        1.0,
+        1.0
       ]
     },
     "noisy": {
       "delta_vs_transcript_oracle_ci95": [
-        0.43125,
-        0.48750000000000004
+        0.5,
+        0.5
       ],
       "examples": 160,
-      "observed_temporal_aliasing_accuracy": 0.9625,
+      "observed_temporal_aliasing_accuracy": 1.0,
       "pairs": 80,
       "temporal_aliasing_accuracy_ci95": [
-        0.93125,
-        0.9875
+        1.0,
+        1.0
       ]
     },
     "transformer_hard": {
       "delta_vs_transcript_oracle_ci95": [
-        0.4083333333333333,
-        0.4833333333333333
+        0.5,
+        0.5
       ],
       "examples": 120,
-      "observed_temporal_aliasing_accuracy": 0.95,
+      "observed_temporal_aliasing_accuracy": 1.0,
       "pairs": 60,
       "temporal_aliasing_accuracy_ci95": [
-        0.9083333333333333,
-        0.9833333333333333
+        1.0,
+        1.0
       ]
     }
   },

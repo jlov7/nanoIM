@@ -50,8 +50,8 @@ uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/
 uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
 uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json
 uv run python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json
-uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
-uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --data-seed 7 --out reports/hard_sweep.json
+uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --data-seed 7 --out reports/noisy_sweep.json
 uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
 uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
@@ -78,6 +78,7 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 - `reports/release_grade.json`: 100-point release-readiness score.
 - `reports/simulated_reviewer_gauntlet.json` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation; internal preparation only.
 - `reports/frontier_judgement.json` and `reports/frontier_judgement.md`: harsher symbolic-release proxy score.
+- `reports/unseen_seed_stress.json`: fresh noisy generator seeds `13/99/123`, with minimum TAA `0.99375` and transcript upper bound `0.50`.
 - `reports/external_review_validation.json`: failing external-review gate until a real outside review packet exists.
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.

@@ -23,11 +23,12 @@ PATH="$PWD/.venv/bin:$PATH" python -m nanoim.controls --data data/noisy.jsonl --
 ## Observed Extension Outputs
 
 - Pilot importer wrote 9 raw events and 4 converted examples.
-- Transformer hard scorecard: TAA `0.95`, paired separation `0.90`, delta versus transcript oracle `+0.45`.
-- Transformer controls: stream-mismatch drop `0.6417`, label-permutation drop `0.7673`.
+- Transformer hard scorecard: TAA `1.00`, paired separation `1.00`, delta versus transcript oracle `+0.50`.
+- Transformer controls: stream-mismatch drop `0.6750`, label-permutation drop `0.8462`.
 - Pilot hard-checkpoint transfer: TAA `0.50`.
 - Pilot rule harness: TAA `1.00`.
-- Adversarial controls: timing-scrambled drop `0.5625`, stream-mismatch drop `0.6250`, label-permutation drop `0.7494`.
+- Adversarial controls: timing-scrambled drop `0.6000`, stream-mismatch drop `0.6813`, label-permutation drop `0.8033`.
+- Unseen noisy generator seeds `13/99/123`: minimum TAA `0.99375`, minimum paired separation `0.9875`, transcript upper bound `0.50`.
 
 ## Final Gates
 
@@ -37,6 +38,9 @@ The final verification pass for this release should include:
 PATH="$PWD/.venv/bin:$PATH" pytest
 PATH="$PWD/.venv/bin:$PATH" python -m nanoim.verify_release --out reports/release_verification.json
 PATH="$PWD/.venv/bin:$PATH" python -m nanoim.audit_release --out reports/audit_release.json
+PATH="$PWD/.venv/bin:$PATH" python -m nanoim.world_class --reports-dir reports --fresh-clone
 PATH="$PWD/.venv/bin:$PATH" python -m nanoim.repro --out reports/reproducibility.json
 PATH="$PWD/.venv/bin:$PATH" python -m nanoim.grade_release --out reports/release_grade.json
+PATH="$PWD/.venv/bin:$PATH" python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
+PATH="$PWD/.venv/bin:$PATH" python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```

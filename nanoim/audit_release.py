@@ -55,6 +55,7 @@ PUBLIC_FILES = (
     "reports/huggingface_release_manifest.json",
     "reports/simulated_reviewer_gauntlet.json",
     "reports/simulated_reviewer_gauntlet.md",
+    "reports/unseen_seed_stress.json",
     "reports/external_review_validation.json",
     "reports/security_audit.json",
     "reports/timeline_gallery.html",

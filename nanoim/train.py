@@ -294,6 +294,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "dropout": 0.05,
     "max_seq_len": 128,
     "sequence_loss_weight": 0.35,
+    "checkpoint_metric": "val_loss",
     "architecture": "gru",
     "attention_heads": 4,
     "transformer_layers": 2,
@@ -303,6 +304,115 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "val_split": "val",
     "ablations": [],
 }
+
+
+def _should_save_checkpoint(
+    *,
+    checkpoint_metric: str,
+    val_metrics: dict[str, float],
+    val_alias_metrics: dict[str, float],
+    best_checkpoint_val_loss: float,
+    best_checkpoint_val_accuracy: float,
+    best_checkpoint_val_taa: float,
+    best_checkpoint_val_pair_sep: float,
+) -> bool:
+    if checkpoint_metric == "val_loss":
+        return val_metrics["loss"] <= best_checkpoint_val_loss
+    if checkpoint_metric == "val_accuracy":
+        return (
+            val_metrics["accuracy"] > best_checkpoint_val_accuracy
+            or val_metrics["accuracy"] == best_checkpoint_val_accuracy
+            and val_metrics["loss"] <= best_checkpoint_val_loss
+        )
+    if checkpoint_metric == "val_temporal_aliasing_accuracy":
+        return (
+            val_alias_metrics["temporal_aliasing_accuracy"] > best_checkpoint_val_taa
+            or val_alias_metrics["temporal_aliasing_accuracy"] == best_checkpoint_val_taa
+            and (
+                val_alias_metrics["paired_separation_rate"] > best_checkpoint_val_pair_sep
+                or val_alias_metrics["paired_separation_rate"] == best_checkpoint_val_pair_sep
+                and val_metrics["loss"] <= best_checkpoint_val_loss
+            )
+        )
+    raise ValueError(
+        "checkpoint_metric must be 'val_loss', 'val_accuracy', or 'val_temporal_aliasing_accuracy'"
+    )
+
+
+def _raw_example_target(example: dict[str, Any]) -> str:
+    direct = example.get("target_action")
+    if isinstance(direct, str) and direct:
+        return direct
+    for key in ("timesteps", "turns"):
+        value = example.get(key)
+        if isinstance(value, list):
+            for step in reversed(value):
+                if isinstance(step, dict) and isinstance(step.get("target_action"), str):
+                    return str(step["target_action"])
+    raise ValueError("validation example is missing target_action")
+
+
+def _validation_alias_metrics(
+    *,
+    model: nn.Module,
+    encoded: list[dict[str, Any]],
+    examples: list[dict[str, Any]],
+    vocab: dict[str, Any],
+    device: torch.device,
+    batch_size: int,
+) -> dict[str, float]:
+    id_to_label = {index: label for label, index in vocab["labels"].items()}
+    predictions: dict[str, str] = {}
+    model.eval()
+    with torch.no_grad():
+        indexed = list(enumerate(encoded))
+        for offset in range(0, len(indexed), batch_size):
+            batch_indexed = indexed[offset : offset + batch_size]
+            batch = collate_batch([item for _, item in batch_indexed], device)
+            logits = model(
+                batch["field_ids"],
+                batch["text_ids"],
+                batch["numeric"],
+                batch["lengths"],
+            )
+            label_ids = torch.argmax(logits, dim=-1).detach().cpu().tolist()
+            for (index, _), label_id in zip(batch_indexed, label_ids, strict=True):
+                predictions[str(examples[index].get("example_id", index))] = id_to_label[int(label_id)]
+
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for index, example in enumerate(examples):
+        pair_id = str(example.get("pair_id", index))
+        grouped.setdefault(pair_id, []).append(example)
+    alias_examples = [
+        example
+        for pair in grouped.values()
+        if len(pair) >= 2
+        and len({str(item.get("flattened_transcript", "")) for item in pair}) == 1
+        and len({_raw_example_target(item) for item in pair}) > 1
+        for example in pair
+    ]
+    if not alias_examples:
+        alias_examples = examples
+    correct = sum(
+        predictions[str(example.get("example_id", index))] == _raw_example_target(example)
+        for index, example in enumerate(alias_examples)
+    )
+    qualifying_pairs = [
+        pair
+        for pair in grouped.values()
+        if len(pair) >= 2 and len({_raw_example_target(item) for item in pair}) > 1
+    ]
+    separated = sum(
+        all(
+            predictions[str(example.get("example_id", index))] == _raw_example_target(example)
+            for index, example in enumerate(pair)
+        )
+        for pair in qualifying_pairs
+    )
+    return {
+        "temporal_aliasing_accuracy": correct / max(len(alias_examples), 1),
+        "paired_separation_rate": separated / max(len(qualifying_pairs), 1),
+    }
 
 
 def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
@@ -361,10 +471,17 @@ def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
     )
     criterion = nn.CrossEntropyLoss()
     sequence_loss_weight = float(config["sequence_loss_weight"])
+    checkpoint_metric = str(config.get("checkpoint_metric", "val_loss"))
 
     run_dir = Path(str(config["run_dir"]))
     best_path = run_dir / "best.pt"
     best_val_loss = float("inf")
+    best_val_accuracy = 0.0
+    best_checkpoint_val_loss = float("inf")
+    best_checkpoint_val_accuracy = -1.0
+    best_checkpoint_val_taa = -1.0
+    best_checkpoint_val_pair_sep = -1.0
+    best_checkpoint_epoch = 0
     history: list[dict[str, Any]] = []
 
     for epoch in range(1, int(config["epochs"]) + 1):
@@ -396,9 +513,32 @@ def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
             "val": val_metrics,
         }
         history.append(row)
+        best_val_loss = min(best_val_loss, val_metrics["loss"])
+        best_val_accuracy = max(best_val_accuracy, val_metrics["accuracy"])
+        val_alias_metrics = _validation_alias_metrics(
+            model=model,
+            encoded=val_encoded,
+            examples=val_examples,
+            vocab=vocab,
+            device=device,
+            batch_size=int(config["batch_size"]),
+        )
+        row["val_alias"] = val_alias_metrics
 
-        if val_metrics["loss"] <= best_val_loss:
-            best_val_loss = val_metrics["loss"]
+        if _should_save_checkpoint(
+            checkpoint_metric=checkpoint_metric,
+            val_metrics=val_metrics,
+            val_alias_metrics=val_alias_metrics,
+            best_checkpoint_val_loss=best_checkpoint_val_loss,
+            best_checkpoint_val_accuracy=best_checkpoint_val_accuracy,
+            best_checkpoint_val_taa=best_checkpoint_val_taa,
+            best_checkpoint_val_pair_sep=best_checkpoint_val_pair_sep,
+        ):
+            best_checkpoint_val_loss = val_metrics["loss"]
+            best_checkpoint_val_accuracy = val_metrics["accuracy"]
+            best_checkpoint_val_taa = val_alias_metrics["temporal_aliasing_accuracy"]
+            best_checkpoint_val_pair_sep = val_alias_metrics["paired_separation_rate"]
+            best_checkpoint_epoch = epoch
             save_checkpoint(
                 best_path,
                 model=model,
@@ -412,7 +552,13 @@ def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
                     "val_examples": len(val_examples),
                     "history": history,
                     "best_val_loss": best_val_loss,
-                    "best_val_accuracy": val_metrics["accuracy"],
+                    "best_val_accuracy": best_val_accuracy,
+                    "checkpoint_metric": checkpoint_metric,
+                    "best_checkpoint_epoch": best_checkpoint_epoch,
+                    "best_checkpoint_val_loss": best_checkpoint_val_loss,
+                    "best_checkpoint_val_accuracy": best_checkpoint_val_accuracy,
+                    "best_checkpoint_val_temporal_aliasing_accuracy": best_checkpoint_val_taa,
+                    "best_checkpoint_val_paired_separation_rate": best_checkpoint_val_pair_sep,
                 },
                 epoch=epoch,
             )
@@ -427,6 +573,13 @@ def train_from_mapping(overrides: dict[str, Any]) -> dict[str, Any]:
         "train_examples": len(train_examples),
         "val_examples": len(val_examples),
         "best_val_loss": best_val_loss,
+        "best_val_accuracy": best_val_accuracy,
+        "checkpoint_metric": checkpoint_metric,
+        "best_checkpoint_epoch": best_checkpoint_epoch,
+        "best_checkpoint_val_loss": best_checkpoint_val_loss,
+        "best_checkpoint_val_accuracy": best_checkpoint_val_accuracy,
+        "best_checkpoint_val_temporal_aliasing_accuracy": best_checkpoint_val_taa,
+        "best_checkpoint_val_paired_separation_rate": best_checkpoint_val_pair_sep,
         "history": history,
     }
     metrics_path.write_text(json.dumps(summary, indent=2) + "\n")

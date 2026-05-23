@@ -18,11 +18,11 @@ Reduced by hard/noisy train-test transcript separation and multi-seed evidence. 
 
 ## 5. Rule-harness concern
 
-Addressed by keeping the rule harness as a first-class baseline. On the hard suite it reaches `0.75` TAA while the learned model reaches `0.95`. On the noisy suite it reaches `0.65` while the learned model reaches `0.9625`.
+Addressed by keeping the rule harness as a first-class baseline. On the hard suite it reaches `0.75` TAA while the learned model reaches `1.00`. On the noisy suite it reaches `0.65` while the learned model reaches `1.00`.
 
 ## 6. Timing ablation concern
 
-Fixed with the noisy suite. It contains timing-only alias cases and counterbalanced decoys. Removing timing drops noisy multi-seed TAA from `0.946` to `0.650`; the release verifier enforces this drop.
+Fixed with the noisy suite. It contains timing-only alias cases and counterbalanced decoys. Removing timing drops noisy multi-seed TAA from `1.000` to `0.650`; the release verifier enforces this drop.
 
 ## 7. Trajectory concern
 
@@ -34,7 +34,7 @@ Bounded in README, related work, paper, hostile review, and launch draft. The pr
 
 ## 9. Second model-family concern
 
-Fixed by adding a tiny causal Transformer path to `nanoim/model.py`, training it from scratch with `configs/transformer_hard.yaml`, saving `runs/transformer/hard/seed_7/best.pt`, and gating `reports/transformer_hard_scorecard.json` in the release verifier. It reaches hard-suite TAA `0.95` and delta versus transcript oracle `+0.45`. Its stream and label corruption controls are gated separately in `reports/transformer_hard_controls.json`.
+Fixed by adding a tiny causal Transformer path to `nanoim/model.py`, training it from scratch with `configs/transformer_hard.yaml`, saving `runs/transformer/hard/seed_7/best.pt`, and gating `reports/transformer_hard_scorecard.json` in the release verifier. It reaches hard-suite TAA `1.00` and delta versus transcript oracle `+0.50`. Its stream and label corruption controls are gated separately in `reports/transformer_hard_controls.json`.
 
 ## 10. Pilot-overclaim concern
 
@@ -42,4 +42,4 @@ Accepted and bounded. The pilot importer is explicitly described as scripted loc
 
 ## 11. Negative-control concern
 
-Fixed with release-gated destructive controls. On noisy seed 7, scrambling timing drops TAA by `0.5625`, mismatching critical streams drops TAA by `0.6250`, and permuting held-out labels drops TAA by `0.7494`. On the hard Transformer checkpoint, stream mismatch drops TAA by `0.6417` and label permutation drops TAA by `0.7673`. `nanoim.verify_release` fails if these drops fall below threshold.
+Fixed with release-gated destructive controls. On noisy seed 7, scrambling timing drops TAA by `0.6000`, mismatching critical streams drops TAA by `0.6813`, and permuting held-out labels drops TAA by `0.8033`. On the hard Transformer checkpoint, stream mismatch drops TAA by `0.6750` and label permutation drops TAA by `0.8462`. `nanoim.verify_release` fails if these drops fall below threshold.

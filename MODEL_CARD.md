@@ -21,9 +21,10 @@ Canonical metrics are in `reports/release_grade.json` and `reports/release_verif
 
 Headline results:
 
-- Hard GRU TAA: `0.95`, delta versus transcript oracle `+0.45`.
-- Noisy GRU TAA: `0.9625`, delta versus transcript oracle `+0.4625`.
-- Hard Transformer TAA: `0.95`, delta versus transcript oracle `+0.45`.
+- Hard GRU TAA: `1.00`, delta versus transcript oracle `+0.50`.
+- Noisy GRU TAA: `1.00`, delta versus transcript oracle `+0.50`.
+- Hard Transformer TAA: `1.00`, delta versus transcript oracle `+0.50`.
+- Unseen noisy seeds `13/99/123`: minimum TAA `0.99375`, transcript upper bound `0.50`.
 - Transcript paired separation: `0.00`.
 
 ## Safety And Loading

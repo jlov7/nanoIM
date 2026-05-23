@@ -20,6 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from nanoim.baselines import FieldLookupBaseline, RuleHarnessBaseline
+from nanoim.data.generate import generate_examples
 from nanoim.eval import MicroTurnCheckpointPredictor, build_scorecard
 from nanoim.external_review import validate_review_dir
 from nanoim.reviewer_gauntlet import build_gauntlet, render_markdown
@@ -322,6 +323,75 @@ def leave_one_family_out_report(root: Path, out: Path) -> dict[str, Any]:
                 "preserve_field_lookup_negative_control": True,
             },
             "suites": suites,
+        },
+    )
+
+
+def unseen_seed_stress_report(root: Path, out: Path, *, seeds: tuple[int, ...] = (13, 99, 123)) -> dict[str, Any]:
+    """Evaluate the trained noisy checkpoint on fresh generator seeds.
+
+    This is still synthetic-symbolic evidence, but it is a useful guard against
+    reporting only the committed seed-7 scorecards.
+    """
+
+    checkpoint = root / "runs/noisy/full/seed_7/best.pt"
+    predictor = MicroTurnCheckpointPredictor(checkpoint)
+    rows: dict[str, Any] = {}
+    for seed in seeds:
+        examples = generate_examples("noisy", seed=seed)
+        scored_examples = _test_examples(examples)
+        alias_pairs = _alias_pairs(scored_examples)
+        scorecard = build_scorecard(
+            examples=examples,
+            predictor=predictor,
+            suite=f"noisy:unseen_seed:{seed}",
+            baseline_name="microturn_tiny",
+            eval_split="test",
+        )
+        metrics = scorecard["metrics"]
+        rows[str(seed)] = {
+            "examples": len(scored_examples),
+            "pairs": len(alias_pairs),
+            "metrics": {
+                "temporal_aliasing_accuracy": metrics["temporal_aliasing_accuracy"],
+                "paired_separation_rate": metrics["paired_separation_rate"],
+                "action_accuracy": metrics["action_accuracy"],
+                "delta_vs_transcript_oracle": metrics["delta_vs_transcript_oracle"],
+            },
+            "transcript_upper_bound": scorecard["transcript_upper_bound"],
+        }
+    min_taa = min(float(row["metrics"]["temporal_aliasing_accuracy"]) for row in rows.values())
+    min_pair_sep = min(float(row["metrics"]["paired_separation_rate"]) for row in rows.values())
+    transcript_max = max(
+        float(row["transcript_upper_bound"]["temporal_aliasing_accuracy"]) for row in rows.values()
+    )
+    return _write_report(
+        out,
+        {
+            "status": "pass" if min_taa >= 0.9 and min_pair_sep >= 0.85 and transcript_max <= 0.5 else "fail",
+            "suite": "noisy",
+            "train_seed": 7,
+            "stress_seeds": seeds,
+            "method": (
+                "Generate fresh noisy symbolic traces from seeds not used for the committed noisy checkpoint, "
+                "then evaluate the seed-7 micro-turn checkpoint on the held-out test split. Transcript-only "
+                "upper bound must remain structurally capped at 0.5."
+            ),
+            "thresholds": {
+                "min_temporal_aliasing_accuracy": 0.9,
+                "min_paired_separation_rate": 0.85,
+                "max_transcript_upper_bound": 0.5,
+            },
+            "minimums": {
+                "temporal_aliasing_accuracy": min_taa,
+                "paired_separation_rate": min_pair_sep,
+                "transcript_upper_bound": transcript_max,
+            },
+            "seeds": rows,
+            "scope": (
+                "Synthetic unseen-generator-seed stress test. This strengthens the symbolic benchmark story "
+                "but does not count as natural human-event transfer."
+            ),
         },
     )
 
@@ -672,6 +742,7 @@ def independent_review_packet_report(root: Path, out: Path) -> dict[str, Any]:
         "reports/causal_counterfactual_controls.json",
         "reports/leave_one_family_out.json",
         "reports/field_oracle_scorecard.json",
+        "reports/unseen_seed_stress.json",
         "reports/hosted_ci_status.json",
         "reports/huggingface_public_validation.json",
         "reports/external_review_validation.json",
@@ -743,6 +814,7 @@ def critical_acclaim_audit(root: Path, out: Path) -> dict[str, Any]:
     bootstrap = _load_report(root / "reports/bootstrap_confidence_intervals.json")
     causal = _load_report(root / "reports/causal_counterfactual_controls.json")
     lofo = _load_report(root / "reports/leave_one_family_out.json")
+    unseen_seed = _load_report(root / "reports/unseen_seed_stress.json")
     hosted_ci = _load_report(root / "reports/hosted_ci_status.json")
     hf_public = _load_report(root / "reports/huggingface_public_validation.json")
     fresh_clone = _load_report(root / "reports/fresh_clone_reproduction.json")
@@ -851,6 +923,14 @@ def critical_acclaim_audit(root: Path, out: Path) -> dict[str, Any]:
             (root / "reports/hard_sweep.json").exists() and (root / "reports/noisy_sweep.json").exists(),
             "hard/noisy sweep reports exist.",
             "Run the sweep configs and commit the scorecards.",
+        ),
+        _criterion(
+            "empirical_strength",
+            "Unseen-generator-seed noisy stress test remains strong",
+            5,
+            unseen_seed.get("status") == "pass",
+            f"unseen_seed.status={unseen_seed.get('status')}, minimums={unseen_seed.get('minimums')}",
+            "Regenerate reports/unseen_seed_stress.json and inspect seed-specific failures.",
         ),
         _criterion(
             "empirical_strength",
@@ -1065,6 +1145,7 @@ def main() -> None:
         "bootstrap": bootstrap_confidence_intervals(root, reports / "bootstrap_confidence_intervals.json"),
         "causal": causal_counterfactual_controls(root, reports / "causal_counterfactual_controls.json"),
         "lofo": leave_one_family_out_report(root, reports / "leave_one_family_out.json"),
+        "unseen_seed": unseen_seed_stress_report(root, reports / "unseen_seed_stress.json"),
         "hosted_ci": external_status_report(root, reports / "hosted_ci_status.json"),
         "hf_public": huggingface_public_validation_report(reports / "huggingface_public_validation.json"),
         "external_review_validation": validate_review_dir(root, root / "external_review/reviews"),

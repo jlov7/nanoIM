@@ -4,7 +4,7 @@ Symbolic verdict: `symbolic-release-gate-passed`
 Symbolic score: `100.0/100.0`
 World-class verdict: `not-world-class-ready`
 World-class score: `70.0/100.0`
-World-class raw score: `73.0/100.0`
+World-class raw score: `74.29/100.0`
 Previous lenient sidecar score: `79/100.0`
 Public claim hygiene: `10/10`
 Human event protocol: `10/10`
@@ -35,7 +35,7 @@ Critical-acclaim frontier-lab scrutiny sidecar. This is the score for the user's
 | Section | Score | Misses |
 | --- | ---: | --- |
 | `benchmark_integrity` | `16.0/16.0` | none |
-| `empirical_strength` | `16.0/16.0` | none |
+| `empirical_strength` | `21.0/21.0` | none |
 | `engineering_taste` | `9.0/9.0` | none |
 | `external_validity` | `2.0/16.0` | Consented natural human-event corpus is committed, Human-event transfer scorecard clears a declared threshold |
 | `reproducibility` | `7.0/14.0` | Hosted CI is green on the published commit, Public Hugging Face dataset/model/Space URLs validate |

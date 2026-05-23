@@ -26,6 +26,7 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
 | Reviewer guide | `docs/reviewer_guide.md` |
 | Simulated reviewer gauntlet | `reports/simulated_reviewer_gauntlet.md` |
+| Unseen generator seed stress | `reports/unseen_seed_stress.json` |
 | External review protocol | `docs/external_review_protocol.md`, `reports/external_review_validation.json` |
 
 ## Headline Numbers
@@ -33,12 +34,13 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Result | Value |
 | --- | ---: |
 | Hard transcript oracle TAA | `0.50` |
-| Hard GRU TAA, seed 7 | `0.95` |
-| Hard GRU TAA, seeds 3/7/11 | `0.956 +/- 0.0079` |
-| Hard Transformer TAA, seed 7 | `0.95` |
+| Hard GRU TAA, seed 7 | `1.00` |
+| Hard GRU TAA, seeds 3/7/11 | `1.000 +/- 0.0000` |
+| Hard Transformer TAA, seed 7 | `1.00` |
 | Noisy transcript oracle TAA | `0.50` |
-| Noisy GRU TAA, seed 7 | `0.9625` |
-| Noisy GRU TAA, seeds 3/7/11 | `0.946 +/- 0.0128` |
+| Noisy GRU TAA, seed 7 | `1.000` |
+| Noisy GRU TAA, seeds 3/7/11 | `1.000 +/- 0.0000` |
+| Unseen noisy seeds 13/99/123 min TAA | `0.99375` |
 | Noisy no-timing TAA | `0.650 +/- 0.0000` |
 | Transcript paired separation | `0.00` |
 | Symbolic release judgement | `100/100`, `symbolic_release_ready=true`; `frontier_ready` is a legacy alias |
@@ -50,11 +52,11 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 
 | Control | Drop |
 | --- | ---: |
-| Timing scrambled | `0.5625` |
-| Critical stream mismatch | `0.6250` |
-| Held-out label permutation | `0.7494` |
-| Transformer critical stream mismatch | `0.6417` |
-| Transformer held-out label permutation | `0.7673` |
+| Timing scrambled | `0.6000` |
+| Critical stream mismatch | `0.6813` |
+| Held-out label permutation | `0.8033` |
+| Transformer critical stream mismatch | `0.6750` |
+| Transformer held-out label permutation | `0.8462` |
 
 These controls are release-gated. If timing or non-transcript stream information stops mattering, `python -m nanoim.verify_release` fails. The Transformer hard controls gate stream and label corruption, but not timing scrambling, because the hard suite is not the timing-sensitive suite.
 

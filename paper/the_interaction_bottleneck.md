@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Turn-based chat is a lossy interface for real-time collaboration. It collapses timing, silence, hesitation, overlap, visual context, policy boundaries, and asynchronous background events into a final transcript. nanoIM studies a narrow consequence of that collapse: temporal aliasing. Two interaction streams can produce the same transcript while requiring different model actions. A transcript-only policy cannot distinguish such a pair without leaked side information; a micro-turn policy can, if the decisive variables remain in the input. In the hard symbolic suite, transcript majority reaches `0.30` temporal-aliasing accuracy, transcript naive Bayes reaches `0.467`, the oracle transcript-only upper bound is `0.50`, and a tiny micro-turn GRU trained from scratch reaches `0.956 +/- 0.0079` over three seeds. A tiny causal Transformer trained from scratch on the same representation reaches `0.95` on the hard seed-7 split. In the counterbalanced noisy suite, the GRU reaches `0.946 +/- 0.0128`, while removing timing drops to `0.650`; destructive controls drop by `0.5625` under timing scrambling, `0.6250` under stream mismatch, and `0.7494` under label permutation. The result demonstrates a representation gap in a controlled symbolic lab.
+Turn-based chat is a lossy interface for real-time collaboration. It collapses timing, silence, hesitation, overlap, visual context, policy boundaries, and asynchronous background events into a final transcript. nanoIM studies a narrow consequence of that collapse: temporal aliasing. Two interaction streams can produce the same transcript while requiring different model actions. A transcript-only policy cannot distinguish such a pair without leaked side information; a micro-turn policy can, if the decisive variables remain in the input. In the hard symbolic suite, transcript majority reaches `0.30` temporal-aliasing accuracy, transcript naive Bayes reaches `0.467`, the oracle transcript-only upper bound is `0.50`, and a tiny micro-turn GRU trained from scratch reaches `1.000 +/- 0.0000` over three seeds. A tiny causal Transformer trained from scratch on the same representation reaches `1.000` on the hard seed-7 split. In the counterbalanced noisy suite, the GRU reaches `1.000 +/- 0.0000`, while removing timing drops to `0.650`; destructive controls drop by `0.6000` under timing scrambling, `0.6813` under stream mismatch, and `0.8033` under label permutation. The result demonstrates a representation gap in a controlled symbolic lab.
 
 ## 1. Introduction
 
@@ -167,11 +167,11 @@ Measured outcome on the deterministic hard suite, held-out `test` split:
 | Transcript naive Bayes | `0.467` | `0.00` | `0.467` | `+0.167` |
 | Transcript oracle upper bound | `0.50` | `0.00` | `0.50` | `+0.20` |
 | Rule harness | `0.75` | `0.50` | `0.75` | `+0.45` |
-| MicroTurn Tiny GRU, seed 7 | `0.95` | `0.90` | `0.95` | `+0.65` |
-| MicroTurn Tiny GRU, seeds 3/7/11 | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | `0.956 +/- 0.0079` | `+0.656 +/- 0.0079` |
-| MicroTurn Tiny Transformer, seed 7 | `0.95` | `0.90` | `0.95` | `+0.65` |
+| MicroTurn Tiny GRU, seed 7 | `1.00` | `1.00` | `1.00` | `+0.70` |
+| MicroTurn Tiny GRU, seeds 3/7/11 | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | `+0.700 +/- 0.0000` |
+| MicroTurn Tiny Transformer, seed 7 | `1.00` | `1.00` | `1.00` | `+0.70` |
 
-The key structural result is paired separation: all transcript-only policies remain at `0.00` because both members of each pair share the same transcript feature. The model does not merely beat a weak majority baseline; it exceeds the transcript-only oracle bound by about `+0.456` mean temporal-aliasing accuracy over three seeds.
+The key structural result is paired separation: all transcript-only policies remain at `0.00` because both members of each pair share the same transcript feature. The model does not merely beat a weak majority baseline; it exceeds the transcript-only oracle bound by `+0.500` mean temporal-aliasing accuracy over three seeds.
 
 The rule harness is intentionally simple and reaches `0.75`, so the hard suite no longer reduces to the hand-written rules.
 
@@ -183,10 +183,10 @@ Measured outcome on the counterbalanced noisy suite, held-out `test` split:
 | Transcript naive Bayes | `0.4625` | `0.00` | `-0.0375` |
 | Transcript oracle upper bound | `0.50` | `0.00` | `0.00` |
 | Rule harness | `0.65` | `0.30` | `+0.15` |
-| MicroTurn Tiny GRU, seed 7 | `0.9625` | `0.925` | `+0.4625` |
-| MicroTurn Tiny GRU, seeds 3/7/11 | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | `+0.446 +/- 0.0128` |
+| MicroTurn Tiny GRU, seed 7 | `1.000` | `1.000` | `+0.500` |
+| MicroTurn Tiny GRU, seeds 3/7/11 | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | `+0.500 +/- 0.0000` |
 
-The seed-7 micro-turn sequence action accuracy is `0.995`; the multi-seed mean is `0.994 +/- 0.0012`. The noisy suite adds timing-only alias pairs and counterbalanced decoy events. A release gate audits the noisy suite for alias validity, critical-turn categorical shortcut purity, and timing reliance. The worst single critical categorical value has purity `0.667`, below the release threshold; removing timing drops noisy-suite temporal-aliasing accuracy to `0.650`, which is the intended timing-sensitive failure mode.
+The seed-7 micro-turn sequence action accuracy is `0.9992`; the multi-seed mean is `0.9997 +/- 0.0004`. The noisy suite adds timing-only alias pairs and counterbalanced decoy events. A release gate audits the noisy suite for alias validity, critical-turn categorical shortcut purity, and timing reliance. The worst single critical categorical value has purity `0.667`, below the release threshold; removing timing drops noisy-suite temporal-aliasing accuracy to `0.650`, which is the intended timing-sensitive failure mode.
 
 Pilot importer evidence is deliberately scoped. `data/pilot_events.jsonl` contains 9 scripted local events with measured wall-clock timing, and `data/pilot.jsonl` maps them into 2 alias pairs. The pilot rule harness reaches TAA `1.00`; the hard-suite checkpoint reaches TAA `0.50` on those examples, which is a reminder that this first release has not solved out-of-distribution real-event generalization.
 
@@ -208,34 +208,34 @@ Measured hard-suite retraining ablations:
 
 | Variant | Temporal aliasing accuracy | Paired separation | Interpretation |
 | --- | ---: | ---: | --- |
-| Full | `0.956 +/- 0.0079` | `0.911 +/- 0.0157` | all streams |
-| Small model | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | halved capacity remains sufficient for the hard suite |
-| No audio | `0.811 +/- 0.0157` | `0.622 +/- 0.0314` | user-floor state is central |
-| No visual | `0.897 +/- 0.0039` | `0.794 +/- 0.0079` | visual cues matter for clarification cases |
-| No background | `0.853 +/- 0.0039` | `0.706 +/- 0.0079` | background/tool stream matters for weaving |
-| No policy | `0.900 +/- 0.0118` | `0.800 +/- 0.0236` | policy boundaries matter for approval/tool cases |
+| Full | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | all streams |
+| Small model | `0.983 +/- 0.0236` | `0.967 +/- 0.0471` | halved capacity remains sufficient for the hard suite |
+| No audio | `0.847 +/- 0.0039` | `0.694 +/- 0.0079` | user-floor state is central |
+| No visual | `0.942 +/- 0.0068` | `0.883 +/- 0.0136` | visual cues matter for clarification cases |
+| No background | `0.894 +/- 0.0039` | `0.789 +/- 0.0079` | background/tool stream matters for weaving |
+| No policy | `0.939 +/- 0.0079` | `0.878 +/- 0.0157` | policy boundaries matter for approval/tool cases |
 | No timing | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | hard suite mostly uses categorical state streams |
 
 Measured noisy-suite retraining ablations:
 
 | Variant | Temporal aliasing accuracy | Paired separation | Interpretation |
 | --- | ---: | ---: | --- |
-| Full | `0.946 +/- 0.0128` | `0.892 +/- 0.0257` | all streams |
+| Full | `1.000 +/- 0.0000` | `1.000 +/- 0.0000` | all streams |
 | No timing | `0.650 +/- 0.0000` | `0.300 +/- 0.0000` | timing-only alias pairs |
-| No background | `0.792 +/- 0.0666` | `0.583 +/- 0.1332` | tool/result stream |
-| No policy | `0.869 +/- 0.0270` | `0.737 +/- 0.0540` | approval boundaries |
-| No visual | `0.887 +/- 0.0222` | `0.775 +/- 0.0445` | visual cue trigger |
+| No background | `0.935 +/- 0.0078` | `0.871 +/- 0.0156` | tool/result stream |
+| No policy | `0.950 +/- 0.0000` | `0.900 +/- 0.0000` | approval boundaries |
+| No visual | `0.944 +/- 0.0051` | `0.887 +/- 0.0102` | visual cue trigger |
 
 Adversarial negative controls:
 
 | Control | Temporal aliasing accuracy | Drop from base | Interpretation |
 | --- | ---: | ---: | --- |
-| Base noisy seed-7 checkpoint | `0.9625` | n/a | intended signal intact |
-| Timing scrambled | `0.4000` | `0.5625` | temporal order broken |
-| Critical streams mismatched | `0.3375` | `0.6250` | decisive non-transcript state broken |
-| Held-out labels permuted | `0.2131` | `0.7494` | evaluator collapses under invalid labels |
+| Base noisy seed-7 checkpoint | `1.0000` | n/a | intended signal intact |
+| Timing scrambled | `0.4000` | `0.6000` | temporal order broken |
+| Critical streams mismatched | `0.3188` | `0.6813` | decisive non-transcript state broken |
+| Held-out labels permuted | `0.1967` | `0.8033` | evaluator collapses under invalid labels |
 
-Transformer hard controls gate the architecture extension separately: critical stream mismatch drops TAA by `0.6417`, and held-out label permutation drops TAA by `0.7673`. Timing scrambling is not required to harm the hard suite, because the hard suite primarily uses categorical state streams; timing sensitivity is tested by the noisy no-timing ablation and noisy timing-scramble control.
+Transformer hard controls gate the architecture extension separately: critical stream mismatch drops TAA by `0.6750`, and held-out label permutation drops TAA by `0.8462`. Timing scrambling is not required to harm the hard suite, because the hard suite primarily uses categorical state streams; timing sensitivity is tested by the noisy no-timing ablation and noisy timing-scramble control.
 
 ## 9. Qualitative Examples
 

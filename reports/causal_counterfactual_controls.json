@@ -1,136 +1,25 @@
 {
-  "generated_at": "2026-05-23T15:14:17Z",
+  "generated_at": "2026-05-23T19:07:12Z",
   "method": "Within each balanced alias pair, keep the flattened transcript fixed while swapping the critical timing and non-transcript stream fields. The expected action is the destination member's action.",
   "status": "pass",
   "suites": {
     "hard": {
       "counterfactuals": 120,
-      "failures": [
-        {
-          "destination_example_id": "hard:test:hesitation_handling:0:a",
-          "expected": "WAIT",
-          "prediction": "BACKCHANNEL",
-          "source_example_id": "hard:test:hesitation_handling:0:b"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:1:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:1:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:2:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:2:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:3:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:3:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:4:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:4:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:5:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:5:a"
-        }
-      ],
-      "flip_rate": 0.95,
-      "target_accuracy": 0.95
+      "failures": [],
+      "flip_rate": 1.0,
+      "target_accuracy": 1.0
     },
     "noisy": {
       "counterfactuals": 160,
-      "failures": [
-        {
-          "destination_example_id": "noisy:test:user_self_correction:0:b",
-          "expected": "SPEAK",
-          "prediction": "WAIT",
-          "source_example_id": "noisy:test:user_self_correction:0:a"
-        },
-        {
-          "destination_example_id": "noisy:test:backchannel_timing:0:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "noisy:test:backchannel_timing:0:a"
-        },
-        {
-          "destination_example_id": "noisy:test:backchannel_timing:2:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "noisy:test:backchannel_timing:2:a"
-        },
-        {
-          "destination_example_id": "noisy:test:backchannel_timing:5:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "noisy:test:backchannel_timing:5:a"
-        },
-        {
-          "destination_example_id": "noisy:test:backchannel_timing:6:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "noisy:test:backchannel_timing:6:a"
-        },
-        {
-          "destination_example_id": "noisy:test:clarification_timing:7:a",
-          "expected": "WAIT",
-          "prediction": "ASK_CLARIFICATION",
-          "source_example_id": "noisy:test:clarification_timing:7:b"
-        }
-      ],
-      "flip_rate": 0.9625,
-      "target_accuracy": 0.9625
+      "failures": [],
+      "flip_rate": 1.0,
+      "target_accuracy": 1.0
     },
     "transformer_hard": {
       "counterfactuals": 120,
-      "failures": [
-        {
-          "destination_example_id": "hard:test:hesitation_handling:0:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:0:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:1:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:1:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:2:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:2:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:3:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:3:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:4:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:4:a"
-        },
-        {
-          "destination_example_id": "hard:test:hesitation_handling:5:b",
-          "expected": "BACKCHANNEL",
-          "prediction": "WAIT",
-          "source_example_id": "hard:test:hesitation_handling:5:a"
-        }
-      ],
-      "flip_rate": 0.95,
-      "target_accuracy": 0.95
+      "failures": [],
+      "flip_rate": 1.0,
+      "target_accuracy": 1.0
     }
   },
   "thresholds": {

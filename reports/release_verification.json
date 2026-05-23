@@ -1,10 +1,10 @@
 {
   "adversarial_controls": {
     "architecture": "gru",
-    "base_temporal_aliasing_accuracy": 0.9625,
-    "label_permutation_taa_drop": 0.7493852459016394,
-    "stream_mismatch_taa_drop": 0.625,
-    "timing_scrambled_taa_drop": 0.5625
+    "base_temporal_aliasing_accuracy": 1.0,
+    "label_permutation_taa_drop": 0.8032786885245902,
+    "stream_mismatch_taa_drop": 0.68125,
+    "timing_scrambled_taa_drop": 0.6
   },
   "alias_contract": {
     "hard": {
@@ -17,22 +17,22 @@
     }
   },
   "hard": {
-    "delta_vs_transcript_oracle": 0.44999999999999996,
-    "missed_target_rate": 0.05952380952380952,
-    "sequence_action_accuracy": 0.9946996466431095,
-    "temporal_aliasing_accuracy": 0.95,
+    "delta_vs_transcript_oracle": 0.5,
+    "missed_target_rate": 0.0,
+    "sequence_action_accuracy": 1.0,
+    "temporal_aliasing_accuracy": 1.0,
     "transcript_oracle_temporal_aliasing_accuracy": 0.5
   },
   "hard_small_model_ablation": {
-    "delta_vs_transcript_oracle_mean": 0.44999999999999996,
-    "paired_separation_rate_mean": 0.9,
-    "temporal_aliasing_accuracy_mean": 0.95
+    "delta_vs_transcript_oracle_mean": 0.48333333333333334,
+    "paired_separation_rate_mean": 0.9666666666666667,
+    "temporal_aliasing_accuracy_mean": 0.9833333333333333
   },
   "noisy": {
-    "delta_vs_transcript_oracle": 0.4625,
-    "missed_target_rate": 0.052083333333333336,
-    "sequence_action_accuracy": 0.995,
-    "temporal_aliasing_accuracy": 0.9625,
+    "delta_vs_transcript_oracle": 0.5,
+    "missed_target_rate": 0.0,
+    "sequence_action_accuracy": 0.9991666666666666,
+    "temporal_aliasing_accuracy": 1.0,
     "transcript_oracle_temporal_aliasing_accuracy": 0.5
   },
   "noisy_shortcut_audit": {
@@ -43,9 +43,9 @@
     "value": "approval_cue"
   },
   "noisy_timing_ablation": {
-    "full_temporal_aliasing_accuracy_mean": 0.9458333333333333,
+    "full_temporal_aliasing_accuracy_mean": 1.0,
     "no_timing_temporal_aliasing_accuracy_mean": 0.65,
-    "timing_drop": 0.2958333333333333
+    "timing_drop": 0.35
   },
   "noisy_timing_shortcut_audit": {
     "count": 79,
@@ -87,16 +87,16 @@
   "status": "pass",
   "sweeps": {
     "hard": {
-      "delta_vs_transcript_oracle_mean": 0.45555555555555555,
-      "paired_separation_rate_mean": 0.9111111111111111,
-      "sequence_action_accuracy_mean": 0.9952885747938751,
-      "temporal_aliasing_accuracy_mean": 0.9555555555555555
+      "delta_vs_transcript_oracle_mean": 0.5,
+      "paired_separation_rate_mean": 1.0,
+      "sequence_action_accuracy_mean": 1.0,
+      "temporal_aliasing_accuracy_mean": 1.0
     },
     "noisy": {
-      "delta_vs_transcript_oracle_mean": 0.44583333333333336,
-      "paired_separation_rate_mean": 0.8916666666666667,
-      "sequence_action_accuracy_mean": 0.9936111111111111,
-      "temporal_aliasing_accuracy_mean": 0.9458333333333333
+      "delta_vs_transcript_oracle_mean": 0.5,
+      "paired_separation_rate_mean": 1.0,
+      "sequence_action_accuracy_mean": 0.9997222222222222,
+      "temporal_aliasing_accuracy_mean": 1.0
     }
   },
   "thresholds": {
@@ -135,17 +135,17 @@
     }
   },
   "transformer_hard": {
-    "delta_vs_transcript_oracle": 0.44999999999999996,
-    "missed_target_rate": 0.07142857142857142,
-    "sequence_action_accuracy": 0.9946996466431095,
-    "temporal_aliasing_accuracy": 0.95,
+    "delta_vs_transcript_oracle": 0.5,
+    "missed_target_rate": 0.0,
+    "sequence_action_accuracy": 1.0,
+    "temporal_aliasing_accuracy": 1.0,
     "transcript_oracle_temporal_aliasing_accuracy": 0.5
   },
   "transformer_hard_controls": {
     "architecture": "transformer",
-    "base_temporal_aliasing_accuracy": 0.95,
-    "label_permutation_taa_drop": 0.7673076923076922,
-    "stream_mismatch_taa_drop": 0.6416666666666666,
-    "timing_scrambled_taa_drop": 0.0
+    "base_temporal_aliasing_accuracy": 1.0,
+    "label_permutation_taa_drop": 0.8461538461538461,
+    "stream_mismatch_taa_drop": 0.675,
+    "timing_scrambled_taa_drop": 0.050000000000000044
   }
 }

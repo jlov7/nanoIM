@@ -144,25 +144,25 @@
     "anti_shortcut_and_negative_controls": {
       "checks": [
         {
-          "evidence": "drop=0.2958, no_timing_taa=0.6500",
+          "evidence": "drop=0.3500, no_timing_taa=0.6500",
           "label": "Removing timing hurts on the noisy suite",
           "pass": true,
           "points": 4
         },
         {
-          "evidence": "timing=0.5625, stream=0.6250, label=0.7494",
+          "evidence": "timing=0.6000, stream=0.6813, label=0.8033",
           "label": "GRU destructive controls break the intended channels",
           "pass": true,
           "points": 5
         },
         {
-          "evidence": "stream=0.6417, label=0.7673",
+          "evidence": "stream=0.6750, label=0.8462",
           "label": "Transformer controls are independently gated",
           "pass": true,
           "points": 3
         },
         {
-          "evidence": "hard_small_taa=0.9500",
+          "evidence": "hard_small_taa=0.9833",
           "label": "Ablations include streams, timing, and smaller model",
           "pass": true,
           "points": 3
@@ -181,25 +181,25 @@
     "empirical_strength": {
       "checks": [
         {
-          "evidence": "hard=0.9500, noisy=0.9625, transformer=0.9500",
+          "evidence": "hard=1.0000, noisy=1.0000, transformer=1.0000",
           "label": "Hard/noisy/Transformer TAA is high",
           "pass": true,
           "points": 6
         },
         {
-          "evidence": "hard=0.4500, noisy=0.4625, transformer=0.4500",
+          "evidence": "hard=0.5000, noisy=0.5000, transformer=0.5000",
           "label": "Delta over transcript oracle clears the +40pp frontier bar",
           "pass": true,
           "points": 5
         },
         {
-          "evidence": "hard_sweep=0.9556, noisy_sweep=0.9458",
+          "evidence": "hard_sweep=1.0000, noisy_sweep=1.0000",
           "label": "Multi-seed sweeps remain strong",
           "pass": true,
           "points": 3
         },
         {
-          "evidence": "sequence_min=0.9947, missed_max=0.0714",
+          "evidence": "sequence_min=0.9992, missed_max=0.0000",
           "label": "Per-timestep behavior is evaluated, not only final labels",
           "pass": true,
           "points": 2
@@ -218,7 +218,7 @@
     "extension_trajectory": {
       "checks": [
         {
-          "evidence": "architecture=transformer, taa=0.9500",
+          "evidence": "architecture=transformer, taa=1.0000",
           "label": "Second model family is real evidence",
           "pass": true,
           "points": 2
@@ -403,7 +403,7 @@
     "visual_and_reviewer_experience": {
       "checks": [
         {
-          "evidence": "bytes=14249",
+          "evidence": "bytes=22845",
           "label": "Timeline gallery is non-trivial",
           "pass": true,
           "points": 2
@@ -461,7 +461,7 @@
     "Actual external review or independent replication is recorded"
   ],
   "world_class_max_score": 100.0,
-  "world_class_raw_score": 73.0,
+  "world_class_raw_score": 74.29,
   "world_class_ready": false,
   "world_class_scope": "Critical-acclaim frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate. It is capped by missing external validity, public reproducibility, positive transfer/generalization, and independent scrutiny.",
   "world_class_score": 70.0,
@@ -557,6 +557,15 @@
           "section": "empirical_strength"
         },
         {
+          "evidence": "unseen_seed.status=pass, minimums={'paired_separation_rate': 0.9875, 'temporal_aliasing_accuracy': 0.99375, 'transcript_upper_bound': 0.5}",
+          "evidence_class": "repo-controllable",
+          "label": "Unseen-generator-seed noisy stress test remains strong",
+          "pass": true,
+          "points": 5,
+          "remedy": "Regenerate reports/unseen_seed_stress.json and inspect seed-specific failures.",
+          "section": "empirical_strength"
+        },
+        {
           "evidence": "lofo.result=positive_invariant_transfer_with_negative_lookup_control, min_mean_taa=1.000",
           "evidence_class": "repo-controllable",
           "label": "Whole-family holdout is positive, not merely preserved as a negative result",
@@ -566,9 +575,9 @@
           "section": "empirical_strength"
         }
       ],
-      "max_score": 16.0,
+      "max_score": 21.0,
       "misses": [],
-      "score": 16.0
+      "score": 21.0
     },
     "engineering_taste": {
       "checks": [

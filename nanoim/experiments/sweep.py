@@ -85,7 +85,7 @@ def model_dimensions(suite: str, model_variant: str) -> dict[str, int]:
     base = {
         "field_embedding_dim": 16 if suite == "noisy" else 12,
         "text_embedding_dim": 20 if suite == "noisy" else 16,
-        "hidden_size": 96 if suite == "noisy" else 64,
+        "hidden_size": 128 if suite == "noisy" else 96,
     }
     if model_variant == "base":
         return base
@@ -96,6 +96,10 @@ def model_dimensions(suite: str, model_variant: str) -> dict[str, int]:
             "hidden_size": max(32, base["hidden_size"] // 2),
         }
     raise ValueError(f"unknown model variant: {model_variant}")
+
+
+def default_epochs(suite: str) -> int:
+    return 180 if suite == "noisy" else 120
 
 
 def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -160,7 +164,8 @@ def run_sweep(
                     **dims,
                     "dropout": 0.05,
                     "max_seq_len": 128,
-                    "sequence_loss_weight": 0.35,
+                    "sequence_loss_weight": 0.10,
+                    "checkpoint_metric": "val_temporal_aliasing_accuracy",
                     "device": device,
                     "train_split": "train",
                     "val_split": "val",
@@ -223,7 +228,7 @@ def main() -> None:
         default="full;no_audio;no_visual;no_background;no_policy;no_timing",
         help="Semicolon-separated ablation specs; use 'full' for no ablation.",
     )
-    parser.add_argument("--epochs", type=int, default=45)
+    parser.add_argument("--epochs", type=int, default=0, help="Epochs per training run; 0 chooses suite default.")
     parser.add_argument("--data-seed", type=int, default=7)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--out", type=Path, default=Path("reports/hard_sweep.json"))
@@ -233,7 +238,7 @@ def main() -> None:
         seeds=parse_seeds(args.seeds),
         ablation_specs=parse_ablation_specs(args.ablations),
         out_path=args.out,
-        epochs=args.epochs,
+        epochs=args.epochs or default_epochs(args.suite),
         device=args.device,
         data_seed=args.data_seed,
     )

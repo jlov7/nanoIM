@@ -37,6 +37,7 @@ EVIDENCE_FILES = (
     "reports/bootstrap_confidence_intervals.json",
     "reports/causal_counterfactual_controls.json",
     "reports/field_oracle_scorecard.json",
+    "reports/unseen_seed_stress.json",
     "reports/critical_acclaim_audit.json",
     "reports/fresh_clone_reproduction.json",
     "reports/huggingface_public_validation.json",

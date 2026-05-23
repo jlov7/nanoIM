@@ -40,20 +40,22 @@ Expected result:
 3. `tests/test_aliasing.py`: anti-leakage assertions.
 4. `reports/timeline_gallery.html`: qualitative paired examples.
 5. `reports/release_verification.json`: machine-readable scientific gate.
-6. `reports/failure_report.md`: preserved failures and interpretation.
-7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
-8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the symbolic-release score and stricter world-class sidecar.
-9. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
-10. `docs/independent_reviewer_packet.md` and `reports/independent_review_packet.json`: replication packet for a skeptical external reviewer.
-11. `docs/simulated_reviewer_gauntlet.md` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation and prepared responses.
-12. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
-13. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
+6. `reports/unseen_seed_stress.json`: fresh noisy seeds that were not used for the committed checkpoint.
+7. `reports/failure_report.md`: preserved failures and interpretation.
+8. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
+9. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the symbolic-release score and stricter world-class sidecar.
+10. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
+11. `docs/independent_reviewer_packet.md` and `reports/independent_review_packet.json`: replication packet for a skeptical external reviewer.
+12. `docs/simulated_reviewer_gauntlet.md` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation and prepared responses.
+13. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
+14. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
 
 ## Claims That Should Survive Review
 
 - Transcript-only paired separation is `0.00`.
 - Transcript oracle upper bound is `0.50` on balanced alias pairs.
-- Micro-turn models beat transcript-only by more than `+0.40` TAA on the hard and noisy suites.
+- Micro-turn models beat transcript-only by `+0.50` TAA against the transcript oracle on the current hard, noisy, and Transformer scorecards.
+- The noisy checkpoint keeps minimum TAA `0.99375` on fresh generator seeds `13/99/123` while the transcript upper bound stays `0.50`.
 - Noisy timing ablation and timing-scramble controls show timing can be decisive in the controlled construction.
 - Pilot import is an ingestion-contract artifact, not a real audio/video benchmark.
 
