@@ -1040,35 +1040,6 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - The final run-log status now distinguishes scoped symbolic release readiness from world-class external-validation readiness.
 - Next experiment: Raise the score only with real external artifacts: collect consented natural event logs under the audited protocol, evaluate transfer on them, push and verify hosted CI, publish and validate the Hugging Face dataset/model/Space, and obtain independent review or replication.
 - Blockers: These cannot be manufactured by local code edits without corrupting the scientific claim.
-### Loop 32 - Published SHA hosted-CI evidence
-
-- Milestone: Pushed benchmark uplift commit `344e8c4` to `origin/main` and refreshed hosted-CI evidence for the published SHA.
-- Commands run:
-  - `git add -A`
-  - `git diff --cached --check`
-  - `uv run pytest`
-  - `git commit -m "feat: lift nanoIM benchmark evidence to ceiling" ...`
-  - `git push origin main`
-  - `gh run list --branch main --limit 8`
-  - `gh run view 26341502034`
-  - `gh run view 26341502044`
-  - `uv run python -m nanoim.world_class --reports-dir reports`
-- Scores:
-  - Local tests on the staged benchmark uplift: `57 passed`.
-  - Published commit: `344e8c40e38311ad06a4e553993dd5591bc1fc2d`.
-  - Hosted CI status for that commit: `fail`, conclusion `failure`.
-  - CI annotation: GitHub did not start jobs because recent account payments failed or the spending limit needs to be increased.
-  - Critical-acclaim sidecar remains capped at `70/100`, `world_class_ready=false`.
-- Failures:
-  - Hosted `ci` and `security` workflows failed before executing repository jobs due to the account billing/spending-limit blocker.
-- Fixes:
-  - Refreshed `reports/hosted_ci_status.json` and dependent world-class reports so the public tree points at the actual pushed SHA rather than older CI evidence.
-- Design changes:
-  - Treat hosted CI as an external availability gate, not as a local release failure and not as a pass.
-- Next experiment: After the GitHub billing/spending-limit blocker is cleared, rerun hosted CI for the current main SHA and regenerate the same report chain.
-- Blockers: Hosted CI green remains externally blocked; human-event corpus, public HF validation, and actual external review/replication remain external world-class gates.
-- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
-
 ## Loop 27 - Simulated hostile-review gauntlet
 
 - Milestone: Added the clever internal-preparedness layer the user asked for: a deterministic simulated hostile-review gauntlet that pessimistically exercises formal-methods, benchmark-leakage, non-straw-baseline, model-generalization, interaction-research, reproducibility, hosted-CI, Hugging Face, privacy, public-claims, employer-affiliation, hostile-lab, and external-review reviewer personas.
@@ -1283,4 +1254,45 @@ This log is the working record for the nanoIM build. Each loop records the miles
   - The world-class sidecar remains capped at `70/100` because external natural-data, hosted-CI, public-HF, and independent-review evidence is still absent.
 - Next experiment: Commit and push this benchmark-uplift evidence set, then refresh hosted-CI status for the new published SHA if account billing/spending limits allow CI to start.
 - Blockers: No in-scope local benchmark blocker remains. External world-class blockers remain: consented human-event corpus, human-event transfer scorecard, hosted CI green, public HF URL validation, and actual external review or independent replication.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 32 - Published SHA hosted-CI evidence
+
+- Milestone: Pushed benchmark uplift commit `344e8c4` and follow-up evidence commit `3667cb5` to `origin/main`, then refreshed hosted-CI evidence for the published SHAs.
+- Commands run:
+  - `git add -A`
+  - `git diff --cached --check`
+  - `uv run pytest`
+  - `git commit -m "feat: lift nanoIM benchmark evidence to ceiling" ...`
+  - `git push origin main`
+  - `gh run list --branch main --limit 8`
+  - `gh run view 26341502034`
+  - `gh run view 26341502044`
+  - `uv run python -m nanoim.world_class --reports-dir reports`
+  - `uv run python -m nanoim.verify_release --out reports/release_verification.json`
+  - `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `gh run view 26341877710`
+  - `gh run view 26341877728`
+- Scores:
+  - Final local test gate after report refresh: `57 passed`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Symbolic release judgement: `symbolic_release_ready=true`, `score=100/100`.
+  - Critical-acclaim sidecar: `world_class_ready=false`, capped `world_class_score=70/100`.
+  - Published benchmark uplift commit inspected in committed hosted-CI report: `344e8c40e38311ad06a4e553993dd5591bc1fc2d`.
+  - Evidence commit live-inspected after push: `3667cb5`; any later log-order-only commit must be treated as live CI evidence, not as a green hosted gate, until the billing blocker is cleared.
+- Failures:
+  - Hosted `ci` and `security` workflows failed before executing repository jobs due to the GitHub account billing/spending-limit blocker on both pushed commits.
+- Fixes:
+  - Refreshed `reports/hosted_ci_status.json` and dependent world-class reports so the public tree preserves the exact GitHub account-blocker evidence.
+  - Corrected run-log ordering so the newest loop is at EOF.
+- Design changes:
+  - Treat hosted CI as an external availability gate, not as a local release failure and not as a pass.
+  - Preserve the evidence-refresh pattern explicitly: a committed report can inspect an already-published SHA, while the follow-up commit must be live-checked separately.
+- Next experiment: After the GitHub billing/spending-limit blocker is cleared, rerun hosted CI for the current main SHA and regenerate the same report chain.
+- Blockers: Hosted CI green remains externally blocked; human-event corpus, public HF validation, and actual external review/replication remain external world-class gates.
 - STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED

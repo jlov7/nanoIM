@@ -38,7 +38,7 @@
     {
       "bytes": 8111,
       "path": "SHA256SUMS",
-      "sha256": "3c3fd58dfc908fb8180508466f2848782fb4337d7e7e5c02fca44274a915aa3b"
+      "sha256": "8a8a7b23dd41280b152ba07a8b7bc8b408b4b4e3ffa6445cdf139d083a8b616f"
     },
     {
       "bytes": 103410,
@@ -373,7 +373,7 @@
     {
       "bytes": 27625,
       "path": "reports/reproducibility.json",
-      "sha256": "4fc006f62445d7aa5199cfc02bc11e03d3ccbd26b817459ee09effc1a6afb852"
+      "sha256": "4dd17a6012c6667cedf0d5e83c595158baa47a2c5297c80bf62f369b350670f4"
     },
     {
       "bytes": 1015,
@@ -403,10 +403,10 @@
     {
       "bytes": 10369,
       "path": "sbom.cdx.json",
-      "sha256": "77707c327200023ef06e4acb941e1b01ae8ce54b428af86bb4b9a8645a1dd3c6"
+      "sha256": "f17cb63447dc603460a5ac040d0dad7918802f41aad781a836bd4b8977ba753b"
     }
   ],
-  "generated_at": "2026-05-23T19:45:13Z",
+  "generated_at": "2026-05-23T19:47:52Z",
   "out": "dist/release/nanoim-0.1.0",
   "version": "0.1.0"
 }
