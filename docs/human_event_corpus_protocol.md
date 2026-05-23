@@ -69,6 +69,8 @@ python -m nanoim.data.human_protocol --events data/human_events.jsonl --out repo
 
 If `data/human_events.jsonl` does not exist, the command still audits the protocol and reports `corpus_present=false`. That is the current release state and should not be described as real-world validation.
 
+The world-class audit only treats a corpus as satisfying the natural-data gate when `human_corpus_ready=true`. Synthetic template events, synthetic consent IDs, or synthetic participant IDs keep this field false even if the JSONL file is structurally valid.
+
 To create a synthetic schema template for a future review packet:
 
 ```bash

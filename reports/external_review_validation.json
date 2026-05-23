@@ -1,0 +1,28 @@
+{
+  "blockers": [
+    "No valid external review or independent replication packet is present."
+  ],
+  "generated_at": "2026-05-23T15:09:14Z",
+  "head_sha": "52823c6d10d775491bd8d27e6f54187d2d47cb34",
+  "packet_count": 0,
+  "packets": [],
+  "passing_packet_count": 0,
+  "required_schema": {
+    "passing_verdicts": [
+      "replicated",
+      "replicated_with_limits",
+      "reviewed_with_limits"
+    ],
+    "required_command_fragments": [
+      "uv sync --dev",
+      "uv run pytest",
+      "nanoim.reviewer_gauntlet",
+      "nanoim.world_class",
+      "nanoim.frontier_judge"
+    ],
+    "schema_version": "nanoim.external_review.v1"
+  },
+  "review_dir": "/Users/jasonlovell/AI/nanoIM/external_review/reviews",
+  "scope": "Validates actual external review or independent replication packets. Simulated, internal, missing, stale-commit, or command-incomplete packets fail.",
+  "status": "fail"
+}

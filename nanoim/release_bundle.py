@@ -22,6 +22,10 @@ EVIDENCE_FILES = (
     "MODEL_CARD.md",
     "CLAIM_LEDGER.md",
     "FRONTIER_REVIEW_RUBRIC.md",
+    "docs/independent_reviewer_packet.md",
+    "docs/external_review_protocol.md",
+    "docs/simulated_reviewer_gauntlet.md",
+    "docs/world_class_100_definition.md",
     "reports/release_verification.json",
     "reports/audit_release.json",
     "reports/release_grade.json",
@@ -30,6 +34,18 @@ EVIDENCE_FILES = (
     "reports/human_event_protocol_audit.json",
     "reports/huggingface_release_manifest.json",
     "reports/security_audit.json",
+    "reports/bootstrap_confidence_intervals.json",
+    "reports/causal_counterfactual_controls.json",
+    "reports/field_oracle_scorecard.json",
+    "reports/critical_acclaim_audit.json",
+    "reports/fresh_clone_reproduction.json",
+    "reports/huggingface_public_validation.json",
+    "reports/hosted_ci_status.json",
+    "reports/independent_review_packet.json",
+    "reports/external_review_validation.json",
+    "reports/leave_one_family_out.json",
+    "reports/simulated_reviewer_gauntlet.json",
+    "reports/simulated_reviewer_gauntlet.md",
     "reports/reproducibility.json",
     "reports/timeline_gallery.html",
 )
@@ -90,14 +106,18 @@ def build_sbom(root: Path) -> dict[str, object]:
 
 def _copy_existing(root: Path, out: Path, paths: tuple[str, ...]) -> list[Path]:
     copied = []
+    missing = []
     for raw_path in paths:
         src = root / raw_path
         if not src.exists():
+            missing.append(raw_path)
             continue
         dst = out / raw_path
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
         copied.append(dst)
+    if missing:
+        raise FileNotFoundError(f"release evidence missing: {', '.join(missing)}")
     return copied
 
 

@@ -41,8 +41,10 @@ The local release gate passes and the release grader reports `ready=true`, `100/
 - public release audit: `status=pass`.
 - release-security audit: `status=pass`.
 - Hugging Face bundle manifest: dataset/model/static Space package present.
-- symbolic release judgement: `frontier_ready=true`, `100/100`, no hard blockers.
-- world-class scrutiny sidecar: `world_class_ready=false`, `52/100`; missing gates include natural data, stronger controls, independent reproduction, hosted CI, public HF validation, and independent review evidence.
+- symbolic release judgement: `symbolic_release_ready=true`, `100/100`, no hard blockers; `frontier_ready` remains only a legacy JSON alias.
+- simulated reviewer gauntlet: `status=pass_with_external_limits`, `adversarial_preparedness_score=69.47/100`, `answered_or_documented_score=100/100`, explicitly not an external-review substitute.
+- world-class critical-acclaim sidecar: `world_class_ready=false`, `70.00/100`; repo-controllable scrutiny artifacts include bootstrap intervals, causal counterfactual controls, field-lookup baseline, positive invariant whole-family transfer with a preserved field-lookup negative control, fresh-clone replay, simulated hostile-review preparation, and reviewer packet. Remaining hard blockers are a `human_corpus_ready=true` consented natural corpus, human-event transfer, hosted CI, public HF validation, and actual external review or independent replication.
+- external review validation: `status=fail` until a real external reviewer or independent replicator packet passes `docs/external_review_protocol.md`.
 - external-validity sidecar: `natural_human_event_corpus_present=false`, `0/1`; natural data is not claimed in this symbolic release.
 
 ## Scope Boundary

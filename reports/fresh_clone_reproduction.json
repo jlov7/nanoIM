@@ -1,0 +1,28 @@
+{
+  "commands": [
+    {
+      "command": "git clone --quiet /Users/jasonlovell/AI/nanoIM /var/folders/xq/ctgsq65523q9_79h19b0wcyr0000gn/T/nanoim-fresh-clone-qvaog8zq/nanoIM",
+      "output_tail": "",
+      "returncode": 0
+    },
+    {
+      "command": "git checkout --quiet 52823c6d10d775491bd8d27e6f54187d2d47cb34",
+      "output_tail": "",
+      "returncode": 0
+    },
+    {
+      "command": "uv lock --check",
+      "output_tail": "Using CPython 3.12.10\nResolved 38 packages in 4ms\n",
+      "returncode": 0
+    },
+    {
+      "command": "uv run pytest",
+      "output_tail": "warning: `VIRTUAL_ENV=/Users/jasonlovell/AI/nanoIM/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nUsing CPython 3.12.10\nCreating virtual environment at: .venv\n   Building nanoim @ file:///private/var/folders/xq/ctgsq65523q9_79h19b0wcyr0000gn/T/nanoim-fresh-clone-qvaog8zq/nanoIM\n      Built nanoim @ file:///private/var/folders/xq/ctgsq65523q9_79h19b0wcyr0000gn/T/nanoim-fresh-clone-qvaog8zq/nanoIM\nInstalled 18 packages in 470ms\n============================= test session starts ==============================\nplatform darwin -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0\nrootdir: /private/var/folders/xq/ctgsq65523q9_79h19b0wcyr0000gn/T/nanoim-fresh-clone-qvaog8zq/nanoIM\nconfigfile: pyproject.toml\ntestpaths: tests\ncollected 41 items\n\ntests/test_ablations.py ...                                              [  7%]\ntests/test_aliasing.py .........                                         [ 29%]\ntests/test_audit_release.py ...                                          [ 36%]\ntests/test_eval_metrics.py ......                                        [ 51%]\ntests/test_frontier_judge.py ....                                        [ 60%]\ntests/test_hf_export.py .                                                [ 63%]\ntests/test_human_protocol.py ...                                         [ 70%]\ntests/test_pilot_controls.py ..                                          [ 75%]\ntests/test_release_bundle.py ..                                          [ 80%]\ntests/test_release_grade.py .                                            [ 82%]\ntests/test_security_audit.py .                                           [ 85%]\ntests/test_training_smoke.py ...                                         [ 92%]\ntests/test_visualizer.py ...                                             [100%]\n\n============================= 41 passed in 12.33s ==============================\n",
+      "returncode": 0
+    }
+  ],
+  "generated_at": "2026-05-23T13:46:16Z",
+  "head_sha": "52823c6d10d775491bd8d27e6f54187d2d47cb34",
+  "scope": "Fresh local clone of the repository at HEAD; validates lock freshness and pytest from outside the working tree.",
+  "status": "pass"
+}

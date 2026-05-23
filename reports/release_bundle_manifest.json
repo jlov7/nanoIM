@@ -6,9 +6,9 @@
       "sha256": "3834c0ed706dcc698b36ec795b8eec71fa6d412c8b3472cd8d84fb581e8e5e8b"
     },
     {
-      "bytes": 5056,
+      "bytes": 6240,
       "path": "CLAIM_LEDGER.md",
-      "sha256": "88417726a60247d22978054b0755f9c60d0e130dfe5c956551e1b115f0ed4a21"
+      "sha256": "5e0184dcc62c88fe2815c8703b5224fef64b43f95f86fa587e742bde4ef4ac39"
     },
     {
       "bytes": 2463,
@@ -16,9 +16,9 @@
       "sha256": "648b68434f9213087728767e629e0de2767450e05641140b2f862d7b9efe3f96"
     },
     {
-      "bytes": 4965,
+      "bytes": 6269,
       "path": "FRONTIER_REVIEW_RUBRIC.md",
-      "sha256": "6f61609c2aa4a60a7d0907ceb0333f3f793b0d66fabd889f78e5a435015023c0"
+      "sha256": "8e89184cda0f0ed6cc0decb29e41e25754e7637ec1e094b462bd077b8c2cfe8c"
     },
     {
       "bytes": 1069,
@@ -31,24 +31,44 @@
       "sha256": "13b7a156f1cb0fbf018688e92aecede25a8e4183b1fb7e1845f0d4b659e3780f"
     },
     {
-      "bytes": 24403,
+      "bytes": 25622,
       "path": "README.md",
-      "sha256": "63c2ba4b161f8f1748cc4d7feb313edf74c8159b8bf032cc905a720315b3edba"
+      "sha256": "1cd23c800685cb959422f34235a85dc23708ef7537252f0507ffe72b808c55dd"
     },
     {
-      "bytes": 5861,
+      "bytes": 7521,
       "path": "SHA256SUMS",
-      "sha256": "c0296dadb7ae0c060c7dc5a58f5201549b06a92d818b568388e59dc2dbe4ea5e"
+      "sha256": "0adfe4b7a5aec7a1e1ba0d49ae8be0a0886e3687ff2e0473b5300861279bc6df"
     },
     {
-      "bytes": 79898,
+      "bytes": 101298,
       "path": "dist/nanoim-0.1.0-py3-none-any.whl",
-      "sha256": "827e16683cb99dd663662add4ee6415acda54339f69763579dfe51c92ad81a48"
+      "sha256": "fc05e5ac1e920c79291d299b2f3d729d259225bbf46c0b5bf3ac619516979b66"
     },
     {
-      "bytes": 83130,
+      "bytes": 105423,
       "path": "dist/nanoim-0.1.0.tar.gz",
-      "sha256": "592ddf6c038e9a95fe87eeebc6a93a5d69d6ebe11bcf9aa1d083e3d9addf9069"
+      "sha256": "fcccb61fef82c2463140dd8d92bc5bf41df5c21824c68f074d3c8356d2c12f7c"
+    },
+    {
+      "bytes": 2353,
+      "path": "docs/external_review_protocol.md",
+      "sha256": "3f7ae2930eea9c3dc617aa7093020aa1f90d66219752095f39e63da041be3f25"
+    },
+    {
+      "bytes": 2486,
+      "path": "docs/independent_reviewer_packet.md",
+      "sha256": "ab41114f5fc16d992f8b2a03c25e5913bdea89117b16c119a32c1a5d19af3291"
+    },
+    {
+      "bytes": 1762,
+      "path": "docs/simulated_reviewer_gauntlet.md",
+      "sha256": "a53b3131d4aa5c276b0816a3f8d8a170415cb447f10dc5deb442be2111eec5ac"
+    },
+    {
+      "bytes": 3017,
+      "path": "docs/world_class_100_definition.md",
+      "sha256": "4d60f45d41026bc1c5a458c074b7b462ba75baa6a3e8d9ee590221e3e306042c"
     },
     {
       "bytes": 78,
@@ -236,9 +256,9 @@
       "sha256": "bd44f42bfcf44595f03937466af83dd05c9fcfec638747c4487710f6d27e2c1b"
     },
     {
-      "bytes": 3546,
+      "bytes": 3853,
       "path": "huggingface/space/release_summary.md",
-      "sha256": "017da2718edd4f721c1a0639fb9f64910f400cc17e399210b7f3e598f7885a83"
+      "sha256": "9676983ae9d9564fcd11f803ca39afef9d8374dafd82a1a2da57a2af415f80f1"
     },
     {
       "bytes": 14249,
@@ -246,29 +266,79 @@
       "sha256": "495fafd83ce8dce447afc7a41b5e4fc445bd9c00b235450d2a584921662d3965"
     },
     {
-      "bytes": 1940,
+      "bytes": 2017,
       "path": "reports/audit_release.json",
-      "sha256": "a18dd72eb6323f39e4f924e97f6037ae2453bcd627ef4b6125f961551d5ff480"
+      "sha256": "d90e99056e5d9bd9b90f9bda67f6d1e14ce2cf3fba7a331460f63bda3876afd9"
     },
     {
-      "bytes": 22373,
+      "bytes": 1255,
+      "path": "reports/bootstrap_confidence_intervals.json",
+      "sha256": "e1b79dca9268c65595d808f5491bf06b1196b8851845178bae677bb7beb1db7d"
+    },
+    {
+      "bytes": 4939,
+      "path": "reports/causal_counterfactual_controls.json",
+      "sha256": "699fab6a4d1ada6b544b19d44afb6c22a4a404c6e3dac65105dba301d8583063"
+    },
+    {
+      "bytes": 12742,
+      "path": "reports/critical_acclaim_audit.json",
+      "sha256": "8725f20669fb6c5eeeb798cd5963c55781ddbda6b4ef0818dfe5fec55603a840"
+    },
+    {
+      "bytes": 896,
+      "path": "reports/external_review_validation.json",
+      "sha256": "4b422f11db6f5439190132c53f4d4a82e415f916a720f6b275605a0d9608e911"
+    },
+    {
+      "bytes": 3244,
+      "path": "reports/field_oracle_scorecard.json",
+      "sha256": "5d652b2d084ca6079693a06aa2239b3b1f9169670e85719e995bba5d22f124a1"
+    },
+    {
+      "bytes": 2841,
+      "path": "reports/fresh_clone_reproduction.json",
+      "sha256": "376eeaa23be7afc8d71216eb98ef871912b688925f9bf5dbce614627562edb38"
+    },
+    {
+      "bytes": 28028,
       "path": "reports/frontier_judgement.json",
-      "sha256": "3630b66ea40a0dd501c9767c23bf0978a3606c4adc174439e14564e61bcac97d"
+      "sha256": "4f620df8020a2d77506f1f363edf5533aede0cf9ae27ce3bbb20e4c4096cbbf6"
     },
     {
-      "bytes": 4763,
+      "bytes": 4550,
       "path": "reports/frontier_judgement.md",
-      "sha256": "ce2138765785f070151723c60b5075a7ebde1a1c1665780b5d458689dbca6316"
+      "sha256": "baaad4e905bfa0509a4df4b0a0a7c541a7ddb52d447edad85009ee857b88ab7a"
+    },
+    {
+      "bytes": 4722,
+      "path": "reports/hosted_ci_status.json",
+      "sha256": "dc64d6c2450bc69f748243a98cd2b1be980352bae778b228818f9d099b819964"
+    },
+    {
+      "bytes": 1165,
+      "path": "reports/huggingface_public_validation.json",
+      "sha256": "91b0debddcce63f3eaaae1459505f01f5d1bbe60835bfe30156d42a7c82b47ad"
     },
     {
       "bytes": 7104,
       "path": "reports/huggingface_release_manifest.json",
-      "sha256": "733bb1a7d861724eca47a7bb05836a115fc214c9cee7cc2095214a67d85cc6d1"
+      "sha256": "18c6e8f7f247d7b3b7362fc3c48a458e0b4f6ee7a146f92af0250cfa647de494"
     },
     {
-      "bytes": 445,
+      "bytes": 602,
       "path": "reports/human_event_protocol_audit.json",
-      "sha256": "e708a9d9b45596f14aeddf04c74b545a029875fb1990f8ede77c492f52ada7c2"
+      "sha256": "4171873c1768a6784671df4c706018eb011845a0e7d63e2f913ac27de379b783"
+    },
+    {
+      "bytes": 1995,
+      "path": "reports/independent_review_packet.json",
+      "sha256": "745fbaca8d334222ca86a5f461e3afccd7f3e8207b0d70891f7d63cdd9fefdb8"
+    },
+    {
+      "bytes": 73797,
+      "path": "reports/leave_one_family_out.json",
+      "sha256": "17ca7277b1ad9b15307cdafa63ffa36a5e94f9a3872c16ce60ec76c0fafce876"
     },
     {
       "bytes": 3489,
@@ -281,14 +351,24 @@
       "sha256": "ff651c4887f3ba11717c688acfc0f74d4df4e8f89e8bac996421f8b6f9da2f70"
     },
     {
-      "bytes": 23230,
+      "bytes": 27435,
       "path": "reports/reproducibility.json",
-      "sha256": "37b5721dad0c495fc3072d2e0aab3466f965f94157126086c6e639ed1126975b"
+      "sha256": "6e675dc0bbe39e84bc3063b7206c0869bd554c45fa2fb79bac2db832c6322c3d"
     },
     {
       "bytes": 1015,
       "path": "reports/security_audit.json",
-      "sha256": "dc98793d0af4d4a861e31caae0a04e173b92b1b00298917533efeb77a050621e"
+      "sha256": "f06c5b156e692dab12e02a4a0637c1b1e5214dd001086b0edf7463f0dfa50631"
+    },
+    {
+      "bytes": 8202,
+      "path": "reports/simulated_reviewer_gauntlet.json",
+      "sha256": "6ad155aab1aea762c4c90dc8b0ca5fe66cf02efc07ff98cad47b1f42ea55b428"
+    },
+    {
+      "bytes": 3358,
+      "path": "reports/simulated_reviewer_gauntlet.md",
+      "sha256": "d7b731f16ec9d60945799111a7c7a1a3f9069baf6852d8ca57b595544d914a1b"
     },
     {
       "bytes": 14249,
@@ -298,10 +378,10 @@
     {
       "bytes": 10369,
       "path": "sbom.cdx.json",
-      "sha256": "51226107ee00accc90d7f8d5fe8352615a5578448dea2d92ccd33168d22fbb4e"
+      "sha256": "594a473a7972e50f84e4793e5d19a145b56691fc716e4e82f6ea0ad2914ca7ca"
     }
   ],
-  "generated_at": "2026-05-22T20:48:12Z",
+  "generated_at": "2026-05-23T15:12:15Z",
   "out": "dist/release/nanoim-0.1.0",
   "version": "0.1.0"
 }

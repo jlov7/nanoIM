@@ -3,55 +3,59 @@
 Symbolic verdict: `symbolic-release-gate-passed`
 Symbolic score: `100.0/100.0`
 World-class verdict: `not-world-class-ready`
-World-class score: `52/100`
-Recognition readiness: `10/10`
+World-class score: `70.0/100.0`
+World-class raw score: `73.0/100.0`
+Previous lenient sidecar score: `79/100.0`
+Public claim hygiene: `10/10`
 Human event protocol: `10/10`
 External validity sidecar: `0/1`
 Symbolic elite bar: `96`
 World-class bar: `95`
 Symbolic release ready: `true`
 World-class ready: `false`
-Recognition ready: `true`
+Public claim hygiene ready: `true`
 Human event protocol ready: `true`
 
 Harsh local symbolic-release review proxy inside nanoIM's declared temporal-aliasing scope; not a prediction of any person's reaction.
 
-Strict frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate.
+Critical-acclaim frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate. It is capped by missing external validity, public reproducibility, positive transfer/generalization, and independent scrutiny.
 
 ## True 100/100 Definition
 
-- A formal temporal-aliasing claim tied to executable balanced-pair contracts and anti-leakage tests.
-- Strong micro-turn results across model families, seeds, confidence intervals, leave-one-family-out splits, and non-straw transcript/symbolic baselines.
-- Counterfactual controls that prove the result depends on timing and stream structure rather than direct symbolic shortcuts.
-- A consented natural human-event corpus and a separate transfer scorecard, or an explicitly labeled negative result if transfer fails.
-- Fresh-clone reproduction, hosted CI green on the published commit, release bundle checksums, and public Hugging Face validation.
-- Public writing that makes the claim legible without implying unsupported frontier-model, natural audio/video, or personal-recognition guarantees.
+- Executable temporal-aliasing theorem plus anti-leakage contracts.
+- Strong effects across model families, seeds, confidence intervals, and non-straw baselines.
+- Positive transfer beyond memorized symbolic task families, not only a preserved negative result.
+- Consented natural human-event corpus with clear transfer or honest negative-result scorecard.
+- Hosted CI, fresh-clone reproduction, public HF validation, and release-bundle provenance on the same published commit.
+- Simulated hostile review is passed as preparation while explicitly not substituting for external review.
+- Actual external review or independent replication recorded without implying endorsement.
 
 ## World-Class Frontier-Lab Readiness
 
 | Section | Score | Misses |
 | --- | ---: | --- |
-| `scientific_spine` | `14/14` | none |
-| `empirical_robustness` | `12/22` | Bootstrap confidence intervals are committed, Leave-one-family-out generalization is committed |
-| `anti_shortcut_rigor` | `10/20` | Field-lookup or symbolic-oracle baseline is implemented, Valid causal counterfactual controls are implemented |
-| `external_validity` | `2/14` | Consented natural human-event corpus is committed, Human-event transfer scorecard clears a declared threshold |
-| `independent_reproducibility` | `5/18` | Hosted CI is green for a current pushed commit, Fresh-clone reproduction has been run outside the working tree, Public Hugging Face upload has been validated |
-| `reviewer_credibility` | `7/10` | Independent reviewer or replication packet exists |
-| `minimal_engineering_taste` | `2/2` | none |
+| `benchmark_integrity` | `16.0/16.0` | none |
+| `empirical_strength` | `16.0/16.0` | none |
+| `engineering_taste` | `9.0/9.0` | none |
+| `external_validity` | `2.0/16.0` | Consented natural human-event corpus is committed, Human-event transfer scorecard clears a declared threshold |
+| `reproducibility` | `7.0/14.0` | Hosted CI is green on the published commit, Public Hugging Face dataset/model/Space URLs validate |
+| `reviewer_trust` | `11.0/17.0` | Actual external review or independent replication is recorded |
+| `scientific_spine` | `12.0/12.0` | none |
 
 ## World-Class Blockers
 
-- Bootstrap confidence intervals are committed
-- Leave-one-family-out generalization is committed
-- Field-lookup or symbolic-oracle baseline is implemented
-- Valid causal counterfactual controls are implemented
 - Consented natural human-event corpus is committed
 - Human-event transfer scorecard clears a declared threshold
-- Hosted CI is green for a current pushed commit
-- Fresh-clone reproduction has been run outside the working tree
-- Public Hugging Face upload has been validated
-- Independent reviewer or replication packet exists
-- Hosted CI is account-blocked by GitHub billing or spending-limit configuration.
+- Hosted CI is green on the published commit
+- Public Hugging Face dataset/model/Space URLs validate
+- Actual external review or independent replication is recorded
+
+## World-Class Score Caps
+
+- `70`: No consented natural human-event corpus.
+- `84`: Hosted CI is not green on the published commit.
+- `86`: Public Hugging Face URLs have not been validated.
+- `88`: No actual external review or independent replication is recorded.
 
 ## Symbolic Section Scores
 
@@ -78,7 +82,7 @@ Strict frontier-lab scrutiny sidecar. This is the score for the user's aspiratio
 - Negative controls and ablations make shortcut explanations harder.
 - Public docs and HF cards explicitly distinguish controlled symbolic evidence from real audio/video competence.
 
-## Recognition Readiness
+## Public Claim Hygiene
 
 Score: `10/10`
 - no misses

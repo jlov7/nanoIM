@@ -8,6 +8,20 @@ permissions:
   contents: read
 
 jobs:
+  release-security-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Check lockfile
+        run: uv lock --check
+      - name: Install dependencies
+        run: uv sync --dev --frozen
+      - name: Run release-security audit
+        run: uv run python -m nanoim.security_audit --out reports/security_audit.json
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -85,10 +99,12 @@ jobs:
         run: uv run python -m nanoim.security_audit --out reports/security_audit.json
       - name: Audit public release artifacts
         run: uv run python -m nanoim.audit_release --out reports/audit_release.json
-      - name: Hash release artifacts
-        run: uv run python -m nanoim.repro --out reports/reproducibility.json
       - name: Grade release evidence
         run: uv run python -m nanoim.grade_release --out reports/release_grade.json
+      - name: Run world-class scrutiny sidecar
+        run: uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
+      - name: Hash release artifacts
+        run: uv run python -m nanoim.repro --out reports/reproducibility.json
       - name: Judge frontier readiness
         run: uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
       - name: Build checksummed release bundle

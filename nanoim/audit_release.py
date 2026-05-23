@@ -32,6 +32,8 @@ PUBLIC_FILES = (
     "docs/reviewer_guide.md",
     "docs/lab_review_packet.md",
     "docs/human_event_corpus_protocol.md",
+    "docs/external_review_protocol.md",
+    "docs/simulated_reviewer_gauntlet.md",
     "docs/reproduction.md",
     "docs/huggingface_release.md",
     "docs/release_engineering.md",
@@ -51,6 +53,9 @@ PUBLIC_FILES = (
     "reports/frontier_judgement.md",
     "reports/human_event_protocol_audit.json",
     "reports/huggingface_release_manifest.json",
+    "reports/simulated_reviewer_gauntlet.json",
+    "reports/simulated_reviewer_gauntlet.md",
+    "reports/external_review_validation.json",
     "reports/security_audit.json",
     "reports/timeline_gallery.html",
 )
@@ -228,11 +233,16 @@ def audit(root: Path) -> dict[str, Any]:
     )
 
     log_text = (root / "GOAL_RUN_LOG.md").read_text(encoding="utf-8")
+    final_status = log_text.rstrip().splitlines()[-1] if log_text.strip() else ""
     checks.append(
         _check(
-            log_text.rstrip().endswith("STATUS: READY FOR HUMAN RELEASE REVIEW"),
-            "run_log_ready",
-            "GOAL_RUN_LOG final status",
+            final_status
+            in {
+                "- STATUS: READY FOR HUMAN RELEASE REVIEW",
+                "- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED",
+            },
+            "run_log_final_status_scoped",
+            f"GOAL_RUN_LOG final status={final_status}",
         )
     )
 

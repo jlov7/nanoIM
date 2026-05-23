@@ -1,0 +1,54 @@
+{
+  "checks": {
+    "dataset": {
+      "card": {
+        "ok": false
+      },
+      "pattern": {
+        "ok": false
+      },
+      "url": {
+        "error": "missing URL",
+        "ok": false
+      }
+    },
+    "model": {
+      "card": {
+        "ok": false
+      },
+      "pattern": {
+        "ok": false
+      },
+      "url": {
+        "error": "missing URL",
+        "ok": false
+      }
+    },
+    "space": {
+      "card": {
+        "ok": false
+      },
+      "pattern": {
+        "ok": false
+      },
+      "url": {
+        "error": "missing URL",
+        "ok": false
+      }
+    }
+  },
+  "configured_urls": {
+    "dataset": "",
+    "model": "",
+    "space": ""
+  },
+  "generated_at": "2026-05-23T15:09:14Z",
+  "note": "This is a public Hub validation check. The local HF export is not enough for this gate; the report only passes when real public dataset/model/Space URLs are configured, reachable, match expected nanoIM repo patterns, and expose README cards with nanoIM temporal-aliasing metadata.",
+  "public_urls": {},
+  "required_environment": [
+    "NANOIM_HF_DATASET_URL",
+    "NANOIM_HF_MODEL_URL",
+    "NANOIM_HF_SPACE_URL"
+  ],
+  "status": "fail"
+}

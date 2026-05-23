@@ -25,6 +25,8 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Hugging Face release kit | `reports/huggingface_release_manifest.json`, `docs/huggingface_release.md` |
 | Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
 | Reviewer guide | `docs/reviewer_guide.md` |
+| Simulated reviewer gauntlet | `reports/simulated_reviewer_gauntlet.md` |
+| External review protocol | `docs/external_review_protocol.md`, `reports/external_review_validation.json` |
 
 ## Headline Numbers
 
@@ -39,8 +41,10 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Noisy GRU TAA, seeds 3/7/11 | `0.946 +/- 0.0128` |
 | Noisy no-timing TAA | `0.650 +/- 0.0000` |
 | Transcript paired separation | `0.00` |
-| Symbolic release judgement | `100/100`, `frontier_ready=true` |
-| World-class scrutiny sidecar | `52/100`, `world_class_ready=false` |
+| Symbolic release judgement | `100/100`, `symbolic_release_ready=true`; `frontier_ready` is a legacy alias |
+| Simulated reviewer gauntlet | `pass_with_external_limits`; resolved score `69.47/100`; answered-or-documented score `100/100`; internal preparation only |
+| World-class critical-acclaim sidecar | `70.00/100`, `world_class_ready=false` |
+| External review validation | `status=fail` until a real external packet exists |
 
 ## Negative Controls
 
@@ -62,7 +66,7 @@ These controls are release-gated. If timing or non-transcript stream information
 
 - nanoIM is a symbolic interaction-model lab, not a speech model, video model, or production assistant.
 - The symbolic release judgement score is a harsh local proxy for evidence quality inside the declared scope; it cannot guarantee that any specific researcher will be impressed.
-- The world-class scrutiny sidecar intentionally fails until the release has natural event data, stronger controls, independent reproduction, hosted CI, public Hugging Face validation, and independent review evidence.
+- The world-class critical-acclaim sidecar intentionally fails because the harsh bar treats consented natural data, human-event transfer, hosted CI, public Hugging Face validation, and actual external review as mandatory credibility gates. Repo-controllable stronger controls, positive invariant whole-family transfer, fresh-clone replay, simulated hostile-review preparation, and the reviewer packet are present, but they are not enough for a `95+/100` world-class claim.
 - Hosted CI is configured on the private repository; public confidence still requires independent reviewers rerunning the commands after publication.
 
 ## Reviewer Path
@@ -74,7 +78,8 @@ These controls are release-gated. If timing or non-transcript stream information
 5. Run `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`.
 6. Run `uv run python -m nanoim.security_audit --out reports/security_audit.json`.
 7. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
-8. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
-9. Open `reports/timeline_gallery.html`.
-10. Inspect `reports/adversarial_controls.json`.
-11. Inspect `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`.
+8. Run `uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md`.
+9. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
+10. Open `reports/timeline_gallery.html`.
+11. Inspect `reports/adversarial_controls.json`.
+12. Inspect `HOSTILE_REVIEW.md`, `AUTHOR_RESPONSE.md`, and `reports/simulated_reviewer_gauntlet.md`.

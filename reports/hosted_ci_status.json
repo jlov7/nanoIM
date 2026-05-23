@@ -1,0 +1,92 @@
+{
+  "check_runs": {
+    "available": true,
+    "output_tail": "{\"runs\":[{\"annotations_url\":\"https://api.github.com/repos/jlov7/nanoIM/check-runs/77460284441/annotations\",\"conclusion\":\"failure\",\"details_url\":\"https://github.com/jlov7/nanoIM/actions/runs/26311263772/job/77460284441\",\"id\":77460284441,\"name\":\"release-security-audit\",\"status\":\"completed\"},{\"annotations_url\":\"https://api.github.com/repos/jlov7/nanoIM/check-runs/77460284380/annotations\",\"conclusion\":\"failure\",\"details_url\":\"https://github.com/jlov7/nanoIM/actions/runs/26311263821/job/77460284380\",\"id\":77460284380,\"name\":\"test\",\"status\":\"completed\"}],\"total_count\":2}\n",
+    "returncode": 0,
+    "runs": [
+      {
+        "annotations_url": "https://api.github.com/repos/jlov7/nanoIM/check-runs/77460284441/annotations",
+        "conclusion": "failure",
+        "details_url": "https://github.com/jlov7/nanoIM/actions/runs/26311263772/job/77460284441",
+        "id": 77460284441,
+        "name": "release-security-audit",
+        "status": "completed"
+      },
+      {
+        "annotations_url": "https://api.github.com/repos/jlov7/nanoIM/check-runs/77460284380/annotations",
+        "conclusion": "failure",
+        "details_url": "https://github.com/jlov7/nanoIM/actions/runs/26311263821/job/77460284380",
+        "id": 77460284380,
+        "name": "test",
+        "status": "completed"
+      }
+    ],
+    "total_count": 2
+  },
+  "conclusion": "failure",
+  "expected_checks": [
+    "test",
+    "release-security-audit"
+  ],
+  "failed_expected_checks": [
+    {
+      "conclusion": "failure",
+      "details_url": "https://github.com/jlov7/nanoIM/actions/runs/26311263821/job/77460284380",
+      "name": "test"
+    },
+    {
+      "conclusion": "failure",
+      "details_url": "https://github.com/jlov7/nanoIM/actions/runs/26311263772/job/77460284441",
+      "name": "release-security-audit"
+    }
+  ],
+  "failure_annotations": {
+    "release-security-audit": {
+      "annotations": [
+        {
+          "annotation_level": "failure",
+          "blob_href": "https://github.com/jlov7/nanoIM/blob/52823c6d10d775491bd8d27e6f54187d2d47cb34/.github",
+          "end_column": null,
+          "end_line": 1,
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+          "path": ".github",
+          "raw_details": "",
+          "start_column": null,
+          "start_line": 1,
+          "title": ""
+        }
+      ],
+      "output_tail": "[{\"path\":\".github\",\"blob_href\":\"https://github.com/jlov7/nanoIM/blob/52823c6d10d775491bd8d27e6f54187d2d47cb34/.github\",\"start_line\":1,\"start_column\":null,\"end_line\":1,\"end_column\":null,\"annotation_level\":\"failure\",\"title\":\"\",\"message\":\"The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings\",\"raw_details\":\"\"}]",
+      "returncode": 0
+    },
+    "test": {
+      "annotations": [
+        {
+          "annotation_level": "failure",
+          "blob_href": "https://github.com/jlov7/nanoIM/blob/52823c6d10d775491bd8d27e6f54187d2d47cb34/.github",
+          "end_column": null,
+          "end_line": 1,
+          "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings",
+          "path": ".github",
+          "raw_details": "",
+          "start_column": null,
+          "start_line": 1,
+          "title": ""
+        }
+      ],
+      "output_tail": "[{\"path\":\".github\",\"blob_href\":\"https://github.com/jlov7/nanoIM/blob/52823c6d10d775491bd8d27e6f54187d2d47cb34/.github\",\"start_line\":1,\"start_column\":null,\"end_line\":1,\"end_column\":null,\"annotation_level\":\"failure\",\"title\":\"\",\"message\":\"The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings\",\"raw_details\":\"\"}]",
+      "returncode": 0
+    }
+  },
+  "generated_at": "2026-05-23T15:09:14Z",
+  "head_sha": "52823c6d10d775491bd8d27e6f54187d2d47cb34",
+  "missing_expected_checks": [],
+  "note": "This report records hosted CI state for known required checks; it cannot turn account-level billing failures into passing CI and cannot turn missing workflow runs into passing CI.",
+  "pending_expected_checks": [],
+  "status": "fail",
+  "workflow_expected_jobs_present": [
+    "test",
+    "release-security-audit"
+  ],
+  "workflow_missing_expected_jobs": []
+}

@@ -16,6 +16,8 @@ uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
+uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md
+uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 ```
@@ -30,6 +32,8 @@ Then inspect:
 - `reports/frontier_judgement.md`
 - `reports/huggingface_release_manifest.json`
 - `docs/release_engineering.md`
+- `docs/independent_reviewer_packet.md`
+- `reports/simulated_reviewer_gauntlet.md`
 - `docs/human_event_corpus_protocol.md`
 - `HOSTILE_REVIEW.md`
 - `AUTHOR_RESPONSE.md`
@@ -56,8 +60,10 @@ Then inspect:
 | Noisy timing-scramble drop | `0.5625` |
 | Noisy stream-mismatch drop | `0.6250` |
 | Noisy label-permutation drop | `0.7494` |
-| Symbolic release judgement | `100/100`, `frontier_ready=true` |
-| World-class scrutiny sidecar | `52/100`, `world_class_ready=false` |
+| Symbolic release judgement | `100/100`, `symbolic_release_ready=true`; `frontier_ready` is a legacy alias |
+| Simulated reviewer gauntlet | `pass_with_external_limits`, resolved score `69.47/100`, answered-or-documented score `100/100`, cannot satisfy external-review gate |
+| World-class critical-acclaim sidecar | `70.00/100`, `world_class_ready=false` |
+| External review validation | `status=fail`; see `docs/external_review_protocol.md` |
 | External validity sidecar | `0/1`, `natural_human_event_corpus_present=false` |
 
 ## How To Attack It

@@ -48,6 +48,17 @@ runs/*
 !reports/human_event_protocol_audit.json
 !reports/reproducibility.json
 !reports/huggingface_release_manifest.json
+!reports/bootstrap_confidence_intervals.json
+!reports/causal_counterfactual_controls.json
+!reports/field_oracle_scorecard.json
+!reports/fresh_clone_reproduction.json
+!reports/hosted_ci_status.json
+!reports/huggingface_public_validation.json
+!reports/independent_review_packet.json
+!reports/critical_acclaim_audit.json
+!reports/leave_one_family_out.json
+!reports/simulated_reviewer_gauntlet.json
+!reports/external_review_validation.json
 !reports/security_audit.json
 !reports/release_bundle_manifest.json
 !reports/example_trace.jsonl

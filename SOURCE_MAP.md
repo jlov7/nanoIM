@@ -25,6 +25,9 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Reviewer guide: `docs/reviewer_guide.md`
 - Lab review packet: `docs/lab_review_packet.md`
 - Human event corpus protocol: `docs/human_event_corpus_protocol.md`
+- External review protocol: `docs/external_review_protocol.md`
+- Simulated reviewer gauntlet protocol: `docs/simulated_reviewer_gauntlet.md`
+- World-class 100/100 definition: `docs/world_class_100_definition.md`
 - Hugging Face release guide: `docs/huggingface_release.md`
 - Release engineering guide: `docs/release_engineering.md`
 
@@ -48,6 +51,9 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Hugging Face export builder: `nanoim/hf_export.py`
 - Release bundle builder: `nanoim/release_bundle.py`
 - Symbolic release judge: `nanoim/frontier_judge.py`
+- World-class scrutiny sidecar generator: `nanoim/world_class.py`
+- External review validator: `nanoim/external_review.py`
+- Simulated reviewer gauntlet: `nanoim/reviewer_gauntlet.py`
 - Reproducibility manifest writer: `nanoim/repro.py`
 
 ## Data Suites
@@ -113,6 +119,8 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Hugging Face export manifest: `reports/huggingface_release_manifest.json`
 - Release bundle manifest: `reports/release_bundle_manifest.json`
 - Symbolic release judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
+- Critical-acclaim sidecar: `reports/critical_acclaim_audit.json`
+- World-class supporting reports: `reports/field_oracle_scorecard.json`, `reports/bootstrap_confidence_intervals.json`, `reports/causal_counterfactual_controls.json`, `reports/leave_one_family_out.json`, `reports/fresh_clone_reproduction.json`, `reports/hosted_ci_status.json` (expected hosted checks and GitHub failure annotations), `reports/huggingface_public_validation.json`, `reports/independent_review_packet.json`, `reports/external_review_validation.json`, `reports/simulated_reviewer_gauntlet.json`, `reports/simulated_reviewer_gauntlet.md`
 - Human event protocol audit: `reports/human_event_protocol_audit.json`
 - Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`
@@ -140,9 +148,12 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Pilot/control tests: `tests/test_pilot_controls.py`
 - Public-release audit test: `tests/test_audit_release.py`
 - Frontier judgement test: `tests/test_frontier_judge.py`
+- World-class sidecar test: `tests/test_world_class.py`
 - Hugging Face export test: `tests/test_hf_export.py`
 - Release bundle test: `tests/test_release_bundle.py`
 - Release-security audit test: `tests/test_security_audit.py`
+- Simulated reviewer gauntlet test: `tests/test_reviewer_gauntlet.py`
+- External review validator test: `tests/test_external_review.py`
 
 ## Hugging Face And Release Packaging
 
@@ -160,7 +171,7 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Scheduled security workflow: `.github/workflows/security.yml`
 - Tag/manual release workflow: `.github/workflows/release.yml`
 
-CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, builds the HF bundle, audits release-security and public metadata/docs, refreshes reproducibility hashes, grades the release, runs the symbolic release judgement rubric, builds the checksummed release bundle, and uploads the bundle as a CI artifact.
+CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, builds the HF bundle, audits release-security and public metadata/docs, refreshes reproducibility hashes, grades the release, runs the world-class scrutiny sidecar, runs the symbolic release judgement rubric, builds the checksummed release bundle, and uploads the bundle as a CI artifact.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction

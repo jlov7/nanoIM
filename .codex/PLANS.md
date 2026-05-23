@@ -32,6 +32,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Replace dynamic README badge services with a committed local release-badge SVG.
 - [x] Separate symbolic frontier readiness from natural human-event external validity in `nanoim.frontier_judge`.
 - [x] Add Hugging Face dataset/model/static Space templates, deterministic HF export, security audit, release bundle, Dependabot, and security/release workflows.
+- [x] Add first strict world-class sidecar evidence reports.
+- [x] Replace the still-too-generous world-class score with a harsher critical-acclaim audit that penalizes missing natural data, public replication, and positive transfer/generalization.
+- [x] Add an external-review validator, split simulated-review scoring, fail release bundles on missing evidence, and reorder CI so final hashes follow world-class sidecar generation.
+- [x] Harden hosted-CI evidence with expected job-shape checks and GitHub failure-annotation capture.
 - [ ] Push hardened release and verify hosted CI after final local gates.
 
 ## Surprises & Discoveries
@@ -105,6 +109,21 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: The artifact can report evidence quality without implying that any specific frontier researcher will be impressed.
   Alternatives considered: keeping prestige-oriented verdict strings, or removing the judgement command entirely.
 
+- Date: 2026-05-23
+  Decision: Add a stricter critical-acclaim layer instead of raising the world-class score through local polish.
+  Rationale: A true elite-lab/Karpathy-grade bar must penalize absent natural data, independent replication, public CI/HF validation, and positive transfer/generalization; a high local-only score is misleading.
+  Alternatives considered: keeping the existing `79/100` sidecar and adding prose caveats.
+
+- Date: 2026-05-23
+  Decision: Treat `frontier_ready` as a legacy alias and make the simulated gauntlet report `pass_with_external_limits`.
+  Rationale: Public machine-readable headlines must not let a reader quote internal symbolic or simulated-review success as world-class external validation.
+  Alternatives considered: keeping `frontier_ready=true` and `adversarial_preparedness_score=100/100` as headline fields with prose caveats.
+
+- Date: 2026-05-23
+  Decision: Require hosted CI to expose both `test` and `release-security-audit`, and store GitHub failure annotations in the sidecar.
+  Rationale: A failed hosted check is materially different from a job GitHub refused to start for account billing, and a public-grade report should preserve that distinction.
+  Alternatives considered: treating every hosted failure as the same blocker.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
@@ -112,8 +131,9 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - Completed in README pass: animated SVG hero, proof-spine graphic, evidence badges, stronger reviewer path, personal-work disclaimer, and audit/repro wiring for README assets.
 - Completed in hardened release pass: package metadata and build gate, pinned/frozen CI, committed local badge strip, `100/100` symbolic frontier score, and explicit `0/1` external-validity sidecar for absent natural data.
 - Completed in HF/release pass: Hub-ready dataset/model/static Space templates, deterministic HF export, release-security audit, SBOM/checksum release bundle, Dependabot, security/release workflows, CI bundle artifact upload, and scoped public judgement wording.
+- Completed in hosted-CI hardening pass: expected hosted check validation, separate `release-security-audit` CI job, GitHub failure annotation capture, and docs explaining the billing-blocker boundary.
 - Risks left: Public claims must distinguish controlled symbolic proof from real audio/video competence.
-- Follow-ups: The next scientific extension is a consented human-event corpus; the private repo and hosted CI are established.
+- Follow-ups: The next scientific extension is a consented human-event corpus; hosted CI still needs an account billing/spending-limit fix before it can turn green on GitHub.
 
 ## Verification Evidence
 

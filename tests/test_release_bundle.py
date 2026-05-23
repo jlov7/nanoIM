@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from nanoim.release_bundle import build_release_bundle, build_sbom
+from nanoim.release_bundle import EVIDENCE_FILES, build_release_bundle, build_sbom
 
 
 def test_release_bundle_writes_sbom_and_checksums(tmp_path: Path) -> None:
@@ -26,6 +26,10 @@ def test_release_bundle_writes_sbom_and_checksums(tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
+    for raw_path in EVIDENCE_FILES:
+        path = root / raw_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(f"fixture for {raw_path}\n", encoding="utf-8")
     out = tmp_path / "bundle"
     manifest_out = tmp_path / "bundle_manifest.json"
 

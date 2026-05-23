@@ -370,8 +370,9 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     and _ci_contains(root, "nanoim.hf_export")
                     and _ci_contains(root, "nanoim.release_bundle")
                     and _ci_contains(root, "nanoim.grade_release")
+                    and _ci_contains(root, "nanoim.world_class")
                     and _ci_contains(root, "nanoim.frontier_judge"),
-                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/judgement.",
+                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/world-class/judgement.",
                 ),
                 Check(
                     "Dependency footprint stays nanoGPT-like",
@@ -502,9 +503,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     score = sum(section.score for section in sections.values())
     max_score = sum(section.max_score for section in sections.values())
 
-    natural_event_corpus_present = human_protocol_audit.get("corpus_present") is True or any(
-        (root / "data").glob("human_event*.jsonl")
-    )
+    natural_event_corpus_present = human_protocol_audit.get("human_corpus_ready") is True
     external_validity = {
         "ready": natural_event_corpus_present,
         "score": 1 if natural_event_corpus_present else 0,
@@ -551,7 +550,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "not a prediction of any person's reaction."
     )
 
-    recognition_checks = [
+    public_claim_hygiene_checks = [
         Check(
             "Claim ledger ties public claims to evidence",
             2,
@@ -565,11 +564,11 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             "docs/lab_review_packet.md gives a concise route for busy reviewers.",
         ),
         Check(
-            "Recognition material keeps the scope boundary visible",
+            "Shareable material keeps the scope boundary visible",
             2,
             _has_all(lab_review_packet, ("symbolic release", "consent", "privacy"))
             and _has_all(claim_ledger, ("does not claim natural audio/video understanding",)),
-            "Public-facing recognition artifacts explicitly avoid real-world overclaims.",
+            "Public-facing materials explicitly avoid real-world overclaims.",
         ),
         Check(
             "Symbolic release judgement is shareable in human and machine form",
@@ -585,7 +584,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             "Launch draft directs readers to machine-readable evidence and non-claims.",
         ),
     ]
-    recognition = _section(recognition_checks)
+    public_claim_hygiene = _section(public_claim_hygiene_checks)
     human_protocol_checks = [
         Check(
             "Consent and withdrawal are specified",
@@ -629,11 +628,17 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     lofo = _optional_json(root / "reports/leave_one_family_out.json")
     field_oracle = _optional_json(root / "reports/field_oracle_scorecard.json")
     causal_controls = _optional_json(root / "reports/causal_counterfactual_controls.json")
+    critical_acclaim = _optional_json(root / "reports/critical_acclaim_audit.json")
     external_transfer = _optional_json(root / "reports/human_event_transfer_scorecard.json")
     independent_review = _optional_json(root / "reports/independent_review_packet.json")
+    external_review = _optional_json(root / "reports/external_review_validation.json")
     run_log = _text(root / "GOAL_RUN_LOG.md")
 
-    hosted_ci_green = bool(hosted_ci and hosted_ci.get("conclusion") == "success" and hosted_ci.get("head_sha"))
+    hosted_ci_green = bool(
+        hosted_ci
+        and hosted_ci.get("head_sha")
+        and (hosted_ci.get("status") == "pass" or hosted_ci.get("conclusion") == "success")
+    )
     fresh_clone_green = bool(fresh_clone and fresh_clone.get("status") == "pass" and fresh_clone.get("head_sha"))
     hf_public_validated = bool(hf_public and hf_public.get("status") == "pass" and hf_public.get("public_urls"))
     bootstrap_green = bool(bootstrap and bootstrap.get("status") == "pass")
@@ -642,6 +647,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     causal_controls_green = bool(causal_controls and causal_controls.get("status") == "pass")
     external_transfer_green = bool(external_transfer and external_transfer.get("status") == "pass")
     independent_review_green = bool(independent_review and independent_review.get("status") == "pass")
+    external_review_green = bool(external_review and external_review.get("status") == "pass")
 
     world_class_sections = {
         "scientific_spine": _section(
@@ -689,7 +695,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "Required artifact: reports/bootstrap_confidence_intervals.json with pass status.",
                 ),
                 Check(
-                    "Leave-one-family-out generalization is committed",
+                    "Leave-one-family-out diagnostic is committed",
                     5,
                     lofo_green,
                     "Required artifact: reports/leave_one_family_out.json with pass status.",
@@ -766,7 +772,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "Hosted CI is green for a current pushed commit",
                     5,
                     hosted_ci_green,
-                    "Required artifact: reports/hosted_ci_status.json with conclusion=success and head_sha.",
+                    "Required artifact: reports/hosted_ci_status.json with status=pass/conclusion=success and head_sha.",
                 ),
                 Check(
                     "Fresh-clone reproduction has been run outside the working tree",
@@ -799,10 +805,16 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "The judge and claim ledger distinguish evidence from recognition predictions.",
                 ),
                 Check(
-                    "Independent reviewer or replication packet exists",
+                    "Independent replication packet exists without pretending endorsement",
                     3,
                     independent_review_green,
                     "Required artifact: reports/independent_review_packet.json with pass status.",
+                ),
+                Check(
+                    "Actual external review packet is validated",
+                    3,
+                    external_review_green,
+                    "Required artifact: reports/external_review_validation.json with pass status.",
                 ),
                 Check(
                     "Visual proof gallery is inspectable",
@@ -841,21 +853,69 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         for check in section.checks
         if not check.passed
     ]
-    if "spending limit" in run_log.lower() or "billing" in run_log.lower():
+    if not hosted_ci_green and ("spending limit" in run_log.lower() or "billing" in run_log.lower()):
         world_class_blockers.append("Hosted CI is account-blocked by GitHub billing or spending-limit configuration.")
+    legacy_world_class_score = world_class_score
+    legacy_world_class_sections = {
+        name: {
+            "score": round(section.score, 2),
+            "max_score": section.max_score,
+            "misses": [check.label for check in section.checks if not check.passed],
+            "checks": [
+                {
+                    "label": check.label,
+                    "points": check.points,
+                    "pass": check.passed,
+                    "evidence": check.evidence,
+                }
+                for check in section.checks
+            ],
+        }
+        for name, section in world_class_sections.items()
+    }
+    world_class_raw_score = world_class_score
+    world_class_score_caps: list[dict[str, Any]] = []
+    if critical_acclaim:
+        world_class_raw_score = float(critical_acclaim.get("raw_score", 0.0))
+        world_class_score = float(critical_acclaim.get("capped_score", 0.0))
+        world_class_max_score = float(critical_acclaim.get("max_score", 100.0))
+        world_class_blockers = [
+            str(blocker) for blocker in critical_acclaim.get("blockers", []) if isinstance(blocker, str)
+        ]
+        true_100_definition = [
+            str(item)
+            for item in critical_acclaim.get("true_100_definition", true_100_definition)
+            if isinstance(item, str)
+        ]
+        world_class_score_caps = [
+            cap for cap in critical_acclaim.get("score_caps", []) if isinstance(cap, dict)
+        ]
+        critical_sections = critical_acclaim.get("sections", {})
+        if isinstance(critical_sections, dict):
+            legacy_world_class_sections = critical_sections
     world_class_ready = world_class_score >= WORLD_CLASS_BAR and not world_class_blockers
     world_class_verdict = "world-class-ready" if world_class_ready else "not-world-class-ready"
+    public_claim_hygiene_ready = public_claim_hygiene.score == public_claim_hygiene.max_score
 
     return {
         "frontier_ready": frontier_ready,
+        "frontier_ready_deprecated": frontier_ready,
+        "frontier_ready_deprecation_note": (
+            "Legacy alias retained for older scripts. Prefer symbolic_release_ready; this flag does not mean "
+            "natural-data, public-Hub, hosted-CI, or independent-review world-class readiness."
+        ),
         "score": round(score, 2),
         "max_score": max_score,
         "symbolic_release_ready": frontier_ready,
         "symbolic_release_score": round(score, 2),
         "symbolic_release_max_score": max_score,
-        "recognition_ready": recognition.score == recognition.max_score,
-        "recognition_score": round(recognition.score, 2),
-        "recognition_max_score": recognition.max_score,
+        "recognition_ready": public_claim_hygiene_ready,
+        "recognition_score": round(public_claim_hygiene.score, 2),
+        "recognition_max_score": public_claim_hygiene.max_score,
+        "recognition_deprecation_note": "Legacy alias for public_claim_hygiene.",
+        "public_claim_hygiene_ready": public_claim_hygiene_ready,
+        "public_claim_hygiene_score": round(public_claim_hygiene.score, 2),
+        "public_claim_hygiene_max_score": public_claim_hygiene.max_score,
         "human_event_protocol_ready": human_protocol_score.score == human_protocol_score.max_score,
         "human_event_protocol_score": round(human_protocol_score.score, 2),
         "human_event_protocol_max_score": human_protocol_score.max_score,
@@ -867,31 +927,19 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
         "world_class_ready": world_class_ready,
         "world_class_score": round(world_class_score, 2),
         "world_class_max_score": world_class_max_score,
+        "world_class_raw_score": round(world_class_raw_score, 2),
         "world_class_bar": WORLD_CLASS_BAR,
         "world_class_verdict": world_class_verdict,
         "world_class_scope": (
-            "Strict frontier-lab scrutiny sidecar. This is the score for the user's aspirational "
-            "world-class bar, not the scoped symbolic-release gate."
+            "Critical-acclaim frontier-lab scrutiny sidecar. This is the score for the user's aspirational "
+            "world-class bar, not the scoped symbolic-release gate. It is capped by missing external "
+            "validity, public reproducibility, positive transfer/generalization, and independent scrutiny."
         ),
         "world_class_blockers": world_class_blockers,
+        "world_class_score_caps": world_class_score_caps,
+        "legacy_world_class_score": round(legacy_world_class_score, 2),
         "true_100_definition": true_100_definition,
-        "world_class_sections": {
-            name: {
-                "score": round(section.score, 2),
-                "max_score": section.max_score,
-                "misses": [check.label for check in section.checks if not check.passed],
-                "checks": [
-                    {
-                        "label": check.label,
-                        "points": check.points,
-                        "pass": check.passed,
-                        "evidence": check.evidence,
-                    }
-                    for check in section.checks
-                ],
-            }
-            for name, section in world_class_sections.items()
-        },
+        "world_class_sections": legacy_world_class_sections,
         "sections": {
             name: {
                 "score": round(section.score, 2),
@@ -910,9 +958,9 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
             for name, section in sections.items()
         },
         "recognition_readiness": {
-            "score": round(recognition.score, 2),
-            "max_score": recognition.max_score,
-            "misses": [check.label for check in recognition.checks if not check.passed],
+            "score": round(public_claim_hygiene.score, 2),
+            "max_score": public_claim_hygiene.max_score,
+            "misses": [check.label for check in public_claim_hygiene.checks if not check.passed],
             "checks": [
                 {
                     "label": check.label,
@@ -920,7 +968,21 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "pass": check.passed,
                     "evidence": check.evidence,
                 }
-                for check in recognition.checks
+                for check in public_claim_hygiene.checks
+            ],
+        },
+        "public_claim_hygiene": {
+            "score": round(public_claim_hygiene.score, 2),
+            "max_score": public_claim_hygiene.max_score,
+            "misses": [check.label for check in public_claim_hygiene.checks if not check.passed],
+            "checks": [
+                {
+                    "label": check.label,
+                    "points": check.points,
+                    "pass": check.passed,
+                    "evidence": check.evidence,
+                }
+                for check in public_claim_hygiene.checks
             ],
         },
         "human_event_protocol": {
@@ -956,14 +1018,16 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         f"Symbolic score: `{result['score']}/{result['max_score']}`",
         f"World-class verdict: `{result['world_class_verdict']}`",
         f"World-class score: `{result['world_class_score']}/{result['world_class_max_score']}`",
-        f"Recognition readiness: `{result['recognition_score']}/{result['recognition_max_score']}`",
+        f"World-class raw score: `{result['world_class_raw_score']}/{result['world_class_max_score']}`",
+        f"Previous lenient sidecar score: `{result['legacy_world_class_score']}/{result['world_class_max_score']}`",
+        f"Public claim hygiene: `{result['public_claim_hygiene_score']}/{result['public_claim_hygiene_max_score']}`",
         f"Human event protocol: `{result['human_event_protocol_score']}/{result['human_event_protocol_max_score']}`",
         f"External validity sidecar: `{result['external_validity']['score']}/{result['external_validity']['max_score']}`",
         f"Symbolic elite bar: `{result['elite_bar']}`",
         f"World-class bar: `{result['world_class_bar']}`",
-        f"Symbolic release ready: `{str(result['frontier_ready']).lower()}`",
+        f"Symbolic release ready: `{str(result['symbolic_release_ready']).lower()}`",
         f"World-class ready: `{str(result['world_class_ready']).lower()}`",
-        f"Recognition ready: `{str(result['recognition_ready']).lower()}`",
+        f"Public claim hygiene ready: `{str(result['public_claim_hygiene_ready']).lower()}`",
         f"Human event protocol ready: `{str(result['human_event_protocol_ready']).lower()}`",
         "",
         result["scope"],
@@ -991,6 +1055,11 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         lines.extend(f"- {blocker}" for blocker in result["world_class_blockers"])
     else:
         lines.append("- none")
+    lines.extend(["", "## World-Class Score Caps", ""])
+    if result["world_class_score_caps"]:
+        lines.extend(f"- `{cap['cap']}`: {cap['reason']}" for cap in result["world_class_score_caps"])
+    else:
+        lines.append("- none")
     lines.extend(
         [
             "",
@@ -1010,10 +1079,10 @@ def write_markdown(result: dict[str, Any], path: Path) -> None:
         lines.append("- none")
     lines.extend(["", "## Top Strengths", ""])
     lines.extend(f"- {strength}" for strength in result["top_strengths"])
-    lines.extend(["", "## Recognition Readiness", ""])
-    recognition = result["recognition_readiness"]
-    lines.append(f"Score: `{recognition['score']}/{recognition['max_score']}`")
-    misses = recognition["misses"]
+    lines.extend(["", "## Public Claim Hygiene", ""])
+    public_claim_hygiene = result["public_claim_hygiene"]
+    lines.append(f"Score: `{public_claim_hygiene['score']}/{public_claim_hygiene['max_score']}`")
+    misses = public_claim_hygiene["misses"]
     if misses:
         lines.extend(f"- Miss: {miss}" for miss in misses)
     else:

@@ -1,0 +1,328 @@
+{
+  "bar": 95,
+  "blockers": [
+    "Consented natural human-event corpus is committed",
+    "Human-event transfer scorecard clears a declared threshold",
+    "Hosted CI is green on the published commit",
+    "Public Hugging Face dataset/model/Space URLs validate",
+    "Actual external review or independent replication is recorded"
+  ],
+  "capped_score": 70.0,
+  "generated_at": "2026-05-23T15:09:14Z",
+  "interpretation": "This is the harsh critical-acclaim bar. It intentionally scores lower than the scoped symbolic release gate because elite public reception requires external validity, public reproducibility, positive transfer/generalization evidence, and independent scrutiny.",
+  "max_score": 100,
+  "raw_score": 73.0,
+  "score_caps": [
+    {
+      "cap": 70,
+      "reason": "No consented natural human-event corpus."
+    },
+    {
+      "cap": 84,
+      "reason": "Hosted CI is not green on the published commit."
+    },
+    {
+      "cap": 86,
+      "reason": "Public Hugging Face URLs have not been validated."
+    },
+    {
+      "cap": 88,
+      "reason": "No actual external review or independent replication is recorded."
+    }
+  ],
+  "sections": {
+    "benchmark_integrity": {
+      "checks": [
+        {
+          "evidence": "release_grade.ready=True",
+          "evidence_class": "repo-controllable",
+          "label": "Transcript-only alias bound is enforced",
+          "pass": true,
+          "points": 5,
+          "remedy": "Restore release verifier and anti-leakage tests.",
+          "section": "benchmark_integrity"
+        },
+        {
+          "evidence": "field_oracle.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Strong symbolic field baseline is included",
+          "pass": true,
+          "points": 4,
+          "remedy": "Regenerate reports/field_oracle_scorecard.json.",
+          "section": "benchmark_integrity"
+        },
+        {
+          "evidence": "causal.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Causal counterfactual controls flip the decision",
+          "pass": true,
+          "points": 4,
+          "remedy": "Regenerate reports/causal_counterfactual_controls.json.",
+          "section": "benchmark_integrity"
+        },
+        {
+          "evidence": "tests/test_aliasing.py guards forbidden fields.",
+          "evidence_class": "repo-controllable",
+          "label": "Anti-leakage tests name forbidden fields",
+          "pass": true,
+          "points": 3,
+          "remedy": "Add explicit regression tests for every transcript-boundary field.",
+          "section": "benchmark_integrity"
+        }
+      ],
+      "max_score": 16.0,
+      "misses": [],
+      "score": 16.0
+    },
+    "empirical_strength": {
+      "checks": [
+        {
+          "evidence": "GRU and Transformer controlled evidence clear the declared effect bar.",
+          "evidence_class": "repo-controllable",
+          "label": "Micro-turn evidence clears +40pp across model families",
+          "pass": true,
+          "points": 5,
+          "remedy": "Retrain or report a negative result if the effect does not reproduce.",
+          "section": "empirical_strength"
+        },
+        {
+          "evidence": "bootstrap.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Bootstrap lower bounds remain above the effect threshold",
+          "pass": true,
+          "points": 4,
+          "remedy": "Regenerate bootstrap intervals over held-out alias pairs.",
+          "section": "empirical_strength"
+        },
+        {
+          "evidence": "hard/noisy sweep reports exist.",
+          "evidence_class": "repo-controllable",
+          "label": "Seed sweeps are reported",
+          "pass": true,
+          "points": 3,
+          "remedy": "Run the sweep configs and commit the scorecards.",
+          "section": "empirical_strength"
+        },
+        {
+          "evidence": "lofo.result=positive_invariant_transfer_with_negative_lookup_control, min_mean_taa=1.000",
+          "evidence_class": "repo-controllable",
+          "label": "Whole-family holdout is positive, not merely preserved as a negative result",
+          "pass": true,
+          "points": 4,
+          "remedy": "Create a held-out-family protocol that shows real transfer, or keep this as a named limitation.",
+          "section": "empirical_strength"
+        }
+      ],
+      "max_score": 16.0,
+      "misses": [],
+      "score": 16.0
+    },
+    "engineering_taste": {
+      "checks": [
+        {
+          "evidence": "pyproject and tiny model source exist.",
+          "evidence_class": "repo-controllable",
+          "label": "Implementation remains small and from-scratch",
+          "pass": true,
+          "points": 3,
+          "remedy": "Avoid framework creep and keep model code inspectable.",
+          "section": "engineering_taste"
+        },
+        {
+          "evidence": "release bundle manifest exists.",
+          "evidence_class": "repo-controllable",
+          "label": "CLI, package build, and release bundle are usable",
+          "pass": true,
+          "points": 3,
+          "remedy": "Rebuild package and release bundle.",
+          "section": "engineering_taste"
+        },
+        {
+          "evidence": "timeline gallery and reviewer guide exist.",
+          "evidence_class": "repo-controllable",
+          "label": "Visual proof and reviewer path are first-class",
+          "pass": true,
+          "points": 3,
+          "remedy": "Refresh gallery and reviewer guide.",
+          "section": "engineering_taste"
+        }
+      ],
+      "max_score": 9.0,
+      "misses": [],
+      "score": 9.0
+    },
+    "external_validity": {
+      "checks": [
+        {
+          "evidence": "/Users/jasonlovell/AI/nanoIM/data/human_events.jsonl exists=False, human_corpus_ready=False",
+          "evidence_class": "external",
+          "label": "Consented natural human-event corpus is committed",
+          "pass": false,
+          "points": 8,
+          "remedy": "Collect a small consented event-log corpus under docs/human_event_corpus_protocol.md.",
+          "section": "external_validity"
+        },
+        {
+          "evidence": "human_event_transfer.status=None",
+          "evidence_class": "external",
+          "label": "Human-event transfer scorecard clears a declared threshold",
+          "pass": false,
+          "points": 6,
+          "remedy": "Evaluate symbolic-trained and retrained models on consented human-event traces.",
+          "section": "external_validity"
+        },
+        {
+          "evidence": "human_protocol.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Human-event protocol passes before collection",
+          "pass": true,
+          "points": 2,
+          "remedy": "Fix protocol schema, consent, or redaction audit failures.",
+          "section": "external_validity"
+        }
+      ],
+      "max_score": 16.0,
+      "misses": [
+        "Consented natural human-event corpus is committed",
+        "Human-event transfer scorecard clears a declared threshold"
+      ],
+      "score": 2.0
+    },
+    "reproducibility": {
+      "checks": [
+        {
+          "evidence": "release_grade.score=100",
+          "evidence_class": "repo-controllable",
+          "label": "Local tests, audit, and release grade are green",
+          "pass": true,
+          "points": 4,
+          "remedy": "Run pytest, audit_release, security_audit, and grade_release.",
+          "section": "reproducibility"
+        },
+        {
+          "evidence": "fresh_clone.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Fresh-clone replay passes outside the working tree",
+          "pass": true,
+          "points": 3,
+          "remedy": "Run python -m nanoim.world_class --fresh-clone after committing the evidence.",
+          "section": "reproducibility"
+        },
+        {
+          "evidence": "hosted_ci.status=fail, conclusion=failure",
+          "evidence_class": "external",
+          "label": "Hosted CI is green on the published commit",
+          "pass": false,
+          "points": 4,
+          "remedy": "Fix GitHub account/workflow state and rerun hosted CI.",
+          "section": "reproducibility"
+        },
+        {
+          "evidence": "hf_public.status=fail, public_urls=False",
+          "evidence_class": "external",
+          "label": "Public Hugging Face dataset/model/Space URLs validate",
+          "pass": false,
+          "points": 3,
+          "remedy": "Publish the HF bundle and set NANOIM_HF_*_URL before rerunning validation.",
+          "section": "reproducibility"
+        }
+      ],
+      "max_score": 14.0,
+      "misses": [
+        "Hosted CI is green on the published commit",
+        "Public Hugging Face dataset/model/Space URLs validate"
+      ],
+      "score": 7.0
+    },
+    "reviewer_trust": {
+      "checks": [
+        {
+          "evidence": "hostile review and author response exist.",
+          "evidence_class": "repo-controllable",
+          "label": "Hostile review and author response are substantive",
+          "pass": true,
+          "points": 3,
+          "remedy": "Update review documents with the new sidecar limitations.",
+          "section": "reviewer_trust"
+        },
+        {
+          "evidence": "independent_packet.status=pass",
+          "evidence_class": "repo-controllable",
+          "label": "Replication packet exists without pretending endorsement",
+          "pass": true,
+          "points": 3,
+          "remedy": "Regenerate independent_review_packet.json and keep endorsement language out.",
+          "section": "reviewer_trust"
+        },
+        {
+          "evidence": "simulated_gauntlet.status=pass_with_external_limits, score=69.47, cannot_satisfy_external_review=True",
+          "evidence_class": "repo-controllable",
+          "label": "Simulated hostile reviewer gauntlet is complete and non-substitutive",
+          "pass": true,
+          "points": 5,
+          "remedy": "Run nanoim.reviewer_gauntlet and keep the external-review boundary explicit.",
+          "section": "reviewer_trust"
+        },
+        {
+          "evidence": "external_review.status=fail",
+          "evidence_class": "external",
+          "label": "Actual external review or independent replication is recorded",
+          "pass": false,
+          "points": 6,
+          "remedy": "Obtain and commit an external review/replication packet with reviewer identity and commands.",
+          "section": "reviewer_trust"
+        }
+      ],
+      "max_score": 17.0,
+      "misses": [
+        "Actual external review or independent replication is recorded"
+      ],
+      "score": 11.0
+    },
+    "scientific_spine": {
+      "checks": [
+        {
+          "evidence": "Formal note and release verifier exist.",
+          "evidence_class": "repo-controllable",
+          "label": "Formal temporal-aliasing theorem is executable",
+          "pass": true,
+          "points": 5,
+          "remedy": "Keep theorem, verifier, and alias contracts synchronized.",
+          "section": "scientific_spine"
+        },
+        {
+          "evidence": "Related work map exists.",
+          "evidence_class": "repo-controllable",
+          "label": "Contribution is positioned against adjacent work",
+          "pass": true,
+          "points": 4,
+          "remedy": "Add cited comparisons to stronger real-time interaction and full-duplex benchmarks.",
+          "section": "scientific_spine"
+        },
+        {
+          "evidence": "Claim ledger states non-claims.",
+          "evidence_class": "repo-controllable",
+          "label": "Claims are falsifiable and non-prestige-seeking",
+          "pass": true,
+          "points": 3,
+          "remedy": "Keep public copy tied to evidence, not predicted acclaim.",
+          "section": "scientific_spine"
+        }
+      ],
+      "max_score": 12.0,
+      "misses": [],
+      "score": 12.0
+    }
+  },
+  "status": "fail",
+  "true_100_definition": [
+    "Executable temporal-aliasing theorem plus anti-leakage contracts.",
+    "Strong effects across model families, seeds, confidence intervals, and non-straw baselines.",
+    "Positive transfer beyond memorized symbolic task families, not only a preserved negative result.",
+    "Consented natural human-event corpus with clear transfer or honest negative-result scorecard.",
+    "Hosted CI, fresh-clone reproduction, public HF validation, and release-bundle provenance on the same published commit.",
+    "Simulated hostile review is passed as preparation while explicitly not substituting for external review.",
+    "Actual external review or independent replication recorded without implying endorsement."
+  ],
+  "verdict": "not-critical-acclaim-ready"
+}

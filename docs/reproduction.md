@@ -60,8 +60,10 @@ uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_a
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
-uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md
+uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
+uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
@@ -74,7 +76,9 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 - `reports/huggingface_release_manifest.json`: manifest for the local Hugging Face dataset/model/static Space export.
 - `reports/release_bundle_manifest.json`: manifest for the checksummed package/evidence bundle.
 - `reports/release_grade.json`: 100-point release-readiness score.
+- `reports/simulated_reviewer_gauntlet.json` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation; internal preparation only.
 - `reports/frontier_judgement.json` and `reports/frontier_judgement.md`: harsher symbolic-release proxy score.
+- `reports/external_review_validation.json`: failing external-review gate until a real outside review packet exists.
 - `reports/reproducibility.json`: SHA-256 hashes for canonical artifacts.
 - `reports/timeline.html`: self-contained qualitative proof gallery.
 - `reports/failure_report.md`: preserved model failures and interpretation.

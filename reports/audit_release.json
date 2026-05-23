@@ -66,8 +66,8 @@
       "pass": true
     },
     {
-      "detail": "GOAL_RUN_LOG final status",
-      "name": "run_log_ready",
+      "detail": "GOAL_RUN_LOG final status=- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED",
+      "name": "run_log_final_status_scoped",
       "pass": true
     }
   ],

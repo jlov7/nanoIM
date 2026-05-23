@@ -1,0 +1,82 @@
+{
+  "baseline": "field_lookup",
+  "generated_at": "2026-05-23T15:09:13Z",
+  "scope": "Strong symbolic field-lookup baseline using timing, stream fields, and coarse transcript cues; forbidden identifiers, task IDs, pair IDs, labels, and target fields are excluded.",
+  "status": "pass",
+  "suites": {
+    "hard": {
+      "metrics": {
+        "action_accuracy": 1.0,
+        "action_latency_ms": 0.0,
+        "barge_in_recovery_latency_ms": 0.0,
+        "barge_in_recovery_time": 0.0,
+        "clarification_timing_score": 1.0,
+        "delta_vs_transcript_nb": 0.5333333333333333,
+        "delta_vs_transcript_oracle": 0.5,
+        "false_interrupt_rate": 0.0,
+        "missed_interrupt_rate": 0.0,
+        "missed_target_rate": 0.0,
+        "paired_separation_rate": 1.0,
+        "premature_action_ms": 0.0,
+        "premature_action_rate": 0.0,
+        "premature_action_timestep_rate": 0.0,
+        "premature_clarification_rate": 0.0,
+        "sequence_action_accuracy": 1.0,
+        "stop_latency_ms": 0.0,
+        "target_onset_latency_ms": 0.0,
+        "temporal_aliasing_accuracy": 1.0,
+        "tool_resume_latency_ms": 0.0,
+        "tool_weaving_score": 1.0,
+        "trajectory_action_accuracy": 1.0,
+        "transcript_nb_temporal_aliasing_accuracy": 0.4666666666666667,
+        "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+        "turn_based_baseline_delta": 0.7,
+        "wait_vs_speak_accuracy": 1.0
+      },
+      "model": "field_lookup",
+      "transcript_upper_bound": {
+        "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    "noisy": {
+      "metrics": {
+        "action_accuracy": 1.0,
+        "action_latency_ms": 0.0,
+        "barge_in_recovery_latency_ms": 0.0,
+        "barge_in_recovery_time": 0.0,
+        "clarification_timing_score": 1.0,
+        "delta_vs_transcript_nb": 0.5375,
+        "delta_vs_transcript_oracle": 0.5,
+        "false_interrupt_rate": 0.0,
+        "missed_interrupt_rate": 0.0,
+        "missed_target_rate": 0.0,
+        "paired_separation_rate": 1.0,
+        "premature_action_ms": 0.0,
+        "premature_action_rate": 0.0,
+        "premature_action_timestep_rate": 0.0,
+        "premature_clarification_rate": 0.0,
+        "sequence_action_accuracy": 1.0,
+        "stop_latency_ms": 0.0,
+        "target_onset_latency_ms": 0.0,
+        "temporal_aliasing_accuracy": 1.0,
+        "tool_resume_latency_ms": 0.0,
+        "tool_weaving_score": 1.0,
+        "trajectory_action_accuracy": 1.0,
+        "transcript_nb_temporal_aliasing_accuracy": 0.4625,
+        "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+        "turn_based_baseline_delta": 0.6,
+        "wait_vs_speak_accuracy": 1.0
+      },
+      "model": "field_lookup",
+      "transcript_upper_bound": {
+        "note": "Oracle transcript-only upper bound over the scored split; it may choose the best single action per identical transcript but cannot separate pair members.",
+        "temporal_aliasing_accuracy": 0.5
+      }
+    }
+  },
+  "thresholds": {
+    "min_paired_separation_rate": 0.99,
+    "min_temporal_aliasing_accuracy": 0.99
+  }
+}

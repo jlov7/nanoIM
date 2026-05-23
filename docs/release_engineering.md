@@ -11,8 +11,10 @@ uv build
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
-uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md
+uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
+uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
@@ -27,7 +29,9 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 
 ## CI Gates
 
-`.github/workflows/ci.yml` runs the full research path, then builds the Hugging Face bundle, runs `nanoim.security_audit`, refreshes the release audit, hashes canonical evidence, grades the release, runs the symbolic-release judgement, builds the checksummed release bundle, and uploads it as a workflow artifact.
+`.github/workflows/ci.yml` runs the full research path, then builds the Hugging Face bundle, runs `nanoim.security_audit`, refreshes the release audit, grades the release, runs the world-class scrutiny sidecar with fresh-clone replay, hashes canonical evidence after sidecar generation, runs the symbolic-release judgement, builds the checksummed release bundle, and uploads it as a workflow artifact.
+
+The workflow also declares a separate `release-security-audit` job. `reports/hosted_ci_status.json` checks for both `test` and `release-security-audit`, verifies the workflow shape locally, and records GitHub check annotations for failed jobs. If GitHub refuses to start jobs because of account billing or spending limits, that external blocker is preserved in the report instead of being converted into a passing gate.
 
 `.github/workflows/security.yml` is a shorter scheduled gate for lockfile drift, frozen installation, package build, and local release-security checks.
 

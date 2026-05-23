@@ -1,0 +1,182 @@
+{
+  "adversarial_preparedness_score": 69.47,
+  "answered_or_documented_score": 100.0,
+  "bar": 95,
+  "cannot_satisfy_external_review": true,
+  "external_limit_count": 4,
+  "external_limit_points": 29.0,
+  "generated_at": "2026-05-23T15:09:14Z",
+  "scenario_count": 13,
+  "scenarios": [
+    {
+      "attack": "A transcript-only impossibility claim needs a precise flattening map and a balanced-pair argument.",
+      "evidence": "paper/temporal_aliasing.md and paper/the_interaction_bottleneck.md contain the formal note and paper structure.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "formal-methods reviewer",
+      "points": 8,
+      "prepared_response": "Point reviewers to the executable balanced-pair contract and the formal toy argument.",
+      "scenario": "The theorem is hand-wavy.",
+      "severity": "critical",
+      "status": "answered"
+    },
+    {
+      "attack": "If task IDs, pair IDs, timestamps, labels, or event names enter transcript features, the claim collapses.",
+      "evidence": "release_verification reports zero transcript paired separation; tests name forbidden fields.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "benchmark-leakage reviewer",
+      "points": 10,
+      "prepared_response": "Run tests/test_aliasing.py and inspect transcript feature construction.",
+      "scenario": "The transcript baseline may be leaking timing or labels.",
+      "severity": "critical",
+      "status": "answered"
+    },
+    {
+      "attack": "A majority baseline alone would be unconvincing.",
+      "evidence": "Transcript majority, naive Bayes, transcript oracle, rule harness, and symbolic field lookup are reported.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "non-straw-baseline reviewer",
+      "points": 7,
+      "prepared_response": "Separate the transcript structural ceiling from stronger non-transcript symbolic baselines.",
+      "scenario": "The transcript baseline is too weak.",
+      "severity": "high",
+      "status": "answered"
+    },
+    {
+      "attack": "High score on a symbolic generator can still be memorization.",
+      "evidence": "Bootstrap CIs, causal counterfactuals, and leave-one-family-out invariant controls pass.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "model-generalization reviewer",
+      "points": 8,
+      "prepared_response": "Treat symbolic transfer as a control, not as natural human-event generalization.",
+      "scenario": "The learned model may only memorize templates.",
+      "severity": "high",
+      "status": "answered"
+    },
+    {
+      "attack": "Without consented natural event logs, the result may be a clean toy problem only.",
+      "evidence": "Human-event protocol passes while explicitly reporting no natural corpus.",
+      "external_limit": true,
+      "pass": true,
+      "persona": "interaction-research reviewer",
+      "points": 8,
+      "prepared_response": "Concede the limitation; the gauntlet prepares the objection but does not solve it.",
+      "scenario": "Synthetic symbolic traces may not reflect real interaction.",
+      "severity": "critical",
+      "status": "documented_external_limit"
+    },
+    {
+      "attack": "A credible release needs package build, tests, hashes, and a reviewer path.",
+      "evidence": "release_grade is ready, frontier symbolic gate passes, reproducibility manifest exists.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "reproducibility reviewer",
+      "points": 7,
+      "prepared_response": "Give reviewers the ten-minute command path plus machine-readable manifests.",
+      "scenario": "The repo may be a local-only demo.",
+      "severity": "high",
+      "status": "answered"
+    },
+    {
+      "attack": "Hosted CI must be green on the published commit for public confidence.",
+      "evidence": "hosted_ci.status=fail; world-class blockers keep hosted CI visible.",
+      "external_limit": true,
+      "pass": true,
+      "persona": "hosted-ci reviewer",
+      "points": 6,
+      "prepared_response": "Do not claim this gate until the published commit has green hosted CI.",
+      "scenario": "Local tests are not enough.",
+      "severity": "high",
+      "status": "documented_external_limit"
+    },
+    {
+      "attack": "A local bundle is not the same as validated public Hub URLs.",
+      "evidence": "Local HF bundle exists; public URL validation remains a blocker.",
+      "external_limit": true,
+      "pass": true,
+      "persona": "hugging-face reviewer",
+      "points": 5,
+      "prepared_response": "Publish and validate real dataset/model/Space URLs before claiming this gate.",
+      "scenario": "The Hugging Face path may be hand-wavy.",
+      "severity": "medium",
+      "status": "documented_external_limit"
+    },
+    {
+      "attack": "Interaction traces can expose voice, identity, behavior, and private context.",
+      "evidence": "docs/human_event_corpus_protocol.md and human_event_protocol_audit.json define the privacy gate.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "privacy reviewer",
+      "points": 7,
+      "prepared_response": "Keep natural data out until consent, redaction, and retention checks pass.",
+      "scenario": "Future human-event data may leak personal information.",
+      "severity": "critical",
+      "status": "answered"
+    },
+    {
+      "attack": "Prestige-oriented claims without external evidence would damage credibility.",
+      "evidence": "frontier_judgement keeps world_class_ready=false and claim ledger lists non-claims.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "public-claims reviewer",
+      "points": 8,
+      "prepared_response": "Lead with evidence, not predicted acclaim; preserve the 70/100 external-validation cap.",
+      "scenario": "The launch copy may overclaim frontier status.",
+      "severity": "critical",
+      "status": "answered"
+    },
+    {
+      "attack": "A public artifact should not imply employer/client affiliation.",
+      "evidence": "README includes a personal-work disclaimer.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "employer-affiliation reviewer",
+      "points": 4,
+      "prepared_response": "Keep personal independent R&D wording in all public surfaces.",
+      "scenario": "The README may imply employer endorsement.",
+      "severity": "medium",
+      "status": "answered"
+    },
+    {
+      "attack": "A serious lab reviewer will ask the hardest questions first.",
+      "evidence": "HOSTILE_REVIEW, AUTHOR_RESPONSE, reviewer guide, and rubric preserve hostile framing.",
+      "external_limit": false,
+      "pass": true,
+      "persona": "hostile-lab reviewer",
+      "points": 7,
+      "prepared_response": "Use the hostile review as the public map of known attacks and responses.",
+      "scenario": "The authors have not steelmanned the strongest objections.",
+      "severity": "high",
+      "status": "answered"
+    },
+    {
+      "attack": "Simulated humans cannot replace real external replication or endorsement.",
+      "evidence": "No external_review_validation.json pass is present; the world-class blocker remains active.",
+      "external_limit": true,
+      "pass": true,
+      "persona": "external-review reviewer",
+      "points": 10,
+      "prepared_response": "State plainly that this gauntlet is internal preparation only.",
+      "scenario": "A simulated gauntlet is not independent review.",
+      "severity": "critical",
+      "status": "documented_external_limit"
+    }
+  ],
+  "scope": "Deterministic internal simulation of hostile reviewer personas. It improves preparedness, but it is not independent external review, not human-subject validation, and not public Hub validation.",
+  "status": "pass_with_external_limits",
+  "summary": {
+    "answered_or_documented": 13,
+    "documented_external_limits": [
+      "Synthetic symbolic traces may not reflect real interaction.",
+      "Local tests are not enough.",
+      "The Hugging Face path may be hand-wavy.",
+      "A simulated gauntlet is not independent review."
+    ],
+    "unanswered": []
+  },
+  "unanswered_count": 0,
+  "world_class_ready_substitute": false
+}

@@ -12,6 +12,8 @@ uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
+uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md
+uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
 uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
@@ -26,8 +28,10 @@ Expected result:
 - release-security audit reports `status=pass`;
 - release audit reports `status=pass`;
 - release grader reports `ready=true`.
-- symbolic release judgement reports `frontier_ready=true` at or above the elite bar.
-- world-class scrutiny sidecar reports `world_class_ready=false`; this is expected until external-validation artifacts exist.
+- symbolic release judgement reports `symbolic_release_ready=true` at or above the elite bar. The JSON key `frontier_ready` is a legacy alias, not a world-class claim.
+- simulated reviewer gauntlet reports `status=pass_with_external_limits`, `answered_or_documented_score=100/100`, and a lower resolved score because outside-evidence scenarios remain unsatisfied.
+- world-class critical-acclaim sidecar reports `world_class_ready=false` (`70.00/100` in the committed packet); this is expected until `human_corpus_ready=true` consented natural data, human-event transfer, hosted CI, public HF validation, and actual external review exist.
+- external review validation reports `status=fail` until a real reviewer or independent replicator packet passes `docs/external_review_protocol.md`.
 
 ## What To Inspect First
 
@@ -40,8 +44,10 @@ Expected result:
 7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md`: strongest objections and responses.
 8. `FRONTIER_REVIEW_RUBRIC.md` and `reports/frontier_judgement.md`: the symbolic-release score and stricter world-class sidecar.
 9. `CLAIM_LEDGER.md` and `docs/lab_review_packet.md`: quotable claims, exact evidence, and a short path for busy lab reviewers.
-10. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
-11. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
+10. `docs/independent_reviewer_packet.md` and `reports/independent_review_packet.json`: replication packet for a skeptical external reviewer.
+11. `docs/simulated_reviewer_gauntlet.md` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation and prepared responses.
+12. `docs/huggingface_release.md` and `docs/release_engineering.md`: the Hub and release-bundle path.
+13. `docs/human_event_corpus_protocol.md` and `reports/human_event_protocol_audit.json`: the safe path from symbolic evidence to future consented event logs.
 
 ## Claims That Should Survive Review
 

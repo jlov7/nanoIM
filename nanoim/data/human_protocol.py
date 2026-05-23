@@ -111,21 +111,36 @@ def audit_protocol(root: Path, events_path: Path | None = None) -> dict[str, Any
     corpus_present = bool(events_path and events_path.exists())
     event_failures: list[str] = []
     event_count = 0
+    synthetic_events = 0
     if corpus_present and events_path:
         events = read_events(events_path)
         event_count = len(events)
         event_failures = validate_events(events)
+        synthetic_events = sum(
+            1
+            for event in events
+            if event.get("redaction_status") == "synthetic"
+            or str(event.get("session_id", "")).startswith("synthetic")
+            or str(event.get("participant_hash", "")).startswith("synthetic")
+            or str(event.get("consent_id", "")).startswith("synthetic")
+        )
 
     failures = [name for name, passed in doc_checks.items() if not passed] + event_failures
+    human_corpus_ready = corpus_present and not event_failures and event_count > 0 and synthetic_events == 0
     return {
         "status": "pass" if not failures else "fail",
         "corpus_present": corpus_present,
         "event_count": event_count,
+        "human_corpus_ready": human_corpus_ready,
+        "synthetic_event_count": synthetic_events,
         "schema_version": SCHEMA_VERSION,
         "checks": doc_checks,
         "event_failures": event_failures,
         "failures": failures,
-        "scope_note": "This is a protocol audit. Passing without a corpus does not constitute real-world validation.",
+        "scope_note": (
+            "This is a protocol audit. Passing without a human_corpus_ready=true corpus does not constitute "
+            "real-world validation; synthetic templates cannot satisfy the natural human-event corpus gate."
+        ),
     }
 
 

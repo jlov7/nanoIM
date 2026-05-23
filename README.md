@@ -149,6 +149,7 @@ If you are reviewing the claim skeptically, read these in order:
 5. `reports/timeline_gallery.html` for side-by-side same-transcript/different-timing examples.
 6. `reports/failure_report.md` for known failures and interpretation.
 7. `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md` for the strongest objections and current answers.
+8. `reports/simulated_reviewer_gauntlet.md` for deterministic hostile-review simulation and prepared responses.
 
 ## Task Families
 
@@ -339,15 +340,19 @@ The current committed release artifacts report:
 | Release-security audit | `reports/security_audit.json` | `status=pass` |
 | Hugging Face bundle | `reports/huggingface_release_manifest.json` | dataset/model/static Space package |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
-| Symbolic release judgement | `reports/frontier_judgement.json` | `frontier_ready=true`, `100/100` |
-| World-class scrutiny sidecar | `reports/frontier_judgement.json` | `world_class_ready=false`, `52/100` |
-| Recognition readiness | `reports/frontier_judgement.json` | `recognition_ready=true`, `10/10` |
+| Symbolic release judgement | `reports/frontier_judgement.json` | `symbolic_release_ready=true`, `100/100`; `frontier_ready` is a legacy alias |
+| Simulated reviewer gauntlet | `reports/simulated_reviewer_gauntlet.json` | `status=pass_with_external_limits`; resolved score `69.47/100`; answered-or-documented score `100/100`; not an external-review substitute |
+| World-class critical-acclaim sidecar | `reports/frontier_judgement.json`, `reports/critical_acclaim_audit.json` | `world_class_ready=false`, `70.00/100` |
+| Public claim hygiene | `reports/frontier_judgement.json` | `public_claim_hygiene_ready=true`, `10/10` |
+| External review validator | `reports/external_review_validation.json` | `status=fail` until a real external review or independent replication packet exists |
 | Human-event protocol | `reports/human_event_protocol_audit.json` | `status=pass`, `corpus_present=false` |
 | External validity sidecar | `reports/frontier_judgement.json` | `natural_human_event_corpus_present=false`, `0/1` |
 
-The symbolic release judgement is a harsh local proxy for evidence quality inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic release score.
+The symbolic release judgement is a harsh local proxy for evidence quality inside the declared symbolic scope. It is not a prediction of any specific person's reaction, and its natural human-event data status is reported separately instead of being counted inside the symbolic release score. The JSON key `frontier_ready` is retained only as a backward-compatible alias for `symbolic_release_ready`.
 
-The world-class scrutiny sidecar is deliberately harsher. It requires evidence that this release does not yet have: consented natural human-event data, bootstrap intervals, leave-one-family-out results, a field-lookup or symbolic-oracle baseline, causal counterfactual controls, hosted CI green on the published commit, fresh-clone reproduction, public Hugging Face validation, and an independent review packet.
+The world-class critical-acclaim sidecar is deliberately harsher than local release scoring. Its active score is `70.00/100`: the invariant rule harness now passes whole-family symbolic transfer while the field-lookup negative control remains weak, but the score is capped by missing external evidence. It cannot honestly pass until there is a `human_corpus_ready=true` consented natural human-event corpus, a human-event transfer scorecard, hosted CI green on the published commit, validated public Hugging Face URLs, and actual independent review or replication.
+
+The simulated reviewer gauntlet is not scored as external review. Its resolved score is capped whenever a scenario requires evidence from outside the repository, even when the limitation is documented cleanly.
 
 ## Human Event Bridge
 
@@ -412,8 +417,9 @@ uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_a
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
-uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
+uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
+uv run python -m nanoim.repro --out reports/reproducibility.json
 uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
 uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
@@ -439,6 +445,7 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 | `nanoim/audit_release.py` | public artifact audit |
 | `nanoim/grade_release.py` | machine-readable release grade |
 | `nanoim/frontier_judge.py` | symbolic release judgement proxy |
+| `nanoim/reviewer_gauntlet.py` | deterministic simulated hostile-review gauntlet |
 | `SOURCE_MAP.md` | reviewer map from claims to files |
 | `CLAIM_LEDGER.md` | public claims, evidence, non-claims |
 

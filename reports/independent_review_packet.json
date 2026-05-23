@@ -1,0 +1,44 @@
+{
+  "artifact_paths": [
+    "docs/independent_reviewer_packet.md",
+    "docs/external_review_protocol.md",
+    "docs/simulated_reviewer_gauntlet.md",
+    "docs/reviewer_guide.md",
+    "FRONTIER_REVIEW_RUBRIC.md",
+    "HOSTILE_REVIEW.md",
+    "AUTHOR_RESPONSE.md",
+    "CLAIM_LEDGER.md",
+    "reports/simulated_reviewer_gauntlet.json",
+    "reports/simulated_reviewer_gauntlet.md",
+    "reports/frontier_judgement.json",
+    "reports/bootstrap_confidence_intervals.json",
+    "reports/causal_counterfactual_controls.json",
+    "reports/leave_one_family_out.json",
+    "reports/field_oracle_scorecard.json",
+    "reports/hosted_ci_status.json",
+    "reports/huggingface_public_validation.json",
+    "reports/external_review_validation.json"
+  ],
+  "claims_under_review": [
+    "Identical flattened transcripts cannot separate balanced alias-pair members.",
+    "Micro-turn models beat transcript-only baselines in the controlled symbolic setting.",
+    "The current release does not claim natural audio/video understanding or human-event transfer."
+  ],
+  "generated_at": "2026-05-23T15:09:14Z",
+  "known_non_repo_blockers": [
+    "No consented natural human-event corpus is committed.",
+    "Hosted CI is controlled by GitHub account state.",
+    "Public Hugging Face validation requires real published Hub URLs.",
+    "Actual independent endorsement requires a human reviewer outside this repository."
+  ],
+  "missing": [],
+  "review_commands": [
+    "uv sync --dev",
+    "uv run pytest",
+    "uv run python -m nanoim.external_review --out reports/external_review_validation.json",
+    "uv run python -m nanoim.world_class --reports-dir reports --fresh-clone",
+    "uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md"
+  ],
+  "scope": "Reviewer replication packet. This is not an independent endorsement; it is a complete packet that lets an external reviewer rerun the artifact and attack the claims.",
+  "status": "pass"
+}

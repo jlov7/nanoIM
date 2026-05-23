@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import unittest
 
-from nanoim.baselines import RuleHarnessBaseline, TranscriptMajorityBaseline
+from nanoim.baselines import FieldLookupBaseline, RuleHarnessBaseline, TranscriptMajorityBaseline
 from nanoim.data.generate import generate_examples
 from nanoim.eval import build_scorecard, compute_metrics, compute_sequence_metrics
 
@@ -86,6 +86,17 @@ class EvalMetricTests(unittest.TestCase):
         metrics = compute_metrics(self.examples, predictions, transcript_alias_accuracy=transcript_alias)
         self.assertGreater(metrics["temporal_aliasing_accuracy"], transcript_alias)
         self.assertGreater(metrics["turn_based_baseline_delta"], 0.25)
+
+    def test_field_lookup_is_a_strong_non_transcript_oracle(self) -> None:
+        examples = generate_examples("noisy")
+        train = [example for example in examples if example.split == "train"]
+        test = [example for example in examples if example.split == "test"]
+        baseline = FieldLookupBaseline().fit(train)
+        predictions = {example.example_id: baseline.predict_one(example) for example in test}
+        metrics = compute_metrics(test, predictions)
+
+        self.assertEqual(metrics["temporal_aliasing_accuracy"], 1.0)
+        self.assertEqual(metrics["paired_separation_rate"], 1.0)
 
     def test_scorecard_shape(self) -> None:
         baseline = RuleHarnessBaseline().fit(self.examples)

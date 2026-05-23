@@ -9,7 +9,9 @@
   "event_count": 0,
   "event_failures": [],
   "failures": [],
+  "human_corpus_ready": false,
   "schema_version": "nanoim-human-event-v0",
-  "scope_note": "This is a protocol audit. Passing without a corpus does not constitute real-world validation.",
-  "status": "pass"
+  "scope_note": "This is a protocol audit. Passing without a human_corpus_ready=true corpus does not constitute real-world validation; synthetic templates cannot satisfy the natural human-event corpus gate.",
+  "status": "pass",
+  "synthetic_event_count": 0
 }

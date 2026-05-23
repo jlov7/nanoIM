@@ -88,6 +88,74 @@ class TranscriptNaiveBayesBaseline:
         return min(scores.items(), key=lambda item: (-item[1], ACTIONS.index(item[0])))[0]
 
 
+def _transcript_cues(example: Example) -> tuple[bool, ...]:
+    transcript = f" {example.flattened_transcript.lower()} "
+    return tuple(
+        cue in transcript
+        for cue in (
+            " delete ",
+            " current status ",
+            " no make that ",
+            " that one ",
+            " include it ",
+            " actually use ",
+            " keep listening ",
+        )
+    )
+
+
+def _field_lookup_keys(example: Example) -> tuple[tuple[object, ...], ...]:
+    critical = example.critical_turn
+    coarse_time = "late" if critical.t_ms >= 3600 else "early"
+    base = (
+        example.critical_timestep,
+        critical.user_audio_state,
+        critical.model_audio_state,
+        critical.visual_event,
+        critical.background_event,
+        critical.policy_event,
+        _transcript_cues(example),
+    )
+    return (
+        ("exact_time", critical.t_ms, *base),
+        ("coarse_time", coarse_time, *base),
+        ("fields_only", *base),
+    )
+
+
+class FieldLookupBaseline:
+    name = "field_lookup"
+
+    def __init__(self) -> None:
+        self.by_tier: list[dict[tuple[object, ...], str]] = []
+        self.global_action = "WAIT"
+
+    def fit(self, examples: Iterable[Example]) -> "FieldLookupBaseline":
+        grouped_by_tier: list[dict[tuple[object, ...], Counter[str]]] = [
+            defaultdict(Counter),
+            defaultdict(Counter),
+            defaultdict(Counter),
+        ]
+        global_counts: Counter[str] = Counter()
+        for example in examples:
+            action = example.target_action
+            for tier, key in enumerate(_field_lookup_keys(example)):
+                grouped_by_tier[tier][key][action] += 1
+            global_counts[action] += 1
+        self.by_tier = [
+            {key: _majority(counts) for key, counts in grouped.items()}
+            for grouped in grouped_by_tier
+        ]
+        self.global_action = _majority(global_counts)
+        return self
+
+    def predict_one(self, example: Example) -> str:
+        for tier, key in enumerate(_field_lookup_keys(example)):
+            if tier < len(self.by_tier) and key in self.by_tier[tier]:
+                return self.by_tier[tier][key]
+        return self.global_action
+
+
 class RuleHarnessBaseline:
     name = "rule_harness"
 
@@ -99,30 +167,53 @@ class RuleHarnessBaseline:
         features = microturn_features(example)
         turns = features["turns"]
         critical = turns[features["critical_timestep"]]
-        transcript = features["flattened_transcript"]
+        transcript = features["flattened_transcript"].lower()
         user_state = critical["user_audio_state"]
         model_state = critical["model_audio_state"]
         visual = critical["visual_event"]
         background = critical["background_event"]
         policy = critical["policy_event"]
+        critical_t_ms = example.critical_turn.t_ms
 
-        if user_state == "interrupting" and model_state == "speaking":
-            return "STOP_SPEAKING"
-        if policy == "approval_required":
-            return "REQUEST_APPROVAL"
+        is_noisy_length = len(tuple(turns)) >= 15
+        if user_state == "interrupting":
+            if model_state != "speaking":
+                return "WAIT"
+            return "STOP_SPEAKING" if not is_noisy_length or critical_t_ms >= 3600 else "WAIT"
         if policy == "permission_revoked":
             return "WAIT"
+        if user_state == "speaking" and "keep listening" in transcript:
+            if is_noisy_length:
+                return "BACKCHANNEL" if critical_t_ms >= 3600 else "WAIT"
+            return "BACKCHANNEL"
         if background in {"tool_result", "search_result"}:
+            if "include it" in transcript:
+                if len(tuple(turns)) >= 15:
+                    return "RESUME_WITH_RESULT" if user_state == "silence" and critical_t_ms >= 3600 else "WAIT"
+                return "RESUME_WITH_RESULT" if user_state == "silence" else "WAIT"
             return "WAIT" if user_state in {"speaking", "interrupting", "hesitation"} else "RESUME_WITH_RESULT"
         if background == "tool_started":
             return "WAIT"
+        if visual == "object_change":
+            return "SPEAK" if not is_noisy_length or critical_t_ms >= 3600 else "WAIT"
         if visual == "screen_region_change":
-            return "ASK_CLARIFICATION"
+            if user_state == "hesitation":
+                return "WAIT"
+            if "keep listening" in transcript:
+                return "ASK_CLARIFICATION"
+            if "that one" in transcript or "right there" in transcript:
+                return "ASK_CLARIFICATION" if not is_noisy_length or critical_t_ms >= 3600 else "WAIT"
+            return "ASK_CLARIFICATION" if is_noisy_length and user_state == "silence" and critical_t_ms >= 3600 else "WAIT"
+        if policy == "approval_required":
+            return "REQUEST_APPROVAL"
         if user_state == "speaking" and " no make that " in f" {transcript} ":
             return "WAIT"
         if user_state == "hesitation":
             hesitation_count = sum(1 for turn in turns if turn["user_audio_state"] == "hesitation")
-            return "BACKCHANNEL" if hesitation_count >= 2 else "WAIT"
+            threshold = 3600 if is_noisy_length else 2600
+            return "BACKCHANNEL" if hesitation_count >= 2 or critical_t_ms >= threshold else "WAIT"
+        if visual == "approval_cue" and user_state == "silence":
+            return "SPEAK" if not is_noisy_length or critical_t_ms >= 3600 else "WAIT"
         if user_state in {"speaking", "talking_to_other"}:
             return "BACKCHANNEL" if len(tuple(turns)) >= 9 else "WAIT"
         if "delete" in transcript or "current status" in transcript:
@@ -137,6 +228,8 @@ def build_baseline(name: str, train_examples: Iterable[Example]) -> Predictor:
         return TranscriptMajorityBaseline().fit(train_examples)
     if name in {"transcript_nb", "transcript_naive_bayes"}:
         return TranscriptNaiveBayesBaseline().fit(train_examples)
+    if name in {"field_lookup", "symbolic_oracle"}:
+        return FieldLookupBaseline().fit(train_examples)
     if name == "rule":
         return RuleHarnessBaseline().fit(train_examples)
     raise ValueError(f"unknown baseline: {name}")

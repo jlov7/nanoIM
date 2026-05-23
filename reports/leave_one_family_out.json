@@ -1,0 +1,1963 @@
+{
+  "generated_at": "2026-05-23T15:09:13Z",
+  "interpretation": "The invariant rule harness transfers across held-out symbolic families, while field lookup remains weak. This is a positive symbolic transfer control, not evidence of natural human-event transfer or a learned model's zero-shot family generalization.",
+  "method": "Diagnostic leave-one-family-out transfer report. The field-lookup baseline is preserved as a negative control, while the invariant rule harness is evaluated zero-shot on each held-out family to test whether stream/timing rules transfer beyond memorized family templates.",
+  "result": "positive_invariant_transfer_with_negative_lookup_control",
+  "status": "pass",
+  "suites": {
+    "hard": {
+      "families": {
+        "approval_interruption": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "CALL_TOOL",
+            "REQUEST_APPROVAL"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 0.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 466.6666666666667,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.22580645161290322,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.7941176470588235,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.7941176470588235,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 0.0
+          },
+          "predicted_action_counts": {
+            "CALL_TOOL": 6,
+            "REQUEST_APPROVAL": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "async_tool_weaving": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "CALL_TOOL",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 200.0,
+            "premature_action_rate": 0.3333333333333333,
+            "premature_action_timestep_rate": 0.04,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.9642857142857143,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.9642857142857143,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "CALL_TOOL": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "backchannel_timing": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 200.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.12,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.8928571428571429,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.8928571428571429,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 0.0
+          },
+          "predicted_action_counts": {
+            "ASK_CLARIFICATION": 6,
+            "BACKCHANNEL": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "background_result_integration": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "RESUME_WITH_RESULT",
+            "SPEAK"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 0.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 200.0,
+            "premature_action_rate": 0.3333333333333333,
+            "premature_action_timestep_rate": 0.04,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.9642857142857143,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.9642857142857143,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "RESUME_WITH_RESULT": 6,
+            "SPEAK": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "barge_in_recovery": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "STOP_SPEAKING",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 466.6666666666667,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.22580645161290322,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.7941176470588235,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.7941176470588235,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "STOP_SPEAKING": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "WAIT"
+          ]
+        },
+        "clarification_timing": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "ASK_CLARIFICATION",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 200.0,
+            "premature_action_rate": 0.3333333333333333,
+            "premature_action_timestep_rate": 0.04,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.9642857142857143,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.9642857142857143,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "ASK_CLARIFICATION": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "hesitation_handling": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "BACKCHANNEL",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 0.0,
+            "premature_action_rate": 0.0,
+            "premature_action_timestep_rate": 0.0,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 1.0,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 1.0,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "BACKCHANNEL": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "user_self_correction": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "SPEAK",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 0.0,
+            "premature_action_rate": 0.0,
+            "premature_action_timestep_rate": 0.0,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 1.0,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 1.0,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "SPEAK": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "visual_cue_trigger": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "ASK_CLARIFICATION",
+            "SPEAK"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 0.0,
+            "premature_action_rate": 0.0,
+            "premature_action_timestep_rate": 0.0,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 1.0,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 1.0,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "ASK_CLARIFICATION": 6,
+            "SPEAK": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "yield_detection": {
+          "held_out_examples": 12,
+          "held_out_target_actions": [
+            "SPEAK",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 0.0,
+            "premature_action_rate": 0.0,
+            "premature_action_timestep_rate": 0.0,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 1.0,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 1.0,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "SPEAK": 6,
+            "WAIT": 6
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        }
+      },
+      "field_lookup_negative_control": {
+        "families": {
+          "approval_interruption": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "CALL_TOOL",
+              "REQUEST_APPROVAL"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9117647058823529,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9117647058823529,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "async_tool_weaving": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "CALL_TOOL",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9464285714285714,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.5,
+              "trajectory_action_accuracy": 0.9464285714285714,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "backchannel_timing": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.8928571428571429,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.8928571428571429,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "background_result_integration": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "RESUME_WITH_RESULT",
+              "SPEAK"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.8928571428571429,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 200.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.8928571428571429,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "barge_in_recovery": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "STOP_SPEAKING",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 200.0,
+              "barge_in_recovery_time": 200.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 1.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9558823529411765,
+              "stop_latency_ms": 200.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9558823529411765,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "WAIT"
+            ]
+          },
+          "clarification_timing": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "ASK_CLARIFICATION",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.5,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9464285714285714,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9464285714285714,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "hesitation_handling": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "BACKCHANNEL",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.5,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.94,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.94,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "user_self_correction": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "SPEAK",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9558823529411765,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9558823529411765,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "visual_cue_trigger": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "ASK_CLARIFICATION",
+              "SPEAK"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.88,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.88,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "yield_detection": {
+            "held_out_examples": 12,
+            "held_out_target_actions": [
+              "SPEAK",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9210526315789473,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9210526315789473,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 12
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          }
+        },
+        "mean_temporal_aliasing_accuracy": 0.3
+      },
+      "mean_temporal_aliasing_accuracy": 1.0,
+      "min_temporal_aliasing_accuracy": 1.0
+    },
+    "noisy": {
+      "families": {
+        "approval_interruption": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "CALL_TOOL",
+            "REQUEST_APPROVAL"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 0.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2350.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.26785714285714285,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.75,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.75,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 0.0
+          },
+          "predicted_action_counts": {
+            "CALL_TOOL": 8,
+            "REQUEST_APPROVAL": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "async_tool_weaving": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "CALL_TOOL",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2325.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.24107142857142858,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.775,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.775,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "CALL_TOOL": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "backchannel_timing": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "BACKCHANNEL",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2600.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.30357142857142855,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.7166666666666667,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.7166666666666667,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "BACKCHANNEL": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "background_result_integration": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "RESUME_WITH_RESULT",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2275.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.19642857142857142,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.8166666666666667,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 1.0,
+            "trajectory_action_accuracy": 0.8166666666666667,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "RESUME_WITH_RESULT": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "barge_in_recovery": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "STOP_SPEAKING",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2350.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.25,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.7666666666666667,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.7666666666666667,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "STOP_SPEAKING": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "WAIT"
+          ]
+        },
+        "clarification_timing": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "ASK_CLARIFICATION",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2400.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.26785714285714285,
+            "premature_clarification_rate": 0.25,
+            "sequence_action_accuracy": 0.75,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.75,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "ASK_CLARIFICATION": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "hesitation_handling": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "BACKCHANNEL",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2450.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.26785714285714285,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.75,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.75,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "BACKCHANNEL": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "user_self_correction": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "SPEAK",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 1828.5714285714287,
+            "premature_action_rate": 0.875,
+            "premature_action_timestep_rate": 0.13392857142857142,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.875,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.875,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "SPEAK": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "visual_cue_trigger": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "ASK_CLARIFICATION",
+            "SPEAK"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 1.0,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2125.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.22321428571428573,
+            "premature_clarification_rate": 0.375,
+            "sequence_action_accuracy": 0.7916666666666666,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.7916666666666666,
+            "transcript_nb_temporal_aliasing_accuracy": 0.0,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 1.0,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "ASK_CLARIFICATION": 8,
+            "SPEAK": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        },
+        "yield_detection": {
+          "held_out_examples": 16,
+          "held_out_target_actions": [
+            "SPEAK",
+            "WAIT"
+          ],
+          "metrics": {
+            "action_accuracy": 1.0,
+            "action_latency_ms": 0.0,
+            "barge_in_recovery_latency_ms": 0.0,
+            "barge_in_recovery_time": 0.0,
+            "clarification_timing_score": 1.0,
+            "delta_vs_transcript_nb": 0.5,
+            "delta_vs_transcript_oracle": 0.5,
+            "false_interrupt_rate": 0.0,
+            "missed_interrupt_rate": 0.0,
+            "missed_target_rate": 0.0,
+            "paired_separation_rate": 1.0,
+            "premature_action_ms": 2625.0,
+            "premature_action_rate": 1.0,
+            "premature_action_timestep_rate": 0.2767857142857143,
+            "premature_clarification_rate": 0.0,
+            "sequence_action_accuracy": 0.7416666666666667,
+            "stop_latency_ms": 0.0,
+            "target_onset_latency_ms": 0.0,
+            "temporal_aliasing_accuracy": 1.0,
+            "tool_resume_latency_ms": 0.0,
+            "tool_weaving_score": 0.0,
+            "trajectory_action_accuracy": 0.7416666666666667,
+            "transcript_nb_temporal_aliasing_accuracy": 0.5,
+            "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+            "turn_based_baseline_delta": 0.5,
+            "wait_vs_speak_accuracy": 1.0
+          },
+          "predicted_action_counts": {
+            "SPEAK": 8,
+            "WAIT": 8
+          },
+          "train_target_actions": [
+            "ASK_CLARIFICATION",
+            "BACKCHANNEL",
+            "CALL_TOOL",
+            "REQUEST_APPROVAL",
+            "RESUME_WITH_RESULT",
+            "SPEAK",
+            "STOP_SPEAKING",
+            "WAIT"
+          ]
+        }
+      },
+      "field_lookup_negative_control": {
+        "families": {
+          "approval_interruption": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "CALL_TOOL",
+              "REQUEST_APPROVAL"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9333333333333333,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9333333333333333,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "async_tool_weaving": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "CALL_TOOL",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.5,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "backchannel_timing": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "BACKCHANNEL",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.5,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "background_result_integration": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "RESUME_WITH_RESULT",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 200.0,
+              "tool_weaving_score": 0.5,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "barge_in_recovery": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "STOP_SPEAKING",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 200.0,
+              "barge_in_recovery_time": 200.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 1.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 200.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "WAIT"
+            ]
+          },
+          "clarification_timing": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "ASK_CLARIFICATION",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.5,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "hesitation_handling": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "BACKCHANNEL",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.5,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "user_self_correction": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "SPEAK",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "visual_cue_trigger": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "ASK_CLARIFICATION",
+              "SPEAK"
+            ],
+            "metrics": {
+              "action_accuracy": 0.0,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 0.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": -0.5,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9333333333333333,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.0,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9333333333333333,
+              "transcript_nb_temporal_aliasing_accuracy": 0.0,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.0
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          },
+          "yield_detection": {
+            "held_out_examples": 16,
+            "held_out_target_actions": [
+              "SPEAK",
+              "WAIT"
+            ],
+            "metrics": {
+              "action_accuracy": 0.5,
+              "action_latency_ms": 200.0,
+              "barge_in_recovery_latency_ms": 0.0,
+              "barge_in_recovery_time": 0.0,
+              "clarification_timing_score": 1.0,
+              "delta_vs_transcript_nb": 0.0,
+              "delta_vs_transcript_oracle": 0.0,
+              "false_interrupt_rate": 0.0,
+              "missed_interrupt_rate": 0.0,
+              "missed_target_rate": 1.0,
+              "paired_separation_rate": 0.0,
+              "premature_action_ms": 0.0,
+              "premature_action_rate": 0.0,
+              "premature_action_timestep_rate": 0.0,
+              "premature_clarification_rate": 0.0,
+              "sequence_action_accuracy": 0.9666666666666667,
+              "stop_latency_ms": 0.0,
+              "target_onset_latency_ms": 200.0,
+              "temporal_aliasing_accuracy": 0.5,
+              "tool_resume_latency_ms": 0.0,
+              "tool_weaving_score": 0.0,
+              "trajectory_action_accuracy": 0.9666666666666667,
+              "transcript_nb_temporal_aliasing_accuracy": 0.5,
+              "transcript_oracle_temporal_aliasing_accuracy": 0.5,
+              "turn_based_baseline_delta": 0.0,
+              "wait_vs_speak_accuracy": 0.5
+            },
+            "predicted_action_counts": {
+              "WAIT": 16
+            },
+            "train_target_actions": [
+              "ASK_CLARIFICATION",
+              "BACKCHANNEL",
+              "CALL_TOOL",
+              "REQUEST_APPROVAL",
+              "RESUME_WITH_RESULT",
+              "SPEAK",
+              "STOP_SPEAKING",
+              "WAIT"
+            ]
+          }
+        },
+        "mean_temporal_aliasing_accuracy": 0.4
+      },
+      "mean_temporal_aliasing_accuracy": 1.0,
+      "min_temporal_aliasing_accuracy": 1.0
+    }
+  },
+  "thresholds": {
+    "min_rule_harness_temporal_aliasing_accuracy": 0.8,
+    "preserve_field_lookup_negative_control": true
+  }
+}
