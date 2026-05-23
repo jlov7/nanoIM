@@ -1164,3 +1164,33 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: Commit and push the hardened evidence set. If hosted CI remains blocked by billing, keep `world_class_ready=false`; if billing is fixed and CI passes, rerun `nanoim.world_class --fresh-clone` on the published commit and refresh the sidecar.
 - Blockers: Honest `world_class_ready=true` still requires a consented natural human-event corpus, human-event transfer scorecard, public Hugging Face URLs, hosted CI green on the published commit, and actual independent review or replication.
 - STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 30 - Pushed-commit hosted-CI evidence refresh
+
+- Milestone: Pushed the hardened scrutiny-gate commit and captured hosted-CI evidence for that published SHA.
+- Commands run:
+  - `git commit -m "feat: harden world-class scrutiny gates" -m "..."`
+  - `git push origin main`
+  - `gh run list --branch main --limit 8`
+  - `gh api repos/jlov7/nanoIM/commits/54ec229/check-runs --jq '{total_count, runs: [.check_runs[] | {id,name,status,conclusion,details_url,annotations_url: .output.annotations_url}]}'`
+  - `gh run view 26336249616`
+  - `gh run view 26336249606`
+  - `gh api repos/jlov7/nanoIM/check-runs/77530334513/annotations`
+  - `gh api repos/jlov7/nanoIM/check-runs/77530334519/annotations`
+  - `uv run python -m nanoim.world_class --reports-dir reports`
+  - Final post-log refresh planned immediately after this entry: `uv run python -m nanoim.repro --out reports/reproducibility.json`, `uv run python -m nanoim.grade_release --out reports/release_grade.json`, `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`, `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`, `uv run pytest`, `git diff --check`
+- Scores:
+  - Published commit inspected: `54ec229630f311e74249f2a4e80d0d43e6a1caac`.
+  - Hosted CI report for that commit: `status=fail`, `conclusion=failure`, expected checks present.
+  - Symbolic release gate remains `symbolic_release_ready=true`, `symbolic_release_score=100.0`.
+  - World-class sidecar remains `world_class_ready=false`, `world_class_score=70.0`.
+- Failures:
+  - GitHub Actions did not start the `test` or `release-security-audit` jobs for the pushed commit. The annotation says recent account payments failed or the spending limit needs to be increased.
+- Fixes:
+  - Refreshed `reports/hosted_ci_status.json` so it records the pushed SHA, failed hosted check URLs, and exact GitHub annotations.
+  - Refreshed world-class supporting reports after the pushed-commit hosted-CI probe.
+- Design changes:
+  - This is an evidence-refresh commit pattern: a repository cannot contain a hosted-CI report about its own future commit without another push, so the report records the already-published commit it actually inspected.
+- Next experiment: Fix GitHub billing/spending limits externally, rerun hosted CI, then refresh the sidecar again.
+- Blockers: Hosted CI remains account-blocked; the remaining world-class blockers also still require real natural-event data, public Hugging Face validation, and independent review.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED

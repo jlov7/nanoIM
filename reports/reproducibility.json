@@ -85,10 +85,10 @@
       "sha256": "5e0184dcc62c88fe2815c8703b5224fef64b43f95f86fa587e742bde4ef4ac39"
     },
     {
-      "bytes": 106994,
+      "bytes": 109654,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "feae5a3bce03457f4112262d5b91fae2846cd79566b7430f07c094e02537c727"
+      "sha256": "e4ad1c5eb0b978a3ded49c146251fa9daacea89a4e0021369e4a03386382f8e5"
     },
     {
       "bytes": 25622,
@@ -766,25 +766,25 @@
       "bytes": 1255,
       "exists": true,
       "path": "reports/bootstrap_confidence_intervals.json",
-      "sha256": "e1b79dca9268c65595d808f5491bf06b1196b8851845178bae677bb7beb1db7d"
+      "sha256": "63f91a4b1c81850c78ab7e07869f0bdf42bb4a75bf96f3fc62785d47c698849d"
     },
     {
       "bytes": 4939,
       "exists": true,
       "path": "reports/causal_counterfactual_controls.json",
-      "sha256": "699fab6a4d1ada6b544b19d44afb6c22a4a404c6e3dac65105dba301d8583063"
+      "sha256": "ca5d797c5dc191e4536e893790cf09bcb96c09279e77211537eab2687f2abef9"
     },
     {
       "bytes": 3244,
       "exists": true,
       "path": "reports/field_oracle_scorecard.json",
-      "sha256": "5d652b2d084ca6079693a06aa2239b3b1f9169670e85719e995bba5d22f124a1"
+      "sha256": "a7fc75b1c37d9af70ebd5c5cec75f685c76ee5a7fa4d74a9acb3da73a992f9cc"
     },
     {
       "bytes": 12742,
       "exists": true,
       "path": "reports/critical_acclaim_audit.json",
-      "sha256": "8725f20669fb6c5eeeb798cd5963c55781ddbda6b4ef0818dfe5fec55603a840"
+      "sha256": "f9c0bd91f54da693b230170530c095827b22ede33e319689d4777bb5db36efb9"
     },
     {
       "bytes": 2841,
@@ -796,37 +796,37 @@
       "bytes": 1165,
       "exists": true,
       "path": "reports/huggingface_public_validation.json",
-      "sha256": "91b0debddcce63f3eaaae1459505f01f5d1bbe60835bfe30156d42a7c82b47ad"
+      "sha256": "95a72fdb965052b6e4fcd9e1c3cb43d2fc292c1aeccadb23a378636d70284685"
     },
     {
-      "bytes": 4722,
+      "bytes": 5380,
       "exists": true,
       "path": "reports/hosted_ci_status.json",
-      "sha256": "dc64d6c2450bc69f748243a98cd2b1be980352bae778b228818f9d099b819964"
+      "sha256": "6e491d8e148d138e029ecb8241a6b53d815220a6a91798276e9f212809b3f0d8"
     },
     {
       "bytes": 1995,
       "exists": true,
       "path": "reports/independent_review_packet.json",
-      "sha256": "745fbaca8d334222ca86a5f461e3afccd7f3e8207b0d70891f7d63cdd9fefdb8"
+      "sha256": "7406dee1fad5546a006504e285b981d8a43363b3fdaec7ea466e9d61f5cf4237"
     },
     {
       "bytes": 896,
       "exists": true,
       "path": "reports/external_review_validation.json",
-      "sha256": "4b422f11db6f5439190132c53f4d4a82e415f916a720f6b275605a0d9608e911"
+      "sha256": "137db17dadfaa83bbf40b297296bf297f4fbb76c33aab660bfd177908789e48d"
     },
     {
       "bytes": 73797,
       "exists": true,
       "path": "reports/leave_one_family_out.json",
-      "sha256": "17ca7277b1ad9b15307cdafa63ffa36a5e94f9a3872c16ce60ec76c0fafce876"
+      "sha256": "ba74d257f8d5611e254f138bf8ccf54fca43b5b1272275ecf1463dfd62b9903d"
     },
     {
       "bytes": 8202,
       "exists": true,
       "path": "reports/simulated_reviewer_gauntlet.json",
-      "sha256": "6ad155aab1aea762c4c90dc8b0ca5fe66cf02efc07ff98cad47b1f42ea55b428"
+      "sha256": "4cdc65e1bc55598f5cff4a74d2bdd87f22c4fbb7bfa2fd340d2e8fc4e85fc85c"
     },
     {
       "bytes": 3358,
@@ -896,5 +896,5 @@
     },
     "uv": "uv 0.11.16 (Homebrew 2026-05-21 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-23T15:11:56Z"
+  "generated_at": "2026-05-23T15:15:03Z"
 }

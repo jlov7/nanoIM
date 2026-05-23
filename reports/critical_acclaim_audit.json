@@ -8,7 +8,7 @@
     "Actual external review or independent replication is recorded"
   ],
   "capped_score": 70.0,
-  "generated_at": "2026-05-23T15:09:14Z",
+  "generated_at": "2026-05-23T15:14:18Z",
   "interpretation": "This is the harsh critical-acclaim bar. It intentionally scores lower than the scoped symbolic release gate because elite public reception requires external validity, public reproducibility, positive transfer/generalization evidence, and independent scrutiny.",
   "max_score": 100,
   "raw_score": 73.0,
