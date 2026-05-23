@@ -124,17 +124,17 @@
     {
       "bytes": 1103,
       "path": "model/reports/bootstrap_confidence_intervals.json",
-      "sha256": "42818fb4e2949d62a4af7d62ec6888bd9a9d5064015deb9129ca14fdd2bb196c"
+      "sha256": "7f2fa366f53d839b963e64d77dfe7d82b054f9d90ce1e9ffc57ffae37938e72f"
     },
     {
       "bytes": 763,
       "path": "model/reports/causal_counterfactual_controls.json",
-      "sha256": "b9bb3b25931de04bcdf31130e5f25f8a5e219eb2e8fa99ae84e2e4de4ab0a2d1"
+      "sha256": "9ff8d5cc610beb42b30cf85096f1ee346ee2de3638d02b95d763001d6c6f335b"
     },
     {
       "bytes": 3244,
       "path": "model/reports/field_oracle_scorecard.json",
-      "sha256": "38ef0884af2e2c4df6df0289a8ece7a41203a3063d7b5dae68a561329628c0ad"
+      "sha256": "17b7a90d3f896f32c1001c2088a4e6a02fa3c48537e00ba1bc4677790d92f688"
     },
     {
       "bytes": 11994,
@@ -169,7 +169,7 @@
     {
       "bytes": 2380,
       "path": "model/reports/unseen_seed_stress.json",
-      "sha256": "b289f954e00a0be93358fc1e5aeccdf81a17ef4036003ee7b6eaadbfeceb683c"
+      "sha256": "d21065434b82fb7d61a4d56554c77fb99bda5a64cc2400c8d3e2c4162122b27d"
     },
     {
       "bytes": 78,
@@ -217,7 +217,7 @@
       "sha256": "7e7ae915e174539494824a4abe71988d79f2f29a676c030a20135d22efff89c7"
     }
   ],
-  "generated_at": "2026-05-23T19:06:46Z",
+  "generated_at": "2026-05-23T19:44:55Z",
   "repos": {
     "dataset": {
       "card": "README.md",

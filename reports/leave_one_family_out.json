@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-23T19:07:12Z",
+  "generated_at": "2026-05-23T19:44:17Z",
   "interpretation": "The invariant rule harness transfers across held-out symbolic families, while field lookup remains weak. This is a positive symbolic transfer control, not evidence of natural human-event transfer or a learned model's zero-shot family generalization.",
   "method": "Diagnostic leave-one-family-out transfer report. The field-lookup baseline is preserved as a negative control, while the invariant rule harness is evaluated zero-shot on each held-out family to test whether stream/timing rules transfer beyond memorized family templates.",
   "result": "positive_invariant_transfer_with_negative_lookup_control",

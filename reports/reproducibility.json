@@ -85,10 +85,10 @@
       "sha256": "03519d864c53da78a4b7d19bececb8c296ea66345921dc1ff24b7e3803800036"
     },
     {
-      "bytes": 116187,
+      "bytes": 117899,
       "exists": true,
       "path": "GOAL_RUN_LOG.md",
-      "sha256": "d7c5e6be1d140808201372a4b0a85eaf7c683638180aea77affba2772538a392"
+      "sha256": "e5ba4ff59c3fbf48ae258b33d8444c42f83c1c81b9a5fe83ebd42616e1cf29b4"
     },
     {
       "bytes": 25823,
@@ -754,7 +754,7 @@
       "bytes": 7820,
       "exists": true,
       "path": "reports/huggingface_release_manifest.json",
-      "sha256": "13aa84560ad094ead7ac7eaf6baaa8c24b49a5862ebb95346e2e7d38bc23e5ad"
+      "sha256": "763e0c5e28a5f34cfe6338bbefb44476b9255241f701341e8e93cca6639e598a"
     },
     {
       "bytes": 1015,
@@ -766,31 +766,31 @@
       "bytes": 1103,
       "exists": true,
       "path": "reports/bootstrap_confidence_intervals.json",
-      "sha256": "0235c3f4e1721d5a24b35432e0a4917431d650b26c379bfe4cb5e9b715415fa9"
+      "sha256": "7f2fa366f53d839b963e64d77dfe7d82b054f9d90ce1e9ffc57ffae37938e72f"
     },
     {
       "bytes": 763,
       "exists": true,
       "path": "reports/causal_counterfactual_controls.json",
-      "sha256": "edfe0ef870ab00c6c811b6840d9763c3dffc72d7f1e3045815baf1cc91c9df77"
+      "sha256": "9ff8d5cc610beb42b30cf85096f1ee346ee2de3638d02b95d763001d6c6f335b"
     },
     {
       "bytes": 3244,
       "exists": true,
       "path": "reports/field_oracle_scorecard.json",
-      "sha256": "52c3d7ae77686700f7a0ee330e315d0aef93d85c8d62957a2f481e95597794e9"
+      "sha256": "17b7a90d3f896f32c1001c2088a4e6a02fa3c48537e00ba1bc4677790d92f688"
     },
     {
       "bytes": 2380,
       "exists": true,
       "path": "reports/unseen_seed_stress.json",
-      "sha256": "ddf7975f2b518e6655266c7237a24f1f700bdfa0686ca6c6b7cc3326f3c84977"
+      "sha256": "d21065434b82fb7d61a4d56554c77fb99bda5a64cc2400c8d3e2c4162122b27d"
     },
     {
       "bytes": 13245,
       "exists": true,
       "path": "reports/critical_acclaim_audit.json",
-      "sha256": "9039467fff42dfd730d5767cf23848e68f20e3ced0fab68045390a410179cd2b"
+      "sha256": "2503d595e42d12cb12e35d52c5d0fb88380eff8a512ad63b77b00e6efd2ea800"
     },
     {
       "bytes": 2841,
@@ -802,37 +802,37 @@
       "bytes": 1165,
       "exists": true,
       "path": "reports/huggingface_public_validation.json",
-      "sha256": "cdfa4c3dfea9931460ca9f0ab1674f401ab256500c78a1df5841f32dead7af7a"
+      "sha256": "5be148cc3625463bdd8d119db76e78b82c531d2a6231b0c15f2fe0aaf35b3650"
     },
     {
       "bytes": 5380,
       "exists": true,
       "path": "reports/hosted_ci_status.json",
-      "sha256": "36481e44817d3e499711f1a14b80c4a1a6fb342ec4ee9243683ab426dc5fae3a"
+      "sha256": "640d9c4dae71f16e7c823867463a74b249524d49b54c62afd3958d9af28ffe11"
     },
     {
       "bytes": 2034,
       "exists": true,
       "path": "reports/independent_review_packet.json",
-      "sha256": "a073fd513d3024fc41d0e59823048797259c8d38e4da43473f66e11681e0a7ca"
+      "sha256": "23f19c00f4dd592f700bea1469275dfc432798022783c048a21ec0c8aa69ce12"
     },
     {
       "bytes": 896,
       "exists": true,
       "path": "reports/external_review_validation.json",
-      "sha256": "d87efce13890a139414645b0a6da83ecf10f881fc13aa0ee3ef260644ef516fa"
+      "sha256": "02813762b0172d5f6f7388014370dc0cf1274a06d34f826b86117f9f6148fb04"
     },
     {
       "bytes": 73797,
       "exists": true,
       "path": "reports/leave_one_family_out.json",
-      "sha256": "d0ccabf9b5a00e415a7c76604becca253706f10f27dbd9d163a20900a927425e"
+      "sha256": "13cfb46893cb5ef2c233ad57fdcd60f2680d2d62164a87932b9f7c89f364e980"
     },
     {
       "bytes": 8202,
       "exists": true,
       "path": "reports/simulated_reviewer_gauntlet.json",
-      "sha256": "10785d817a19be2b9f64c0fc9f93095713b5b19745ade144b64891ce5eba20f1"
+      "sha256": "ebaef630c276e4b4bca3a1a6132cea002530c516eee6a05cae9401735691efaa"
     },
     {
       "bytes": 3358,
@@ -902,5 +902,5 @@
     },
     "uv": "uv 0.11.16 (Homebrew 2026-05-21 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-05-23T19:24:39Z"
+  "generated_at": "2026-05-23T19:45:01Z"
 }

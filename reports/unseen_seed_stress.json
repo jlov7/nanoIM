@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-23T19:07:13Z",
+  "generated_at": "2026-05-23T19:44:18Z",
   "method": "Generate fresh noisy symbolic traces from seeds not used for the committed noisy checkpoint, then evaluate the seed-7 micro-turn checkpoint on the held-out test split. Transcript-only upper bound must remain structurally capped at 0.5.",
   "minimums": {
     "paired_separation_rate": 0.9875,
