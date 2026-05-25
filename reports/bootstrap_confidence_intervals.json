@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-23T19:44:17Z",
+  "generated_at": "2026-05-24T23:52:29Z",
   "method": "Paired bootstrap over balanced alias-pair IDs on the held-out test split.",
   "samples": 2000,
   "seed": 7,

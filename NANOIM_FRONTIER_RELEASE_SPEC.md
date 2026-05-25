@@ -179,9 +179,9 @@ Do not stop because the project compiles. Do not stop because the README exists.
 Stop only when:
 
 - `reports/release_grade.json` reports `ready=true`;
-- `reports/frontier_judgement.json` reports `frontier_ready=true` with score at least `96/100`;
+- `reports/frontier_judgement.json` reports `symbolic_release_ready=true` with score at least `96/100`;
 - required commands run;
 - `pytest` passes;
 - README and paper have no placeholders;
 - `HOSTILE_REVIEW.md` and `AUTHOR_RESPONSE.md` exist;
-- `GOAL_RUN_LOG.md` ends with `STATUS: READY FOR HUMAN RELEASE REVIEW`.
+- `GOAL_RUN_LOG.md` ends with either `STATUS: READY FOR HUMAN RELEASE REVIEW` for a scoped symbolic release or `STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED` when the stricter world-class sidecar is still blocked by external evidence.

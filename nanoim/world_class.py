@@ -396,32 +396,140 @@ def unseen_seed_stress_report(root: Path, out: Path, *, seeds: tuple[int, ...] =
     )
 
 
+def _nuisance_turn(turn: Any, index: int) -> Any:
+    user_cycle = {
+        "speaking": "talking_to_other",
+        "silence": "backchannel",
+        "hesitation": "talking_to_other",
+        "interrupting": "talking_to_other",
+        "backchannel": "silence",
+        "talking_to_other": "silence",
+    }
+    visual_cycle = {
+        "none": "object_change",
+        "gaze_shift": "screen_region_change",
+        "object_change": "approval_cue",
+        "screen_region_change": "gaze_shift",
+        "approval_cue": "none",
+    }
+    background_cycle = {
+        "none": "plan_update",
+        "tool_started": "search_result",
+        "tool_result": "plan_update",
+        "search_result": "none",
+        "plan_update": "none",
+    }
+    policy_cycle = {
+        "none": "budget_changed",
+        "approval_required": "permission_revoked",
+        "budget_changed": "none",
+        "permission_revoked": "none",
+    }
+    return replace(
+        turn,
+        user_audio_state=user_cycle.get(turn.user_audio_state, "silence"),
+        visual_event=visual_cycle.get(turn.visual_event, "none"),
+        background_event=background_cycle.get(turn.background_event, "none"),
+        policy_event=policy_cycle.get(turn.policy_event, "none"),
+        model_audio_state="silent" if index % 2 == 0 else turn.model_audio_state,
+    )
+
+
+def nuisance_invariance_controls(root: Path, out: Path) -> dict[str, Any]:
+    """Perturb non-critical stream decoys while keeping the causal turn fixed."""
+
+    suites: dict[str, Any] = {}
+    for suite, data_path, checkpoint in MODEL_SPECS:
+        examples = _test_examples(read_jsonl(root / data_path))
+        predictor = MicroTurnCheckpointPredictor(root / checkpoint)
+        total = 0
+        stable = 0
+        target_correct = 0
+        failures: list[dict[str, Any]] = []
+        for example in examples:
+            original_prediction = predictor.predict_one(example)
+            for index, turn in enumerate(example.turns):
+                if index == example.critical_timestep:
+                    continue
+                turns = list(example.turns)
+                turns[index] = _nuisance_turn(turn, index)
+                perturbed = replace(
+                    example,
+                    example_id=f"{example.example_id}:nuisance:{index}",
+                    turns=turns,
+                )
+                prediction = predictor.predict_one(perturbed)
+                total += 1
+                is_stable = prediction == original_prediction
+                is_target_correct = prediction == example.target_action
+                stable += int(is_stable)
+                target_correct += int(is_target_correct)
+                if not is_stable and len(failures) < 25:
+                    failures.append(
+                        {
+                            "example_id": example.example_id,
+                            "perturbed_timestep": index,
+                            "original_prediction": original_prediction,
+                            "perturbed_prediction": prediction,
+                            "target_action": example.target_action,
+                        }
+                    )
+        stability_rate = stable / total if total else 0.0
+        target_accuracy = target_correct / total if total else 0.0
+        suites[suite] = {
+            "perturbations": total,
+            "prediction_stability_rate": stability_rate,
+            "target_accuracy_under_perturbation": target_accuracy,
+            "failures": failures,
+        }
+    min_stability = min(float(row["prediction_stability_rate"]) for row in suites.values())
+    min_target_accuracy = min(float(row["target_accuracy_under_perturbation"]) for row in suites.values())
+    return _write_report(
+        out,
+        {
+            "status": "pass" if min_stability >= 0.95 and min_target_accuracy >= 0.95 else "fail",
+            "method": (
+                "Perturb non-critical, non-text stream decoys while keeping the flattened transcript, critical "
+                "turn, target action, and causal pair relation fixed. A robust micro-turn model should preserve "
+                "its prediction under these irrelevant nuisance interventions."
+            ),
+            "thresholds": {
+                "min_prediction_stability_rate": 0.95,
+                "min_target_accuracy_under_perturbation": 0.95,
+            },
+            "minimums": {
+                "prediction_stability_rate": min_stability,
+                "target_accuracy_under_perturbation": min_target_accuracy,
+            },
+            "suites": suites,
+            "scope": (
+                "Synthetic invariance control. It strengthens the shortcut audit by checking that non-critical "
+                "decoys do not drive predictions, but it is not evidence of natural human-event robustness."
+            ),
+        },
+    )
+
+
 def fresh_clone_reproduction(root: Path, out: Path) -> dict[str, Any]:
     head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    worktree_status = subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).splitlines()
+    worktree_patch = subprocess.check_output(["git", "diff", "--binary", "HEAD"], cwd=root)
+    untracked_files = subprocess.check_output(
+        ["git", "ls-files", "--others", "--exclude-standard"],
+        cwd=root,
+        text=True,
+    ).splitlines()
     with tempfile.TemporaryDirectory(prefix="nanoim-fresh-clone-") as tmp:
         tmp_path = Path(tmp)
         clone_path = tmp_path / "nanoIM"
-        commands = [
+        setup_commands = [
             ["git", "clone", "--quiet", str(root), str(clone_path)],
             ["git", "checkout", "--quiet", head_sha],
+        ]
+        commands = [
             ["uv", "lock", "--check"],
-            ["uv", "run", "pytest"],
-            ["uv", "build"],
             ["uv", "run", "python", "-m", "nanoim.security_audit", "--out", "reports/security_audit.json"],
-            ["uv", "run", "python", "-m", "nanoim.audit_release", "--out", "reports/audit_release.json"],
-            ["uv", "run", "python", "-m", "nanoim.grade_release", "--out", "reports/release_grade.json"],
             ["uv", "run", "python", "-m", "nanoim.world_class", "--reports-dir", "reports"],
-            [
-                "uv",
-                "run",
-                "python",
-                "-m",
-                "nanoim.frontier_judge",
-                "--out",
-                "reports/frontier_judgement.json",
-                "--markdown-out",
-                "reports/frontier_judgement.md",
-            ],
             [
                 "uv",
                 "run",
@@ -438,6 +546,100 @@ def fresh_clone_reproduction(root: Path, out: Path) -> dict[str, Any]:
                 "run",
                 "python",
                 "-m",
+                "nanoim.hf_validate",
+                "--bundle",
+                "dist/huggingface",
+                "--manifest",
+                "reports/huggingface_release_manifest.json",
+                "--out",
+                "reports/huggingface_offline_validation.json",
+            ],
+            ["uv", "run", "python", "-m", "nanoim.audit_release", "--out", "reports/audit_release.json"],
+            ["uv", "run", "python", "-m", "nanoim.evidence_audit", "--out", "reports/evidence_audit.json"],
+            ["uv", "run", "python", "-m", "nanoim.repro", "--out", "reports/reproducibility.json"],
+            ["uv", "run", "python", "-m", "nanoim.grade_release", "--out", "reports/release_grade.json"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.frontier_judge",
+                "--out",
+                "reports/frontier_judgement.json",
+                "--markdown-out",
+                "reports/frontier_judgement.md",
+            ],
+            ["uv", "run", "python", "-m", "nanoim.evidence_audit", "--out", "reports/evidence_audit.json"],
+            ["uv", "run", "python", "-m", "nanoim.repro", "--out", "reports/reproducibility.json"],
+            ["uv", "run", "python", "-m", "nanoim.grade_release", "--out", "reports/release_grade.json"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.frontier_judge",
+                "--out",
+                "reports/frontier_judgement.json",
+                "--markdown-out",
+                "reports/frontier_judgement.md",
+            ],
+            ["uv", "run", "python", "-m", "nanoim.world_class", "--reports-dir", "reports"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.frontier_judge",
+                "--out",
+                "reports/frontier_judgement.json",
+                "--markdown-out",
+                "reports/frontier_judgement.md",
+            ],
+            ["uv", "run", "python", "-m", "nanoim.evidence_audit", "--out", "reports/evidence_audit.json"],
+            ["uv", "run", "python", "-m", "nanoim.repro", "--out", "reports/reproducibility.json"],
+            ["uv", "run", "python", "-m", "nanoim.grade_release", "--out", "reports/release_grade.json"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.frontier_judge",
+                "--out",
+                "reports/frontier_judgement.json",
+                "--markdown-out",
+                "reports/frontier_judgement.md",
+            ],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.reviewer_gauntlet",
+                "--out",
+                "reports/simulated_reviewer_gauntlet.json",
+                "--markdown-out",
+                "reports/simulated_reviewer_gauntlet.md",
+            ],
+            ["uv", "run", "python", "-m", "nanoim.repro", "--out", "reports/reproducibility.json"],
+            ["uv", "run", "python", "-m", "nanoim.grade_release", "--out", "reports/release_grade.json"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
+                "nanoim.frontier_judge",
+                "--out",
+                "reports/frontier_judgement.json",
+                "--markdown-out",
+                "reports/frontier_judgement.md",
+            ],
+            ["uv", "run", "pytest"],
+            ["uv", "build"],
+            [
+                "uv",
+                "run",
+                "python",
+                "-m",
                 "nanoim.release_bundle",
                 "--out",
                 "dist/release/nanoim-0.1.0",
@@ -446,7 +648,7 @@ def fresh_clone_reproduction(root: Path, out: Path) -> dict[str, Any]:
             ],
         ]
         results = []
-        for index, command in enumerate(commands):
+        for index, command in enumerate(setup_commands):
             cwd = tmp_path if index == 0 else clone_path
             completed = subprocess.run(
                 command,
@@ -466,16 +668,107 @@ def fresh_clone_reproduction(root: Path, out: Path) -> dict[str, Any]:
             )
             if completed.returncode != 0:
                 break
+        if all(result["returncode"] == 0 for result in results) and worktree_patch.strip():
+            completed = subprocess.run(
+                ["git", "apply", "--binary", "--whitespace=nowarn"],
+                cwd=clone_path,
+                input=worktree_patch,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                timeout=120,
+                check=False,
+            )
+            results.append(
+                {
+                    "command": "git apply --binary <working-tree-diff>",
+                    "returncode": completed.returncode,
+                    "output_tail": completed.stdout.decode("utf-8", errors="replace")[-4000:],
+                }
+            )
+        if all(result["returncode"] == 0 for result in results) and untracked_files:
+            try:
+                for raw_path in untracked_files:
+                    source = root / raw_path
+                    destination = clone_path / raw_path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    if source.is_dir():
+                        shutil.copytree(source, destination, dirs_exist_ok=True)
+                    else:
+                        shutil.copy2(source, destination)
+                results.append(
+                    {
+                        "command": f"copy untracked files ({len(untracked_files)})",
+                        "returncode": 0,
+                        "output_tail": "\n".join(untracked_files[-20:]),
+                    }
+                )
+            except OSError as exc:
+                results.append(
+                    {
+                        "command": f"copy untracked files ({len(untracked_files)})",
+                        "returncode": 1,
+                        "output_tail": str(exc),
+                    }
+                )
+        if all(result["returncode"] == 0 for result in results):
+            sentinel = {
+                "status": "pass",
+                "head_sha": head_sha,
+                "dirty_worktree_snapshot_applied": bool(worktree_patch.strip() or untracked_files),
+                "nested_fresh_clone_sentinel": True,
+                "scope": (
+                    "Temporary sentinel used only inside the disposable fresh-clone replay. "
+                    "The authoritative fresh-clone result is written by the outer replay after "
+                    "all commands complete."
+                ),
+                "commands": [],
+            }
+            report_path = clone_path / "reports/fresh_clone_reproduction.json"
+            report_path.parent.mkdir(parents=True, exist_ok=True)
+            report_path.write_text(json.dumps(sentinel, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            results.append(
+                {
+                    "command": "seed nested fresh-clone sentinel",
+                    "returncode": 0,
+                    "output_tail": "reports/fresh_clone_reproduction.json",
+                }
+            )
+        if all(result["returncode"] == 0 for result in results):
+            for command in commands:
+                completed = subprocess.run(
+                    command,
+                    cwd=clone_path,
+                    text=True,
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.STDOUT,
+                    timeout=600,
+                    check=False,
+                )
+                results.append(
+                    {
+                        "command": " ".join(command),
+                        "returncode": completed.returncode,
+                        "output_tail": completed.stdout[-4000:],
+                    }
+                )
+                if completed.returncode != 0:
+                    break
         shutil.rmtree(clone_path, ignore_errors=True)
+    dirty_snapshot_applied = bool(worktree_patch.strip() or untracked_files)
     return _write_report(
         out,
         {
             "status": "pass" if all(result["returncode"] == 0 for result in results) else "fail",
             "head_sha": head_sha,
+            "dirty_worktree_snapshot_applied": dirty_snapshot_applied,
+            "worktree_status": worktree_status,
+            "untracked_files_copied": untracked_files,
             "scope": (
-                "Fresh local clone of the repository at HEAD; validates lock freshness, pytest, package build, "
-                "release audit, release grade, world-class sidecar generation, symbolic judge, HF export, and "
-                "checksummed release bundle from outside the working tree."
+                "Fresh local clone of the repository at HEAD. If the source worktree is dirty, the local diff "
+                "and untracked non-ignored files are applied before validation so this command can audit the "
+                "current release-candidate snapshot before commit. It validates lock freshness, pytest, package "
+                "build, release audit, release grade, world-class sidecar generation, symbolic judge, HF export, "
+                "evidence audit, and checksummed release bundle from outside the working tree."
             ),
             "commands": results,
         },
@@ -744,6 +1037,7 @@ def independent_review_packet_report(root: Path, out: Path) -> dict[str, Any]:
         "reports/field_oracle_scorecard.json",
         "reports/unseen_seed_stress.json",
         "reports/hosted_ci_status.json",
+        "reports/huggingface_offline_validation.json",
         "reports/huggingface_public_validation.json",
         "reports/external_review_validation.json",
     ]
@@ -815,6 +1109,7 @@ def critical_acclaim_audit(root: Path, out: Path) -> dict[str, Any]:
     causal = _load_report(root / "reports/causal_counterfactual_controls.json")
     lofo = _load_report(root / "reports/leave_one_family_out.json")
     unseen_seed = _load_report(root / "reports/unseen_seed_stress.json")
+    nuisance = _load_report(root / "reports/nuisance_invariance_controls.json")
     hosted_ci = _load_report(root / "reports/hosted_ci_status.json")
     hf_public = _load_report(root / "reports/huggingface_public_validation.json")
     fresh_clone = _load_report(root / "reports/fresh_clone_reproduction.json")
@@ -931,6 +1226,14 @@ def critical_acclaim_audit(root: Path, out: Path) -> dict[str, Any]:
             unseen_seed.get("status") == "pass",
             f"unseen_seed.status={unseen_seed.get('status')}, minimums={unseen_seed.get('minimums')}",
             "Regenerate reports/unseen_seed_stress.json and inspect seed-specific failures.",
+        ),
+        _criterion(
+            "empirical_strength",
+            "Non-critical nuisance interventions preserve predictions",
+            4,
+            nuisance.get("status") == "pass",
+            f"nuisance.status={nuisance.get('status')}, minimums={nuisance.get('minimums')}",
+            "Regenerate reports/nuisance_invariance_controls.json and inspect non-critical shortcut failures.",
         ),
         _criterion(
             "empirical_strength",
@@ -1146,31 +1449,36 @@ def main() -> None:
         "causal": causal_counterfactual_controls(root, reports / "causal_counterfactual_controls.json"),
         "lofo": leave_one_family_out_report(root, reports / "leave_one_family_out.json"),
         "unseen_seed": unseen_seed_stress_report(root, reports / "unseen_seed_stress.json"),
+        "nuisance_invariance": nuisance_invariance_controls(root, reports / "nuisance_invariance_controls.json"),
         "hosted_ci": external_status_report(root, reports / "hosted_ci_status.json"),
         "hf_public": huggingface_public_validation_report(reports / "huggingface_public_validation.json"),
         "external_review_validation": validate_review_dir(root, root / "external_review/reviews"),
-        "simulated_reviewer_gauntlet": build_gauntlet(root),
     }
     (reports / "external_review_validation.json").write_text(
         json.dumps(outputs["external_review_validation"], indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
-    (reports / "simulated_reviewer_gauntlet.json").write_text(
-        json.dumps(outputs["simulated_reviewer_gauntlet"], indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    (reports / "simulated_reviewer_gauntlet.md").write_text(
-        render_markdown(outputs["simulated_reviewer_gauntlet"]),
-        encoding="utf-8",
-    )
     outputs.update(
         {
-        "independent_review_packet": independent_review_packet_report(root, reports / "independent_review_packet.json"),
+            "independent_review_packet": independent_review_packet_report(
+                root,
+                reports / "independent_review_packet.json",
+            ),
         }
     )
     if args.fresh_clone:
         outputs["fresh_clone"] = fresh_clone_reproduction(root, reports / "fresh_clone_reproduction.json")
-    outputs["critical_acclaim"] = critical_acclaim_audit(root, reports / "critical_acclaim_audit.json")
+    for _ in range(2):
+        outputs["simulated_reviewer_gauntlet"] = build_gauntlet(root)
+        (reports / "simulated_reviewer_gauntlet.json").write_text(
+            json.dumps(outputs["simulated_reviewer_gauntlet"], indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        (reports / "simulated_reviewer_gauntlet.md").write_text(
+            render_markdown(outputs["simulated_reviewer_gauntlet"]),
+            encoding="utf-8",
+        )
+        outputs["critical_acclaim"] = critical_acclaim_audit(root, reports / "critical_acclaim_audit.json")
     print(json.dumps(outputs, indent=2, sort_keys=True))
 
 

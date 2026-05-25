@@ -31,8 +31,18 @@
       "pass": true
     },
     {
-      "detail": "HF bundle manifest covers dataset/model/space and states the claim boundary",
+      "detail": "HF bundle manifest covers dataset/model/space repo IDs and states the claim boundary",
       "name": "huggingface_manifest_scoped",
+      "pass": true
+    },
+    {
+      "detail": "status=pass, replay={'delta_vs_transcript_oracle': 0.5, 'paired_separation_rate': 1.0, 'temporal_aliasing_accuracy': 1.0, 'transcript_oracle_temporal_aliasing_accuracy': 0.5}",
+      "name": "huggingface_offline_validation_passes",
+      "pass": true
+    },
+    {
+      "detail": "HF export includes split files plus per-repo manifests",
+      "name": "evidence_and_hf_manifests_current",
       "pass": true
     },
     {
@@ -63,6 +73,11 @@
     {
       "detail": "README includes visual assets, evidence badges, and personal-work disclaimer",
       "name": "readme_launch_surface",
+      "pass": true
+    },
+    {
+      "detail": "README, committed badge SVG, and HF Space template have no stale noisy TAA values",
+      "name": "no_stale_public_metric_surfaces",
       "pass": true
     },
     {

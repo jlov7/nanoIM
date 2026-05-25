@@ -14,6 +14,7 @@ uv run pytest
 uv build
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md
@@ -31,6 +32,7 @@ Then inspect:
 - `reports/timeline_gallery.html`
 - `reports/frontier_judgement.md`
 - `reports/huggingface_release_manifest.json`
+- `reports/huggingface_offline_validation.json`
 - `docs/release_engineering.md`
 - `docs/independent_reviewer_packet.md`
 - `reports/simulated_reviewer_gauntlet.md`

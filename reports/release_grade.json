@@ -1,4 +1,5 @@
 {
+  "artifact_hash_failures": [],
   "headline_metrics": {
     "adversarial_label_permutation_taa_drop": 0.8032786885245902,
     "adversarial_stream_mismatch_taa_drop": 0.68125,
@@ -52,6 +53,7 @@
         "public release audit passes",
         "release-security audit passes",
         "Hugging Face dataset/model/space bundle manifest exists",
+        "Hugging Face offline validation passes",
         "tiny/hard/noisy/transformer configs are committed"
       ],
       "max_score": 10,

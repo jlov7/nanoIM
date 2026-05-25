@@ -9,6 +9,7 @@ import pytest
 
 from nanoim.eval import MicroTurnCheckpointPredictor
 from nanoim.model import build_vocab, encode_example, make_model_from_vocab
+from nanoim.schema import example_to_dict, read_jsonl
 from nanoim.train import collate_batch, save_checkpoint
 
 
@@ -196,3 +197,36 @@ def test_transformer_checkpoint_loads_with_safe_metadata(tmp_path: Path) -> None
 
     assert predictor.name == "microturn_tiny_transformer"
     assert predictor.architecture == "transformer"
+
+
+def test_model_inputs_do_not_encode_ids_metadata_or_targets() -> None:
+    example = next(example for example in read_jsonl("data/hard.jsonl") if example.split == "test")
+    vocab = build_vocab([example_to_dict(example)])
+    original = encode_example(example_to_dict(example), vocab, max_seq_len=32)
+    mutated_payload = example_to_dict(example)
+    mutated_payload.update(
+        {
+            "example_id": "poisoned-example-id",
+            "pair_id": "poisoned-pair-id",
+            "task_family": "poisoned-task-family",
+            "alias_group_id": "poisoned-alias-group",
+            "template_id": "poisoned-template",
+            "target_action": "CALL_TOOL",
+        }
+    )
+    mutated_payload["turns"] = [
+        {
+            **turn,
+            "target_action": "CALL_TOOL",
+            "target_text_delta": "poisoned target text",
+        }
+        for turn in mutated_payload["turns"]
+    ]
+    mutated_payload["timesteps"] = mutated_payload["turns"]
+    mutated = encode_example(mutated_payload, vocab, max_seq_len=32)
+
+    assert original["length"] == mutated["length"]
+    assert torch.equal(original["field_ids"], mutated["field_ids"])
+    assert torch.equal(original["text_ids"], mutated["text_ids"])
+    assert torch.equal(original["numeric"], mutated["numeric"])
+    assert original["label"] != mutated["label"]

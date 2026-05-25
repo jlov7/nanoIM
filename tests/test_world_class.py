@@ -55,6 +55,15 @@ def test_unseen_seed_stress_preserves_symbolic_generalization() -> None:
     assert "not count as natural human-event transfer" in report["scope"]
 
 
+def test_nuisance_invariance_controls_pass_without_claiming_natural_robustness() -> None:
+    report = _json("reports/nuisance_invariance_controls.json")
+
+    assert report["status"] == "pass"
+    assert report["minimums"]["prediction_stability_rate"] >= 0.95
+    assert report["minimums"]["target_accuracy_under_perturbation"] >= 0.95
+    assert "not evidence of natural human-event robustness" in report["scope"]
+
+
 def test_external_status_report_does_not_fake_hosted_ci() -> None:
     report = _json("reports/hosted_ci_status.json")
 
@@ -106,6 +115,11 @@ def test_critical_acclaim_audit_is_harsher_than_local_sidecar() -> None:
     assert report["sections"]["reviewer_trust"]["score"] == 11.0
     assert any(
         check["label"] == "Unseen-generator-seed noisy stress test remains strong"
+        and check["pass"] is True
+        for check in report["sections"]["empirical_strength"]["checks"]
+    )
+    assert any(
+        check["label"] == "Non-critical nuisance interventions preserve predictions"
         and check["pass"] is True
         for check in report["sections"]["empirical_strength"]["checks"]
     )

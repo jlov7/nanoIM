@@ -56,6 +56,7 @@ def grade(root: Path) -> dict[str, Any]:
     audit = _read_json(root / "reports/audit_release.json")
     security = _read_json(root / "reports/security_audit.json")
     hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
+    hf_offline = _read_json(root / "reports/huggingface_offline_validation.json")
     repro = _read_json(root / "reports/reproducibility.json")
     manifest_entries = {
         item.get("path"): item
@@ -63,13 +64,29 @@ def grade(root: Path) -> dict[str, Any]:
         if isinstance(item, dict) and isinstance(item.get("path"), str)
     }
     artifact_hashes_current = True
+    artifact_hash_failures: list[dict[str, str]] = []
     for raw_path in DEFAULT_ARTIFACTS:
         artifact_path = root / raw_path
         entry = manifest_entries.get(raw_path)
         if not artifact_path.exists() or not entry or not entry.get("exists"):
+            artifact_hash_failures.append(
+                {
+                    "path": raw_path,
+                    "reason": "missing_file_or_manifest_entry",
+                }
+            )
             artifact_hashes_current = False
             break
-        if entry.get("sha256") != sha256_file(artifact_path):
+        actual_sha = sha256_file(artifact_path)
+        if entry.get("sha256") != actual_sha:
+            artifact_hash_failures.append(
+                {
+                    "path": raw_path,
+                    "reason": "sha256_mismatch",
+                    "manifest_sha256": str(entry.get("sha256")),
+                    "actual_sha256": actual_sha,
+                }
+            )
             artifact_hashes_current = False
             break
 
@@ -113,6 +130,7 @@ def grade(root: Path) -> dict[str, Any]:
         "reports/reproduction_transcript.md",
         "reports/audit_release.json",
         "reports/huggingface_release_manifest.json",
+        "reports/huggingface_offline_validation.json",
         "reports/security_audit.json",
     )
     missing = [path for path in required_files if not (root / path).exists()]
@@ -222,6 +240,7 @@ def grade(root: Path) -> dict[str, Any]:
             and "dataset" in hf_manifest.get("repos", {})
             and "model" in hf_manifest.get("repos", {})
             and "space" in hf_manifest.get("repos", {})
+            and hf_offline.get("status") == "pass"
             and (root / "configs/noisy.yaml").exists()
             and (root / "configs/transformer_hard.yaml").exists()
             else 0,
@@ -232,6 +251,7 @@ def grade(root: Path) -> dict[str, Any]:
                 "public release audit passes",
                 "release-security audit passes",
                 "Hugging Face dataset/model/space bundle manifest exists",
+                "Hugging Face offline validation passes",
                 "tiny/hard/noisy/transformer configs are committed",
             ],
         ),
@@ -303,6 +323,7 @@ def grade(root: Path) -> dict[str, Any]:
         "score": score,
         "max_score": max_score,
         "missing_artifacts": missing,
+        "artifact_hash_failures": artifact_hash_failures,
         "headline_metrics": {
             "hard_temporal_aliasing_accuracy": hard_taa,
             "hard_delta_vs_transcript_oracle": hard_delta,

@@ -22,7 +22,7 @@ nanoIM is a controlled symbolic lab for temporal aliasing. It does not claim nat
 | Symbolic release judgement and world-class sidecar | `reports/frontier_judgement.json`, `reports/frontier_judgement.md` |
 | Reproducibility hashes | `reports/reproducibility.json` |
 | Release-security audit | `reports/security_audit.json` |
-| Hugging Face release kit | `reports/huggingface_release_manifest.json`, `docs/huggingface_release.md` |
+| Hugging Face release kit | `reports/huggingface_release_manifest.json`, `reports/huggingface_offline_validation.json`, `docs/huggingface_release.md` |
 | Dataset/model cards | `DATASET_CARD.md`, `MODEL_CARD.md` |
 | Reviewer guide | `docs/reviewer_guide.md` |
 | Simulated reviewer gauntlet | `reports/simulated_reviewer_gauntlet.md` |
@@ -78,10 +78,11 @@ These controls are release-gated. If timing or non-transcript stream information
 3. Run `uv run pytest`.
 4. Run `uv run python -m nanoim.verify_release --out reports/release_verification.json`.
 5. Run `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`.
-6. Run `uv run python -m nanoim.security_audit --out reports/security_audit.json`.
-7. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
-8. Run `uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md`.
-9. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
-10. Open `reports/timeline_gallery.html`.
-11. Inspect `reports/adversarial_controls.json`.
+6. Run `uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json`.
+7. Run `uv run python -m nanoim.security_audit --out reports/security_audit.json`.
+8. Run `uv run python -m nanoim.audit_release --out reports/audit_release.json`.
+9. Run `uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md`.
+10. Run `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`.
+11. Open `reports/timeline_gallery.html`.
+12. Inspect `reports/adversarial_controls.json`.
 12. Inspect `HOSTILE_REVIEW.md`, `AUTHOR_RESPONSE.md`, and `reports/simulated_reviewer_gauntlet.md`.

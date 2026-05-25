@@ -16,6 +16,7 @@ Build the local bundle with:
 
 ```bash
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
 ```
 
 The command creates three Hub-ready directories:
@@ -26,4 +27,4 @@ The command creates three Hub-ready directories:
 | `model/` | Model | YAML-frontmatter model card plus checkpoints, configs, scorecards, and release verification evidence. |
 | `space/` | Static Space | YAML-frontmatter Space card, static `index.html`, timeline gallery, and README assets. |
 
-No upload is performed by the export command. Publication should happen only after reviewing `reports/huggingface_release_manifest.json` and confirming the symbolic/non-natural-data scope boundary.
+No upload is performed by the export or offline validation commands. Publication should happen only after reviewing `reports/huggingface_release_manifest.json`, `reports/huggingface_offline_validation.json`, and the symbolic/non-natural-data scope boundary.

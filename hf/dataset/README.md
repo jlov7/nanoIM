@@ -14,13 +14,33 @@ tags:
 - jsonl
 configs:
 - config_name: mini
-  data_files: "data/mini.jsonl"
+  data_files:
+  - split: train
+    path: "data/mini/train.jsonl"
+  - split: validation
+    path: "data/mini/validation.jsonl"
+  - split: test
+    path: "data/mini/test.jsonl"
 - config_name: hard
-  data_files: "data/hard.jsonl"
+  data_files:
+  - split: train
+    path: "data/hard/train.jsonl"
+  - split: validation
+    path: "data/hard/validation.jsonl"
+  - split: test
+    path: "data/hard/test.jsonl"
 - config_name: noisy
-  data_files: "data/noisy.jsonl"
+  data_files:
+  - split: train
+    path: "data/noisy/train.jsonl"
+  - split: validation
+    path: "data/noisy/validation.jsonl"
+  - split: test
+    path: "data/noisy/test.jsonl"
 - config_name: pilot
-  data_files: "data/pilot.jsonl"
+  data_files:
+  - split: test
+    path: "data/pilot/test.jsonl"
 ---
 
 # nanoIM Symbolic Temporal Aliasing Dataset
@@ -31,10 +51,12 @@ configs:
 
 | File | Hub config | Purpose |
 | --- | --- | --- |
-| `data/mini.jsonl` | `mini` | Quick smoke suite for training and evaluation. |
-| `data/hard.jsonl` | `hard` | Deterministic ten-family symbolic suite. |
-| `data/noisy.jsonl` | `noisy` | Counterbalanced distractor/timing suite used for ablations and controls. |
-| `data/pilot.jsonl` | `pilot` | Scripted local event trace converted into two alias pairs. |
+| `data/mini/{train,validation,test}.jsonl` | `mini` | Quick smoke suite for training and evaluation. |
+| `data/hard/{train,validation,test}.jsonl` | `hard` | Deterministic ten-family symbolic suite. |
+| `data/noisy/{train,validation,test}.jsonl` | `noisy` | Counterbalanced distractor/timing suite used for ablations and controls. |
+| `data/pilot/test.jsonl` | `pilot` | Scripted local event trace converted into two alias pairs. |
+
+The generated Hub bundle also includes source aggregate files such as `data/noisy.jsonl` for exact source-repo parity. Hub dataset configs use the split files above so `train`, `validation`, and `test` are native dataset splits.
 
 `data/pilot_events.jsonl` is included as source evidence for the pilot importer, but the `pilot` dataset config loads `data/pilot.jsonl`.
 

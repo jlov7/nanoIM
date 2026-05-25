@@ -10,6 +10,7 @@ import shutil
 from typing import Iterable
 
 from nanoim.repro import sha256_file
+from nanoim.schema import example_to_dict, read_jsonl
 
 
 DATASET_FILES = (
@@ -42,6 +43,7 @@ MODEL_FILES = (
     ("reports/bootstrap_confidence_intervals.json", "reports/bootstrap_confidence_intervals.json"),
     ("reports/causal_counterfactual_controls.json", "reports/causal_counterfactual_controls.json"),
     ("reports/field_oracle_scorecard.json", "reports/field_oracle_scorecard.json"),
+    ("reports/nuisance_invariance_controls.json", "reports/nuisance_invariance_controls.json"),
     ("reports/release_verification.json", "reports/release_verification.json"),
     ("MODEL_CARD.md", "MODEL_CARD.md"),
     ("LICENSE", "LICENSE"),
@@ -111,6 +113,60 @@ def _manifest_for(root: Path, files: Iterable[Path]) -> list[dict[str, object]]:
     return entries
 
 
+def _write_dataset_splits(root: Path, dataset_dir: Path) -> list[str]:
+    written: list[str] = []
+    for suite in ("mini", "hard", "noisy", "pilot"):
+        source = root / f"data/{suite}.jsonl"
+        examples = read_jsonl(source)
+        by_split = {
+            "train": [example for example in examples if example.split == "train"],
+            "validation": [example for example in examples if example.split == "val"],
+            "test": [example for example in examples if example.split == "test"],
+        }
+        if suite == "pilot":
+            by_split = {"test": examples}
+        for split, split_examples in by_split.items():
+            if not split_examples:
+                continue
+            path = dataset_dir / "data" / suite / f"{split}.jsonl"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("w", encoding="utf-8") as handle:
+                for example in split_examples:
+                    handle.write(json.dumps(example_to_dict(example), sort_keys=True) + "\n")
+            written.append(path.as_posix())
+    return written
+
+
+def _write_sha256sums(root: Path) -> Path:
+    lines = []
+    for file_path in sorted(path for path in root.rglob("*") if path.is_file() and path.name != "SHA256SUMS"):
+        lines.append(f"{sha256_file(file_path)}  {file_path.relative_to(root).as_posix()}")
+    path = root / "SHA256SUMS"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def _write_repo_manifest(root: Path, repo_type: str) -> Path:
+    files = [
+        {
+            "path": path.relative_to(root).as_posix(),
+            "bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+        }
+        for path in sorted(root.rglob("*"))
+        if path.is_file() and path.name not in {"MANIFEST.json", "SHA256SUMS"}
+    ]
+    manifest = {
+        "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "repo_type": repo_type,
+        "scope": "Per-repository manifest for the local Hugging Face publication bundle.",
+        "files": files,
+    }
+    path = root / "MANIFEST.json"
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return path
+
+
 def build_hf_release(root: Path, out: Path, manifest_out: Path) -> dict[str, object]:
     if out.exists():
         shutil.rmtree(out)
@@ -126,8 +182,16 @@ def build_hf_release(root: Path, out: Path, manifest_out: Path) -> dict[str, obj
     _copy_file(root / "hf/space/README.md", space_dir / "README.md")
     _copy_file(root / "hf/space/index.html", space_dir / "index.html")
     _copy_many(root, dataset_dir, DATASET_FILES)
+    _write_dataset_splits(root, dataset_dir)
     _copy_many(root, model_dir, MODEL_FILES)
     _copy_many(root, space_dir, SPACE_FILES)
+    for repo_dir, repo_type in (
+        (dataset_dir, "dataset"),
+        (model_dir, "model"),
+        (space_dir, "space"),
+    ):
+        _write_repo_manifest(repo_dir, repo_type)
+        _write_sha256sums(repo_dir)
 
     bundle_files = [path for path in out.rglob("*") if path.is_file()]
     manifest = {
@@ -136,18 +200,21 @@ def build_hf_release(root: Path, out: Path, manifest_out: Path) -> dict[str, obj
         "repos": {
             "dataset": {
                 "type": "dataset",
+                "repo_id": "jlov7/nanoim-symbolic",
                 "path": dataset_dir.as_posix(),
                 "card": "README.md",
                 "configs": ["mini", "hard", "noisy", "pilot"],
             },
             "model": {
                 "type": "model",
+                "repo_id": "jlov7/nanoim-microturn-tiny",
                 "path": model_dir.as_posix(),
                 "card": "README.md",
                 "library_name": "pytorch",
             },
             "space": {
                 "type": "space",
+                "repo_id": "jlov7/nanoim-temporal-aliasing-gallery",
                 "path": space_dir.as_posix(),
                 "card": "README.md",
                 "sdk": "static",

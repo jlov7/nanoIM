@@ -58,6 +58,7 @@ uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out repor
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
@@ -74,6 +75,7 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 - `reports/audit_release.json`: public artifact audit for metadata, cards, docs, and claim hygiene.
 - `reports/security_audit.json`: local release-security scan for tokens, forbidden tracked paths, file-size policy, Hub hygiene, and workflow metadata.
 - `reports/huggingface_release_manifest.json`: manifest for the local Hugging Face dataset/model/static Space export.
+- `reports/huggingface_offline_validation.json`: offline Hub contract validation for cards, manifests, checksums, split loading, alias-pair equality, and exported checkpoint replay.
 - `reports/release_bundle_manifest.json`: manifest for the checksummed package/evidence bundle.
 - `reports/release_grade.json`: 100-point release-readiness score.
 - `reports/simulated_reviewer_gauntlet.json` and `reports/simulated_reviewer_gauntlet.md`: deterministic hostile-review simulation; internal preparation only.

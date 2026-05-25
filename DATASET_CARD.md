@@ -14,6 +14,8 @@ nanoIM data is synthetic, symbolic, and generated from source. It is designed to
 | `data/pilot_events.jsonl` | Scripted local event trace captured with measured wall-clock timing. |
 | `data/pilot.jsonl` | Pilot event trace converted into nanoIM micro-turn examples. |
 
+The Hugging Face export additionally writes native split files under `data/<suite>/train.jsonl`, `data/<suite>/validation.jsonl`, and `data/<suite>/test.jsonl` so Hub viewers expose real dataset splits instead of one aggregate JSONL with an internal `split` column.
+
 ## Schema
 
 Each JSONL row is one example with:

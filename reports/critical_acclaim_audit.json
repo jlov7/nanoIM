@@ -8,10 +8,10 @@
     "Actual external review or independent replication is recorded"
   ],
   "capped_score": 70.0,
-  "generated_at": "2026-05-23T19:44:19Z",
+  "generated_at": "2026-05-24T23:53:02Z",
   "interpretation": "This is the harsh critical-acclaim bar. It intentionally scores lower than the scoped symbolic release gate because elite public reception requires external validity, public reproducibility, positive transfer/generalization evidence, and independent scrutiny.",
   "max_score": 100,
-  "raw_score": 74.29,
+  "raw_score": 75.23,
   "score_caps": [
     {
       "cap": 70,
@@ -113,6 +113,15 @@
           "section": "empirical_strength"
         },
         {
+          "evidence": "nuisance.status=pass, minimums={'prediction_stability_rate': 0.9861660079051383, 'target_accuracy_under_perturbation': 0.9861660079051383}",
+          "evidence_class": "repo-controllable",
+          "label": "Non-critical nuisance interventions preserve predictions",
+          "pass": true,
+          "points": 4,
+          "remedy": "Regenerate reports/nuisance_invariance_controls.json and inspect non-critical shortcut failures.",
+          "section": "empirical_strength"
+        },
+        {
           "evidence": "lofo.result=positive_invariant_transfer_with_negative_lookup_control, min_mean_taa=1.000",
           "evidence_class": "repo-controllable",
           "label": "Whole-family holdout is positive, not merely preserved as a negative result",
@@ -122,9 +131,9 @@
           "section": "empirical_strength"
         }
       ],
-      "max_score": 21.0,
+      "max_score": 25.0,
       "misses": [],
-      "score": 21.0
+      "score": 25.0
     },
     "engineering_taste": {
       "checks": [

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="112" viewBox="0 0 1280 112" role="img" aria-labelledby="title desc">
   <title id="title">nanoIM local release badges</title>
-  <desc id="desc">Committed local badges for release grade, symbolic release gate, temporal aliasing delta, noisy accuracy, package build, and no API keys.</desc>
+  <desc id="desc">Committed local badges for release grade, symbolic release gate, hard/noisy/Transformer temporal aliasing accuracy, package build, and no API keys.</desc>
   <style>
     .bg { fill: #07111f; }
     .pill { rx: 12; ry: 12; stroke-width: 1.4; }
@@ -21,13 +21,13 @@
   </g>
   <g transform="translate(436 18)">
     <rect class="pill" x="0" y="0" width="180" height="76" fill="#261c47" stroke="#8a5cf6"/>
-    <text class="label" x="18" y="29">mini delta</text>
-    <text class="value" x="18" y="58">+70pp</text>
+    <text class="label" x="18" y="29">oracle delta</text>
+    <text class="value" x="18" y="58">+50pp</text>
   </g>
   <g transform="translate(630 18)">
     <rect class="pill" x="0" y="0" width="202" height="76" fill="#3a2a00" stroke="#ffb000"/>
     <text class="label" x="18" y="29">noisy TAA</text>
-    <text class="value" x="18" y="58">94.6%</text>
+    <text class="value" x="18" y="58">100%</text>
   </g>
   <g transform="translate(846 18)">
     <rect class="pill" x="0" y="0" width="184" height="76" fill="#202632" stroke="#c7d2fe"/>

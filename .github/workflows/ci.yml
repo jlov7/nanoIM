@@ -95,6 +95,8 @@ jobs:
         run: uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
       - name: Build Hugging Face publication bundle
         run: uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+      - name: Validate local Hugging Face bundle offline
+        run: uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
       - name: Run release-security audit
         run: uv run python -m nanoim.security_audit --out reports/security_audit.json
       - name: Audit public release artifacts
@@ -103,9 +105,21 @@ jobs:
         run: uv run python -m nanoim.grade_release --out reports/release_grade.json
       - name: Run world-class scrutiny sidecar
         run: uv run python -m nanoim.world_class --reports-dir reports --fresh-clone
+      - name: Audit evidence and public-claim consistency
+        run: uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json
       - name: Hash release artifacts
         run: uv run python -m nanoim.repro --out reports/reproducibility.json
+      - name: Grade release evidence after hashing
+        run: uv run python -m nanoim.grade_release --out reports/release_grade.json
       - name: Judge frontier readiness
+        run: uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
+      - name: Stabilize evidence audit after judgement
+        run: uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json
+      - name: Rehash release artifacts after evidence audit
+        run: uv run python -m nanoim.repro --out reports/reproducibility.json
+      - name: Regrade release evidence after final hash
+        run: uv run python -m nanoim.grade_release --out reports/release_grade.json
+      - name: Rejudge frontier readiness after final grade
         run: uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md
       - name: Build checksummed release bundle
         run: uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json

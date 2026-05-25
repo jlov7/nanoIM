@@ -38,6 +38,10 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - [x] Harden hosted-CI evidence with expected job-shape checks and GitHub failure-annotation capture.
 - [x] Add benchmark-aligned checkpoint selection and retrain hard/noisy/Transformer checkpoints to ceiling-level held-out alias performance.
 - [x] Add unseen-generator-seed stress evidence and export it through release/HF/repro artifacts.
+- [x] Add offline Hugging Face bundle validation with alias-contract, checksum, metadata, static Space, and checkpoint-replay checks.
+- [x] Add deterministic release-bundle mode via `SOURCE_DATE_EPOCH`.
+- [x] Repair fresh-clone replay ordering so the disposable checkout validates HF export before sidecar judgement.
+- [x] Regenerate HF-offline validation, fresh-clone replay, deterministic bundle, and final local gates.
 - [ ] Push hardened release and verify hosted CI after final local gates.
 
 ## Surprises & Discoveries
@@ -131,6 +135,21 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
   Rationale: The project is judged on alias-pair separation, so checkpoint selection should align with the benchmark rather than generic loss on a WAIT-heavy sequence distribution.
   Alternatives considered: keep loss-only checkpointing, or add class weighting before proving selector alignment was enough.
 
+- Date: 2026-05-23
+  Decision: Add a dedicated evidence-audit command and make release packaging depend on manifest-listed Hugging Face files.
+  Rationale: A world-class review will punish stale badge numbers, untracked Hub artifacts, and readiness-key drift more harshly than missing decorative polish.
+  Alternatives considered: documenting the checks manually in the README, or continuing to copy the whole ignored `dist/huggingface` tree into release bundles.
+
+- Date: 2026-05-24
+  Decision: Treat local Hugging Face readiness as an offline contract with replayed model evidence, not a prose upload checklist.
+  Rationale: Public Hub publication should be blocked by missing real URLs, but the repo can still prove the exported dataset/model/Space bundle is internally coherent before upload.
+  Alternatives considered: relying on `hf_export` alone, or weakening the public-Hub blocker before real URLs exist.
+
+- Date: 2026-05-24
+  Decision: Seed a nested fresh-clone sentinel only inside the disposable replay checkout.
+  Rationale: The outer fresh-clone report is authoritative; the inner test run needs a non-recursive report so it can validate the current snapshot without depending on a stale previous outer report.
+  Alternatives considered: recursively running fresh-clone inside fresh-clone, or excluding the fresh-clone assertion from pytest.
+
 ## Outcomes & Retrospective
 
 - Completed: Deterministic mini and hard generators, anti-leakage tests, transcript majority/NB/oracle baselines, rule harness, tiny GRU training, checkpoint evaluation, required metric scorecards, hard multi-seed ablations, timeline rendering, README, paper, reproducibility hashes, and local git publish-tree inspection.
@@ -141,6 +160,8 @@ Success means every required command in `NANOIM_SPEC.md` works, anti-leakage tes
 - Completed in hosted-CI hardening pass: expected hosted check validation, separate `release-security-audit` CI job, GitHub failure annotation capture, and docs explaining the billing-blocker boundary.
 - Risks left: Public claims must distinguish controlled symbolic proof from real audio/video competence.
 - Completed in benchmark-uplift pass: validation alias metrics during training, benchmark-aligned checkpoint selection, refreshed hard/noisy/Transformer checkpoints at `1.000` TAA, fresh noisy seed stress with min TAA `0.99375`, and docs/export updates for the stronger evidence.
+- Completed in evidence-hardening pass: evidence-audit CLI, HF-native split exports, per-repo HF manifests/checksums, release-bundle manifest enforcement, and nuisance-invariance controls for non-critical shortcut dependence.
+- Completed in current pass: offline HF bundle validation, deterministic release-bundle mode, fresh-clone replay ordering repair, final release bundle regeneration, full pytest, lock check, and diff hygiene.
 - Follow-ups: The next scientific extension is a consented human-event corpus; hosted CI still needs an account billing/spending-limit fix before it can turn green on GitHub.
 
 ## Verification Evidence

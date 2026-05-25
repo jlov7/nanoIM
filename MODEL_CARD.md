@@ -31,6 +31,8 @@ Headline results:
 
 Evaluation loads checkpoints with `torch.load(..., weights_only=True)`. The committed checkpoints are local research artifacts, not secure model distribution infrastructure.
 
+The Hugging Face model export rewrites source-tree checkpoint locations to `checkpoints/tiny/best.pt`, `checkpoints/hard/best.pt`, `checkpoints/noisy/best.pt`, and `checkpoints/transformer_hard/best.pt`, and includes per-repo `MANIFEST.json` plus `SHA256SUMS` for provenance checks before loading.
+
 ## Limitations
 
 The models are symbolic micro-turn policies. They do not perform ASR, TTS, video perception, tool execution, planning, or natural language generation. They are not suitable for production assistant deployment.

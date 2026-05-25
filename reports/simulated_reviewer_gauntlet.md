@@ -18,7 +18,7 @@ This is a deterministic internal adversarial-preparedness report. It does not re
 | interaction-research reviewer | critical | Synthetic symbolic traces may not reflect real interaction. | `documented_external_limit` | Human-event protocol passes while explicitly reporting no natural corpus. |
 | reproducibility reviewer | high | The repo may be a local-only demo. | `answered` | release_grade is ready, frontier symbolic gate passes, reproducibility manifest exists. |
 | hosted-ci reviewer | high | Local tests are not enough. | `documented_external_limit` | hosted_ci.status=fail; world-class blockers keep hosted CI visible. |
-| hugging-face reviewer | medium | The Hugging Face path may be hand-wavy. | `documented_external_limit` | Local HF bundle exists; public URL validation remains a blocker. |
+| hugging-face reviewer | medium | The Hugging Face path may be hand-wavy. | `documented_external_limit` | Local HF bundle and offline validation exist; public URL validation remains a blocker. |
 | privacy reviewer | critical | Future human-event data may leak personal information. | `answered` | docs/human_event_corpus_protocol.md and human_event_protocol_audit.json define the privacy gate. |
 | public-claims reviewer | critical | The launch copy may overclaim frontier status. | `answered` | frontier_judgement keeps world_class_ready=false and claim ledger lists non-claims. |
 | employer-affiliation reviewer | medium | The README may imply employer endorsement. | `answered` | README includes a personal-work disclaimer. |

@@ -368,11 +368,12 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     and _ci_contains(root, "nanoim.audit_release")
                     and _ci_contains(root, "nanoim.security_audit")
                     and _ci_contains(root, "nanoim.hf_export")
+                    and _ci_contains(root, "nanoim.hf_validate")
                     and _ci_contains(root, "nanoim.release_bundle")
                     and _ci_contains(root, "nanoim.grade_release")
                     and _ci_contains(root, "nanoim.world_class")
                     and _ci_contains(root, "nanoim.frontier_judge"),
-                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/world-class/judgement.",
+                    "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF export validation/bundle/grade/world-class/judgement.",
                 ),
                 Check(
                     "Dependency footprint stays nanoGPT-like",
@@ -493,8 +494,8 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     "dataset" in hf_manifest.get("repos", {})
                     and "model" in hf_manifest.get("repos", {})
                     and "space" in hf_manifest.get("repos", {})
-                    and _has_all(hf_release, ("dataset card", "model card", "static Space")),
-                    "HF dataset/model/Space directories are generated locally with scoped metadata before any upload.",
+                    and _has_all(hf_release, ("dataset card", "model card", "static Space", "offline Hub contract")),
+                    "HF dataset/model/Space directories are generated locally and offline-validated before any upload.",
                 ),
             ]
         ),
@@ -628,6 +629,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     lofo = _optional_json(root / "reports/leave_one_family_out.json")
     field_oracle = _optional_json(root / "reports/field_oracle_scorecard.json")
     causal_controls = _optional_json(root / "reports/causal_counterfactual_controls.json")
+    nuisance_controls = _optional_json(root / "reports/nuisance_invariance_controls.json")
     critical_acclaim = _optional_json(root / "reports/critical_acclaim_audit.json")
     external_transfer = _optional_json(root / "reports/human_event_transfer_scorecard.json")
     independent_review = _optional_json(root / "reports/independent_review_packet.json")
@@ -645,6 +647,7 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
     lofo_green = bool(lofo and lofo.get("status") == "pass")
     field_oracle_green = bool(field_oracle and field_oracle.get("status") == "pass")
     causal_controls_green = bool(causal_controls and causal_controls.get("status") == "pass")
+    nuisance_controls_green = bool(nuisance_controls and nuisance_controls.get("status") == "pass")
     external_transfer_green = bool(external_transfer and external_transfer.get("status") == "pass")
     independent_review_green = bool(independent_review and independent_review.get("status") == "pass")
     external_review_green = bool(external_review and external_review.get("status") == "pass")
@@ -733,6 +736,12 @@ def judge(root: Path, elite_bar: int = ELITE_BAR) -> dict[str, Any]:
                     5,
                     causal_controls_green,
                     "Required artifact: reports/causal_counterfactual_controls.json with pass status.",
+                ),
+                Check(
+                    "Nuisance invariance controls reject non-critical shortcut dependence",
+                    3,
+                    nuisance_controls_green,
+                    "Required artifact: reports/nuisance_invariance_controls.json with pass status.",
                 ),
             ]
         ),

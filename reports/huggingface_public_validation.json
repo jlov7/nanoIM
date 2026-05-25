@@ -42,7 +42,7 @@
     "model": "",
     "space": ""
   },
-  "generated_at": "2026-05-23T19:44:19Z",
+  "generated_at": "2026-05-24T23:52:32Z",
   "note": "This is a public Hub validation check. The local HF export is not enough for this gate; the report only passes when real public dataset/model/Space URLs are configured, reachable, match expected nanoIM repo patterns, and expose README cards with nanoIM temporal-aliasing metadata.",
   "public_urls": {},
   "required_environment": [

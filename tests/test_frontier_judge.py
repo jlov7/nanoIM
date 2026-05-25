@@ -48,7 +48,11 @@ def test_world_class_sidecar_is_harsher_than_symbolic_release_gate() -> None:
     hosted_ci = json.loads(Path("reports/hosted_ci_status.json").read_text(encoding="utf-8"))
     if hosted_ci["status"] != "pass":
         assert any("Hosted CI" in blocker for blocker in result["world_class_blockers"])
-    assert not any("Fresh-clone reproduction" in blocker for blocker in result["world_class_blockers"])
+    fresh_clone = json.loads(Path("reports/fresh_clone_reproduction.json").read_text(encoding="utf-8"))
+    if fresh_clone["status"] == "pass":
+        assert not any("Fresh-clone" in blocker for blocker in result["world_class_blockers"])
+    else:
+        assert any("Fresh-clone" in blocker for blocker in result["world_class_blockers"])
     assert not any("Independent replication packet" in blocker for blocker in result["world_class_blockers"])
     assert not any("Field-lookup" in blocker for blocker in result["world_class_blockers"])
     assert not any("causal counterfactual" in blocker.lower() for blocker in result["world_class_blockers"])

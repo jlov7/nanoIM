@@ -5,7 +5,7 @@
   "cannot_satisfy_external_review": true,
   "external_limit_count": 4,
   "external_limit_points": 29.0,
-  "generated_at": "2026-05-23T19:44:19Z",
+  "generated_at": "2026-05-24T23:53:02Z",
   "scenario_count": 13,
   "scenarios": [
     {
@@ -94,7 +94,7 @@
     },
     {
       "attack": "A local bundle is not the same as validated public Hub URLs.",
-      "evidence": "Local HF bundle exists; public URL validation remains a blocker.",
+      "evidence": "Local HF bundle and offline validation exist; public URL validation remains a blocker.",
       "external_limit": true,
       "pass": true,
       "persona": "hugging-face reviewer",

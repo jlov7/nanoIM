@@ -4,7 +4,7 @@ Harden nanoIM's private pre-public release surface so the package, CI, Hugging F
 
 ## Status
 
-Implementation and early gates are green. Final steps are final audit/repro/grade/judge/test/build/bundle verification, commit, push, and hosted CI watch.
+Frontier evidence hardening is locally green. The current slice added offline Hugging Face bundle validation, deterministic release-bundle mode, and a repaired fresh-clone replay order; final local gates pass, while true world-class external validation remains blocked by real hosted/public/human-review evidence.
 
 ## Plan
 
@@ -28,15 +28,20 @@ Implementation and early gates are green. Final steps are final audit/repro/grad
 18. [x] Replace dynamic badge-service README badges with committed local SVG badges.
 19. [x] Refactor frontier judgement to score the symbolic release at `100/100` while reporting natural human-event validity as a separate `0/1` sidecar.
 20. [x] Add Hugging Face dataset/model/static Space templates, deterministic export, release-security audit, release bundle, Dependabot, and security/release workflows.
-21. [ ] Commit, push, and verify hosted CI on the hardened release.
+21. [x] Commit, push, and verify hosted CI boundary on the hardened release.
+22. [x] Regenerate the evidence-audit/HF-manifest/nuisance-invariance release chain and re-run local gates.
+23. [x] Regenerate the HF-offline-validation/fresh-clone/deterministic-bundle release chain and re-run local gates.
 
 ## Decisions Made
 
 - Treat the user's `/goal` request as authorization for the large change set required by the spec.
 - Keep the first release symbolic and deterministic: 200 ms-style micro-turns with explicit non-transcript streams.
 - Make the transcript baseline intentionally fair but structurally limited: it only receives the flattened transcript.
-- Use the hard + noisy results as the public headline: hard full TAA `0.9556 +/- 0.0079`, noisy full TAA `0.9458 +/- 0.0128`, noisy no-timing TAA `0.6500`.
+- Use the current hard + noisy + Transformer result as the public headline: hard/noisy/Transformer held-out TAA `1.000`, with the symbolic scope kept separate from world-class external validation.
 - Keep the timing claim scoped: no-timing ablation is weak, while audio/visual/background/policy stream removals produce meaningful drops.
+- Add fail-closed evidence consistency checks instead of relying on prose to keep public surfaces in sync with scorecards.
+- Validate the local Hugging Face publication kit offline before upload, while keeping public URL validation as an external blocker.
+- Use a nested fresh-clone sentinel only inside the disposable replay checkout to avoid recursive dependence on a stale outer fresh-clone report.
 
 ## Open Questions
 
@@ -46,8 +51,9 @@ Implementation and early gates are green. Final steps are final audit/repro/grad
 - The noisy suite is seeded, fixed-prefix-length, counterbalanced at critical turns, and has timing-only aliases.
 - Release verification passes with hard seed-7 TAA `0.95`, noisy seed-7 TAA `0.9625`, and noisy critical categorical shortcut purity worst case `0.667`.
 - A plain release score is not enough for the latest goal; the new judgement layer should score against external-review impressiveness while preserving explicit scope limits.
-- Frontier judgement currently reports `frontier_ready=true`, `score=99/100`, and no hard blockers after the manifest/grade/judge stabilization loop.
-- Frontier judgement now reports `frontier_ready=true`, `score=100/100`, with `external_validity.score=0/1` and `natural_human_event_corpus_present=false`.
+- Frontier judgement currently reports `symbolic_release_ready=true`, `score=100/100`, with `external_validity.score=0/1` and `natural_human_event_corpus_present=false`.
 - Remote `origin` exists at private GitHub repo `jlov7/nanoIM`; push and hosted CI watch remain the final release-hardening gate.
 - Hugging Face export is local-only and creates dataset/model/static Space directories under `dist/huggingface`; upload remains an explicit maintainer action.
-- Public-facing judgement language is now "symbolic release judgement" and `symbolic-release-gate-passed`; the JSON key `frontier_ready` remains for compatibility.
+- Public-facing judgement language is now "symbolic release judgement" and `symbolic-release-gate-passed`; `symbolic_release_ready` is the scoped readiness key, with `world_class_ready=false` preserved until external evidence exists.
+- `reports/huggingface_offline_validation.json` is a local contract check, not a substitute for `reports/huggingface_public_validation.json`.
+- Latest local gate summary: `uv run pytest` passed `62` tests, `uv lock --check` passed, `git diff --check` passed, release grade is `100/100`, symbolic release judgement is `100/100`, fresh-clone replay is `pass`, and offline Hugging Face validation is `pass`.

@@ -1296,3 +1296,249 @@ This log is the working record for the nanoIM build. Each loop records the miles
 - Next experiment: After the GitHub billing/spending-limit blocker is cleared, rerun hosted CI for the current main SHA and regenerate the same report chain.
 - Blockers: Hosted CI green remains externally blocked; human-event corpus, public HF validation, and actual external review/replication remain external world-class gates.
 - STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 33 - Evidence and Hugging Face manifest hardening
+
+- Milestone: Added a fail-closed public-claim evidence audit, native Hugging Face split exports, per-repo HF manifests/checksums, manifest-only release-bundle copying, model-input anti-leakage regression coverage, and nuisance-invariance shortcut controls.
+- Commands run:
+  - `git status --short`
+  - `rg -n "94\\.6|96\\.25|frontier_ready=true|world_class_ready=true|evidence_audit|nuisance_invariance" README.md assets/readme/release-badges.svg NANOIM_FRONTIER_RELEASE_SPEC.md .github/workflows nanoim tests hf docs reports SOURCE_MAP.md GOAL_RUN_LOG.md .codex -S`
+  - `uv run python -m py_compile nanoim/evidence_audit.py nanoim/hf_export.py nanoim/release_bundle.py nanoim/world_class.py nanoim/frontier_judge.py nanoim/audit_release.py nanoim/repro.py`
+  - `uv run pytest tests/test_evidence_audit.py tests/test_hf_export.py tests/test_training_smoke.py tests/test_world_class.py -q` (first run failed before report regeneration, then passed)
+  - `uv run python -m nanoim.world_class --reports-dir reports`
+  - `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `uv run python -m nanoim.security_audit --out reports/security_audit.json`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv build`
+- Scores:
+  - Focused tests after regeneration: `15 passed`.
+  - Nuisance invariance controls: `status=pass`, minimum prediction stability `0.986166`, minimum target accuracy under perturbation `0.986166`.
+  - Critical-acclaim sidecar after adding nuisance controls: raw score `75.23/100`, capped score `70.00/100`, `world_class_ready=false`.
+  - HF export manifest: dataset/model/space present, `60` files, native train/validation/test split files present for mini/hard/noisy and test split present for pilot.
+  - Evidence audit: `status=pass`, no stale headline-number hits, symbolic/world-class keys separated.
+  - Release audit: `status=pass`, HF split/manifests current, no stale public metric surfaces.
+  - Package build: wheel and sdist built successfully.
+- Failures:
+  - The first focused pytest run failed because the newly required `reports/nuisance_invariance_controls.json` had not yet been generated, and the stale critical-acclaim report lacked the new nuisance-intervention check.
+- Fixes:
+  - Regenerated `reports/nuisance_invariance_controls.json` and `reports/critical_acclaim_audit.json` through `nanoim.world_class`.
+  - Added `nanoim.evidence_audit` to CI/release paths and release-bundle evidence.
+  - Changed `nanoim.release_bundle` to copy only HF files listed in `reports/huggingface_release_manifest.json`, verifying checksums and failing on unmanifested extras.
+  - Updated HF dataset/model cards and generated HF package layout for native split discovery and source-tree-independent checkpoint paths.
+  - Added explicit tests for model-input metadata/target leakage and for public evidence-audit drift.
+- Design changes:
+  - Treat stale public claims and unmanifested Hub files as release failures, not reviewer-process notes.
+  - Treat nuisance-invariance controls as a stronger synthetic shortcut audit, while explicitly not counting them as natural human-event robustness.
+- Next experiment: Regenerate reproducibility hashes, release grade, symbolic judgement, release bundle, then run full pytest/lock/diff gates.
+- Blockers: Hosted CI green remains externally blocked by GitHub billing/spending-limit state; natural human-event corpus, public HF URL validation, and actual independent review/replication remain external world-class gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 34 - Final local gate for evidence-hardening pass
+
+- Milestone: Completed the full local gate after evidence-audit, HF-manifest, nuisance-invariance, and release-bundle hardening.
+- Commands run:
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv run pytest`
+  - `uv lock --check`
+  - `git diff --check`
+  - `git status --short`
+- Scores:
+  - Full tests: `60 passed`.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Symbolic release judgement: `symbolic_release_ready=true`, `symbolic_release_score=100/100`, `hard_blockers=[]`.
+  - Evidence audit: `status=pass`, all public-claim and HF metadata checks pass.
+  - Release audit: `status=pass`.
+  - Critical-acclaim sidecar: raw score `75.23/100`, capped score `70.00/100`, `world_class_ready=false`.
+- Failures:
+  - The only local failure in the final loop was the intentional pre-repro grade drop to `90/100` after the run log changed; regenerating `reports/reproducibility.json` restored `100/100`.
+- Fixes:
+  - Refreshed reproducibility hashes after the final run-log update.
+  - Rebuilt the checksummed release bundle from the manifest-locked HF export.
+- Design changes:
+  - Keep the honest external-validation cap visible: the repo is stronger and more release-ready locally, but it still must not claim world-class external validation before hosted CI, public HF URLs, natural data, and independent review exist.
+- Next experiment: Publish or validate only after external gates are available: clear GitHub billing/spending-limit CI, upload the generated HF dataset/model/Space bundle, run `nanoim.hf_public_validation` against real URLs, and obtain independent replication/review.
+- Blockers: Hosted CI green, public Hugging Face URL validation, consented natural human-event corpus, human-event transfer scorecard, and actual independent review/replication remain external gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 35 - Fresh-clone replay hardening
+
+- Milestone: Fixed the fresh-clone replay so it can validate the current release-candidate working-tree snapshot, including uncommitted source changes and untracked non-ignored files, from outside the working tree.
+- Commands run:
+  - `uv run python -m nanoim.world_class --reports-dir reports --fresh-clone` (first run exposed a replay failure)
+  - `jq '{status, failures, results: [.commands[]? // .results[]?]}' reports/fresh_clone_reproduction.json`
+  - `git ls-files reports/nuisance_invariance_controls.json nanoim/evidence_audit.py tests/test_evidence_audit.py`
+  - `git check-ignore -v reports/nuisance_invariance_controls.json reports/evidence_audit.json || true`
+  - `uv run python -m py_compile nanoim/world_class.py`
+  - `uv run pytest tests/test_world_class.py -q`
+  - `uv run pytest tests/test_frontier_judge.py tests/test_world_class.py -q` (failed while reports were intentionally stale)
+  - `uv run python -m nanoim.world_class --reports-dir reports --fresh-clone`
+  - `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `uv run python -m nanoim.security_audit --out reports/security_audit.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv run pytest`
+  - `uv lock --check`
+  - `git diff --check`
+- Scores:
+  - Final fresh-clone replay: `status=pass`, `dirty_worktree_snapshot_applied=true`, failed commands `[]`.
+  - Fresh replay validated lock check, security audit, world-class sidecar, HF export, release audit, frontier judgement, evidence audit, reproducibility, release grade, full pytest, package build, and release bundle from a temporary checkout.
+  - Final full tests: `60 passed`.
+  - Final release grade: `ready=true`, `score=100/100`.
+  - Final symbolic release judgement: `symbolic_release_ready=true`, `symbolic_release_score=100/100`, `hard_blockers=[]`.
+  - Final evidence audit: `status=pass`.
+  - Critical-acclaim sidecar after pass restoration: raw score `75.23/100`, capped score `70.00/100`, `world_class_ready=false`.
+- Failures:
+  - The original fresh-clone replay cloned `HEAD` only, so it could not see the new uncommitted `nanoim.evidence_audit` module or new test file.
+  - After adding working-tree patch replay, the command order still ran pytest before generating the ignored evidence reports that pytest now expects.
+  - A temporary frontier-judge focused test run dropped to `97/100` because source edits made the reproducibility manifest stale.
+- Fixes:
+  - `fresh_clone_reproduction` now clones `HEAD`, applies the local binary diff, copies untracked non-ignored files, and records `dirty_worktree_snapshot_applied`.
+  - The replay command order now regenerates world-class reports, HF export, audits, evidence audit, reproducibility hashes, release grade, and symbolic judgement before running pytest.
+  - The frontier-judge test now treats a fresh-clone blocker as acceptable only when the fresh-clone report itself is failing; when the report passes, the blocker must be absent.
+- Design changes:
+  - A pre-commit release candidate can now be validated in a truly separate checkout without pretending it is already a published commit.
+  - The report explicitly distinguishes `HEAD` replay from dirty working-tree snapshot replay, preserving the published-commit boundary for hosted CI.
+- Next experiment: Do not claim world-class external validation until the external gates are satisfied; the local release-candidate gate is green.
+- Blockers: Hosted CI green, public Hugging Face URL validation, consented natural human-event corpus, human-event transfer scorecard, and actual independent review/replication remain external gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 36 - Reproducibility-manifest closure and post-regeneration verification
+
+- Milestone: Added the evidence-audit regression test to the canonical reproducibility manifest, broke a generated-artifact hash cycle, and rechecked the release candidate after final report/bundle regeneration.
+- Commands run:
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv run pytest` (first run failed because the saved frontier judgement and recomputed judgement diverged after the bundle/evidence cycle)
+  - `uv run python - <<'PY' ... judge(Path('.')) ... PY`
+  - `uv run pytest`
+  - `uv lock --check`
+  - `git diff --check`
+  - `jq '{release_ready:.ready, release_score:.score}' reports/release_grade.json`
+  - `jq '{symbolic_release_ready, symbolic_release_score, world_class_ready, world_class_score, blockers:.world_class_blockers}' reports/frontier_judgement.json`
+  - `jq '{evidence_status:.status, failures:.failures}' reports/evidence_audit.json`
+  - `jq '{fresh_clone_status:.status, failed_commands:.failed_commands}' reports/fresh_clone_reproduction.json`
+  - `git status --short`
+- Scores:
+  - Tests: `60 passed in 2.74s`.
+  - Lockfile: `uv lock --check` passed.
+  - Diff hygiene: `git diff --check` passed.
+  - Release grade: `ready=true`, `score=100/100`.
+  - Symbolic release judgement: `symbolic_release_ready=true`, `symbolic_release_score=100/100`.
+  - Evidence audit: `status=pass`, `failures=[]`.
+  - Fresh-clone replay: `status=pass`, `failed_commands=null`.
+  - World-class judgement remains honestly capped: `world_class_ready=false`, `world_class_score=70.0/100`.
+- Failures:
+  - A first `uv run pytest` after bundle regeneration reported `2 failed, 58 passed`; `tests/test_frontier_judge.py` recomputed `97/100` while the saved report said `100/100`.
+  - Root cause: `reports/evidence_audit.json` embedded volatile digests for generated score reports, while `reports/reproducibility.json` hashes `reports/evidence_audit.json`; this created an avoidable evidence/report cycle.
+- Fixes:
+  - Added `tests/test_evidence_audit.py` to `nanoim.repro.DEFAULT_ARTIFACTS` so the canonical source hash manifest covers the new evidence-audit test.
+  - Made `nanoim.evidence_audit.audit()` deterministic by removing wall-clock `generated_at` and limiting embedded claim-artifact digests to stable public surfaces.
+  - Added a regression assertion that repeated evidence-audit computation is stable.
+- Design changes:
+  - No additional scientific-design change; retained the explicit distinction between local symbolic readiness and external world-class validation.
+- Next experiment: Push/publish only after a human chooses the release path, then validate hosted CI on the published commit and real Hugging Face URLs before raising the world-class sidecar.
+- Blockers: Hosted CI green, public Hugging Face URL validation, consented natural human-event corpus, human-event transfer scorecard, and actual independent review/replication remain external gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 37 - Offline Hugging Face contract and fresh-clone replay ordering
+
+- Milestone: Added an offline Hugging Face bundle validator, added deterministic release-bundle support, and fixed a fresh-clone replay ordering bug that correctly exposed the HF sidecar could run before the HF export was validated.
+- Commands run:
+  - `uv run python -m py_compile nanoim/hf_validate.py nanoim/hf_public_validation.py nanoim/release_bundle.py nanoim/audit_release.py nanoim/grade_release.py nanoim/frontier_judge.py`
+  - `uv run pytest tests/test_hf_export.py tests/test_release_bundle.py tests/test_audit_release.py -q`
+  - `uv build`
+  - `uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json`
+  - `uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json`
+  - `uv run python -m nanoim.security_audit --out reports/security_audit.json`
+  - `uv run python -m nanoim.verify_release --out reports/release_verification.json`
+  - `uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json`
+  - `uv run python -m nanoim.audit_release --out reports/audit_release.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.reviewer_gauntlet --out reports/simulated_reviewer_gauntlet.json --markdown-out reports/simulated_reviewer_gauntlet.md`
+  - `uv run python -m nanoim.world_class --reports-dir reports --fresh-clone` (exposed replay-order failure)
+  - `uv run python -m py_compile nanoim/world_class.py nanoim/reviewer_gauntlet.py`
+  - `uv run pytest tests/test_reviewer_gauntlet.py tests/test_world_class.py tests/test_frontier_judge.py -q` (failed while reports were stale after source edits)
+- Scores:
+  - HF offline validation: `status=pass`, dataset/model/Space manifests match files, split JSONL files preserve alias contracts, static Space assets are present, top-level manifest matches `60` exported files, and exported noisy checkpoint replay has TAA `1.000` versus transcript oracle `0.500`.
+  - Targeted HF/release tests before later source edits: `8 passed`.
+  - Release grade after HF offline validation regeneration: `ready=true`, `score=100/100`.
+  - Simulated reviewer gauntlet after HF offline validation regeneration: `status=pass_with_external_limits`, answered-or-documented score `100/100`, external-limit count `4`.
+  - Targeted frontier/world-class tests after source edits: `14 passed, 2 failed`; both failures were freshness assertions caused by source changes not yet reflected in `reports/reproducibility.json` and `reports/frontier_judgement.json`.
+- Failures:
+  - A `jq` probe used the wrong JSON shape for `reports/huggingface_offline_validation.json`; the report itself was valid.
+  - Fresh-clone replay failed because it ran `nanoim.world_class` before regenerating `reports/huggingface_offline_validation.json`, so the HF hostile-review scenario was correctly marked unanswered inside the disposable checkout.
+  - The critical-acclaim score temporarily dropped below the intentional `70/100` cap when the stale gauntlet and independent packet were read before regeneration.
+  - A patch to `.codex/SCRATCHPAD.md` was rejected once by the app UI; the edit was reapplied directly.
+- Fixes:
+  - Added `nanoim.hf_validate` and `nanoim.hf_public_validation` CLIs.
+  - Added HF offline validation to release audit, release grade, reproducibility manifests, release bundle evidence, CI, release workflow, docs, README, reviewer guide, and Hugging Face release docs.
+  - Added deterministic `SOURCE_DATE_EPOCH` support to `nanoim.release_bundle` and regression coverage for repeated deterministic bundle builds.
+  - Changed the fresh-clone replay to export and offline-validate the HF bundle before audit/judge/world-class checks.
+  - Added a nested fresh-clone sentinel in the disposable checkout so full pytest can run inside the replay without recursively depending on an older outer fresh-clone report.
+  - Relaxed the simulated public-claim scenario to require a failing capped critical-acclaim audit at or below `70/100`, rather than exactly `70.0`, so it remains valid when additional repo-controllable regressions make the sidecar harsher.
+- Design changes:
+  - Local Hugging Face readiness is now an offline contract: checksums, dataset split loading, alias-pair integrity, model replay, card references, and static Space assets are verified before any public upload.
+  - Public Hugging Face validation remains a separate external blocker requiring real dataset/model/Space URLs.
+  - The release bundle can now be made timestamp-deterministic for reproducible archive review.
+- Next experiment: Rerun the full stabilization chain after the run-log and replay-order edits: world-class sidecar with fresh-clone, HF export/validate, audit, repro, grade, judge, gauntlet, evidence audit, release bundle, full pytest, lock check, diff check.
+- Blockers: Hosted CI green, public Hugging Face URL validation, consented natural human-event corpus, human-event transfer scorecard, and actual independent review/replication remain external gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED
+
+## Loop 38 - Final local gate closure after HF/fresh-clone hardening
+
+- Milestone: Closed the HF-offline-validation/fresh-clone/deterministic-bundle loop with final local verification evidence after regenerating the release bundle.
+- Commands run:
+  - `uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json`
+  - `uv run pytest`
+  - `uv lock --check`
+  - `git diff --check`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `uv run python -m nanoim.evidence_audit --out reports/evidence_audit.json`
+  - `uv run python -m nanoim.repro --out reports/reproducibility.json`
+  - `uv run python -m nanoim.grade_release --out reports/release_grade.json`
+  - `uv run python -m nanoim.frontier_judge --out reports/frontier_judgement.json --markdown-out reports/frontier_judgement.md`
+  - `git status --short`
+  - `jq '{release_ready:.ready, release_score:.score, hash_failures:.artifact_hash_failures}' reports/release_grade.json`
+  - `jq '{symbolic_release_ready, symbolic_release_score, world_class_ready, world_class_score, blockers:.world_class_blockers}' reports/frontier_judgement.json`
+  - `jq '{fresh_clone_status:.status, dirty_worktree_snapshot_applied, failed:[.commands[] | select(.returncode != 0) | .command]}' reports/fresh_clone_reproduction.json`
+  - `jq '{hf_offline:.status, replay:.replay_metrics, errors:.errors}' reports/huggingface_offline_validation.json`
+  - `jq '{evidence_status:.status, failures:.failures, warnings:.warnings}' reports/evidence_audit.json`
+  - `jq '{bundle_files:(.files|length), bundle_root:.bundle_root, version:.version}' reports/release_bundle_manifest.json`
+- Scores:
+  - Full tests: `62 passed in 3.96s`.
+  - Lockfile check: pass.
+  - Diff whitespace check: pass.
+  - Release grade: `ready=true`, `score=100/100`, `artifact_hash_failures=[]`.
+  - Symbolic release judgement: `symbolic_release_ready=true`, `symbolic_release_score=100/100`.
+  - World-class sidecar: `world_class_ready=false`, `world_class_score=70.0/100`.
+  - Fresh-clone replay: `status=pass`, `dirty_worktree_snapshot_applied=true`, failed commands `[]`.
+  - HF offline validation: `status=pass`, exported noisy checkpoint TAA `1.000`, paired separation `1.000`, transcript oracle TAA `0.500`, delta `+0.500`.
+  - Evidence audit: `status=pass`, `failures=[]`, `warnings=[]`.
+  - Release bundle manifest: `101` files, version `0.1.0`.
+- Failures:
+  - None in the final local gate loop.
+- Fixes:
+  - No code fixes were needed in this loop; the work was final regeneration, verification, and log closure.
+- Design changes:
+  - No additional design change. The local symbolic release remains green, while the external world-class sidecar remains deliberately blocked until real external evidence exists.
+- Next experiment: Commit/push this hardened snapshot, then validate hosted CI on the published commit and public Hugging Face URLs when the maintainer chooses to publish the Hub repos.
+- Blockers: Hosted CI green, public Hugging Face URL validation, consented natural human-event corpus, human-event transfer scorecard, and actual independent review/replication remain external gates.
+- STATUS: NOT WORLD_CLASS_READY - EXTERNAL VALIDATION REQUIRED

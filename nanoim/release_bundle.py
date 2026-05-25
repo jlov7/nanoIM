@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from datetime import UTC, datetime
 import json
+import os
 from pathlib import Path
 import shutil
 import tomllib
@@ -33,15 +34,18 @@ EVIDENCE_FILES = (
     "reports/frontier_judgement.md",
     "reports/human_event_protocol_audit.json",
     "reports/huggingface_release_manifest.json",
+    "reports/evidence_audit.json",
     "reports/security_audit.json",
     "reports/bootstrap_confidence_intervals.json",
     "reports/causal_counterfactual_controls.json",
     "reports/field_oracle_scorecard.json",
     "reports/unseen_seed_stress.json",
+    "reports/nuisance_invariance_controls.json",
     "reports/critical_acclaim_audit.json",
     "reports/fresh_clone_reproduction.json",
     "reports/huggingface_public_validation.json",
     "reports/hosted_ci_status.json",
+    "reports/huggingface_offline_validation.json",
     "reports/independent_review_packet.json",
     "reports/external_review_validation.json",
     "reports/leave_one_family_out.json",
@@ -50,6 +54,13 @@ EVIDENCE_FILES = (
     "reports/reproducibility.json",
     "reports/timeline_gallery.html",
 )
+
+
+def _release_timestamp() -> str:
+    raw_epoch = os.getenv("SOURCE_DATE_EPOCH")
+    if raw_epoch is not None:
+        return datetime.fromtimestamp(int(raw_epoch), UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _uv_packages(lock_path: Path) -> list[dict[str, str]]:
@@ -78,7 +89,7 @@ def _uv_packages(lock_path: Path) -> list[dict[str, str]]:
 
 
 def build_sbom(root: Path) -> dict[str, object]:
-    timestamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    timestamp = _release_timestamp()
     serial = uuid.uuid5(uuid.NAMESPACE_URL, f"https://github.com/jlov7/nanoIM@{__version__}")
     return {
         "bomFormat": "CycloneDX",
@@ -133,6 +144,44 @@ def _write_sha256sums(out: Path, files: list[Path]) -> Path:
     return sums
 
 
+def _copy_hf_manifest_files(root: Path, out: Path) -> list[Path]:
+    manifest_path = root / "reports/huggingface_release_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise ValueError("reports/huggingface_release_manifest.json is missing files[]")
+    hf_root = root / "dist/huggingface"
+    copied: list[Path] = []
+    manifest_paths: set[Path] = set()
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            raise ValueError("invalid Hugging Face manifest file entry")
+        relative = Path(str(entry["path"]))
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError(f"unsafe Hugging Face manifest path: {relative}")
+        manifest_paths.add(relative)
+        src = hf_root / relative
+        if not src.exists():
+            raise FileNotFoundError(f"HF manifest references missing file: {src}")
+        expected_sha = str(entry.get("sha256", ""))
+        actual_sha = sha256_file(src)
+        if expected_sha and actual_sha != expected_sha:
+            raise ValueError(f"HF manifest checksum mismatch for {relative}: {actual_sha} != {expected_sha}")
+        dst = out / "huggingface" / relative
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        copied.append(dst)
+    extra_files = {
+        path.relative_to(hf_root)
+        for path in hf_root.rglob("*")
+        if path.is_file()
+    } - manifest_paths
+    if extra_files:
+        formatted = ", ".join(path.as_posix() for path in sorted(extra_files))
+        raise ValueError(f"HF export contains files absent from manifest: {formatted}")
+    return copied
+
+
 def build_release_bundle(root: Path, out: Path, manifest_out: Path) -> dict[str, object]:
     if out.exists():
         shutil.rmtree(out)
@@ -152,20 +201,14 @@ def build_release_bundle(root: Path, out: Path, manifest_out: Path) -> dict[str,
     sbom_path.write_text(json.dumps(build_sbom(root), indent=2, sort_keys=True) + "\n", encoding="utf-8")
     copied.append(sbom_path)
     copied.extend(_copy_existing(root, out, EVIDENCE_FILES))
-    hf_dir = root / "dist/huggingface"
-    if hf_dir.exists():
-        for file_path in hf_dir.rglob("*"):
-            if file_path.is_file():
-                dst = out / "huggingface" / file_path.relative_to(hf_dir)
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(file_path, dst)
-                copied.append(dst)
+    if (root / "dist/huggingface").exists():
+        copied.extend(_copy_hf_manifest_files(root, out))
     sums_path = _write_sha256sums(out, copied)
     copied.append(sums_path)
     manifest = {
-        "generated_at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_at": _release_timestamp(),
         "version": __version__,
-        "out": out.as_posix(),
+        "bundle_root": ".",
         "files": [
             {
                 "path": file_path.relative_to(out).as_posix(),

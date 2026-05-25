@@ -186,8 +186,9 @@ def build_gauntlet(root: Path) -> dict[str, Any]:
             attack="A local bundle is not the same as validated public Hub URLs.",
             passed=hf_public.get("status") != "pass"
             and (root / "reports/huggingface_release_manifest.json").exists()
+            and (root / "reports/huggingface_offline_validation.json").exists()
             and any("Public Hugging Face" in str(blocker) for blocker in world_class_blockers),
-            evidence="Local HF bundle exists; public URL validation remains a blocker.",
+            evidence="Local HF bundle and offline validation exist; public URL validation remains a blocker.",
             prepared_response="Publish and validate real dataset/model/Space URLs before claiming this gate.",
             points=5,
             external_limit=True,
@@ -209,7 +210,8 @@ def build_gauntlet(root: Path) -> dict[str, Any]:
             severity="critical",
             attack="Prestige-oriented claims without external evidence would damage credibility.",
             passed=frontier.get("world_class_ready") is False
-            and critical.get("capped_score") == 70.0
+            and critical.get("status") == "fail"
+            and float(critical.get("capped_score", 0.0)) <= 70.0
             and _has_all(claim_ledger, ("Claims Not Made", "frontier-model parity", "human-subject behavioral results")),
             evidence="frontier_judgement keeps world_class_ready=false and claim ledger lists non-claims.",
             prepared_response="Lead with evidence, not predicted acclaim; preserve the 70/100 external-validation cap.",

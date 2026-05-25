@@ -51,7 +51,7 @@
   "human_event_protocol_max_score": 10,
   "human_event_protocol_ready": true,
   "human_event_protocol_score": 10,
-  "legacy_world_class_score": 79,
+  "legacy_world_class_score": 82,
   "max_score": 100.0,
   "public_claim_hygiene": {
     "checks": [
@@ -248,7 +248,7 @@
           "points": 0.5
         },
         {
-          "evidence": "HF dataset/model/Space directories are generated locally with scoped metadata before any upload.",
+          "evidence": "HF dataset/model/Space directories are generated locally and offline-validated before any upload.",
           "label": "Hugging Face publication kit is deterministic",
           "pass": true,
           "points": 0.5
@@ -304,7 +304,7 @@
           "points": 3
         },
         {
-          "evidence": "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF/bundle/grade/world-class/judgement.",
+          "evidence": "GitHub Actions checks lock drift, installs from the frozen lockfile, builds the package, and runs verification/audit/security/HF export validation/bundle/grade/world-class/judgement.",
           "label": "CI runs the package build, release gates, and frontier judge",
           "pass": true,
           "points": 2
@@ -461,7 +461,7 @@
     "Actual external review or independent replication is recorded"
   ],
   "world_class_max_score": 100.0,
-  "world_class_raw_score": 74.29,
+  "world_class_raw_score": 75.23,
   "world_class_ready": false,
   "world_class_scope": "Critical-acclaim frontier-lab scrutiny sidecar. This is the score for the user's aspirational world-class bar, not the scoped symbolic-release gate. It is capped by missing external validity, public reproducibility, positive transfer/generalization, and independent scrutiny.",
   "world_class_score": 70.0,
@@ -566,6 +566,15 @@
           "section": "empirical_strength"
         },
         {
+          "evidence": "nuisance.status=pass, minimums={'prediction_stability_rate': 0.9861660079051383, 'target_accuracy_under_perturbation': 0.9861660079051383}",
+          "evidence_class": "repo-controllable",
+          "label": "Non-critical nuisance interventions preserve predictions",
+          "pass": true,
+          "points": 4,
+          "remedy": "Regenerate reports/nuisance_invariance_controls.json and inspect non-critical shortcut failures.",
+          "section": "empirical_strength"
+        },
+        {
           "evidence": "lofo.result=positive_invariant_transfer_with_negative_lookup_control, min_mean_taa=1.000",
           "evidence_class": "repo-controllable",
           "label": "Whole-family holdout is positive, not merely preserved as a negative result",
@@ -575,9 +584,9 @@
           "section": "empirical_strength"
         }
       ],
-      "max_score": 21.0,
+      "max_score": 25.0,
       "misses": [],
-      "score": 21.0
+      "score": 25.0
     },
     "engineering_taste": {
       "checks": [

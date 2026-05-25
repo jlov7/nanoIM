@@ -68,11 +68,21 @@ The models consume symbolic micro-turn features. They are not text generators, n
 
 ## Loading
 
-The nanoIM evaluator loads checkpoints with `torch.load(..., weights_only=True)`. From the source repository:
+The nanoIM evaluator loads checkpoints with `torch.load(..., weights_only=True)`.
+
+From the source repository, evaluate the committed source-tree checkpoint:
 
 ```bash
 uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/noisy_scorecard.json
 ```
+
+From this generated Hugging Face model repository, install or clone the nanoIM source package, then point the evaluator at the model-repo checkpoint path:
+
+```bash
+uv run python -m nanoim.eval --checkpoint checkpoints/noisy/best.pt --suite noisy --data ../dataset/data/noisy.jsonl --out reports/noisy_scorecard.json
+```
+
+The generated model repo also includes `MANIFEST.json` and `SHA256SUMS` so a reviewer can bind checkpoint files to the release manifest before evaluation.
 
 ## Evaluation Summary
 

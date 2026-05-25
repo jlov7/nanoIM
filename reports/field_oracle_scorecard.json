@@ -1,6 +1,6 @@
 {
   "baseline": "field_lookup",
-  "generated_at": "2026-05-23T19:44:17Z",
+  "generated_at": "2026-05-24T23:52:28Z",
   "scope": "Strong symbolic field-lookup baseline using timing, stream fields, and coarse transcript cues; forbidden identifiers, task IDs, pair IDs, labels, and target fields are excluded.",
   "status": "pass",
   "suites": {

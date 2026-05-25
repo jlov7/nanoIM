@@ -47,8 +47,11 @@ This map ties the frontier release contract to concrete files, commands, and evi
 - Release verifier: `nanoim/verify_release.py`
 - Release grader: `nanoim/grade_release.py`
 - Public-release auditor: `nanoim/audit_release.py`
+- Public-claim evidence auditor: `nanoim/evidence_audit.py`
 - Release-security auditor: `nanoim/security_audit.py`
 - Hugging Face export builder: `nanoim/hf_export.py`
+- Hugging Face offline validator: `nanoim/hf_validate.py`
+- Hugging Face public URL validator: `nanoim/hf_public_validation.py`
 - Release bundle builder: `nanoim/release_bundle.py`
 - Symbolic release judge: `nanoim/frontier_judge.py`
 - World-class scrutiny sidecar generator: `nanoim/world_class.py`
@@ -116,11 +119,13 @@ The pilot trace is intentionally separate: it is a scripted local event capture 
 - Release audit: `reports/audit_release.json`
 - Release grade: `reports/release_grade.json`
 - Release-security audit: `reports/security_audit.json`
+- Public-claim evidence audit: `reports/evidence_audit.json`
 - Hugging Face export manifest: `reports/huggingface_release_manifest.json`
+- Hugging Face offline validation: `reports/huggingface_offline_validation.json`
 - Release bundle manifest: `reports/release_bundle_manifest.json`
 - Symbolic release judgement: `reports/frontier_judgement.json`, `reports/frontier_judgement.md`
 - Critical-acclaim sidecar: `reports/critical_acclaim_audit.json`
-- World-class supporting reports: `reports/field_oracle_scorecard.json`, `reports/bootstrap_confidence_intervals.json`, `reports/causal_counterfactual_controls.json`, `reports/leave_one_family_out.json`, `reports/unseen_seed_stress.json`, `reports/fresh_clone_reproduction.json`, `reports/hosted_ci_status.json` (expected hosted checks and GitHub failure annotations), `reports/huggingface_public_validation.json`, `reports/independent_review_packet.json`, `reports/external_review_validation.json`, `reports/simulated_reviewer_gauntlet.json`, `reports/simulated_reviewer_gauntlet.md`
+- World-class supporting reports: `reports/field_oracle_scorecard.json`, `reports/bootstrap_confidence_intervals.json`, `reports/causal_counterfactual_controls.json`, `reports/leave_one_family_out.json`, `reports/unseen_seed_stress.json`, `reports/nuisance_invariance_controls.json`, `reports/fresh_clone_reproduction.json`, `reports/hosted_ci_status.json` (expected hosted checks and GitHub failure annotations), `reports/huggingface_public_validation.json`, `reports/independent_review_packet.json`, `reports/external_review_validation.json`, `reports/simulated_reviewer_gauntlet.json`, `reports/simulated_reviewer_gauntlet.md`
 - Human event protocol audit: `reports/human_event_protocol_audit.json`
 - Frontier review rubric: `FRONTIER_REVIEW_RUBRIC.md`
 - Artifact hashes: `reports/reproducibility.json`
@@ -152,6 +157,7 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Hugging Face export test: `tests/test_hf_export.py`
 - Release bundle test: `tests/test_release_bundle.py`
 - Release-security audit test: `tests/test_security_audit.py`
+- Public-claim evidence audit test: `tests/test_evidence_audit.py`
 - Simulated reviewer gauntlet test: `tests/test_reviewer_gauntlet.py`
 - External review validator test: `tests/test_external_review.py`
 
@@ -163,7 +169,7 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Security workflow: `.github/workflows/security.yml`
 - Release workflow: `.github/workflows/release.yml`
 
-`nanoim.hf_export` writes a local dataset/model/static Space package under `dist/huggingface` and records file hashes in `reports/huggingface_release_manifest.json`. `nanoim.release_bundle` collects package artifacts, an SBOM, checksums, evidence reports, and the HF package into `dist/release/nanoim-0.1.0`.
+`nanoim.hf_export` writes a local dataset/model/static Space package under `dist/huggingface`, including native Hub split files plus per-repo `MANIFEST.json` and `SHA256SUMS`, and records file hashes in `reports/huggingface_release_manifest.json`. `nanoim.hf_validate` performs an offline Hub contract check, including dataset split loading, checksum verification, card/repo-id consistency, and exported noisy-checkpoint replay. `nanoim.release_bundle` collects package artifacts, an SBOM, checksums, evidence reports, and only manifest-listed HF files into `dist/release/nanoim-0.1.0`.
 
 ## CI
 
@@ -171,7 +177,7 @@ The gallery shows same flattened transcript, different micro-turn state, target 
 - Scheduled security workflow: `.github/workflows/security.yml`
 - Tag/manual release workflow: `.github/workflows/release.yml`
 
-CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, builds the HF bundle, audits release-security and public metadata/docs, refreshes reproducibility hashes, grades the release, runs the world-class scrutiny sidecar, runs the symbolic release judgement rubric, builds the checksummed release bundle, and uploads the bundle as a CI artifact.
+CI checks lockfile drift, installs from the frozen uv lockfile, builds the package, regenerates data, runs tests, trains/evaluates seed-7 models, regenerates transcript/rule baselines, reruns multi-seed sweeps, renders timelines, verifies release evidence, builds the HF bundle, audits release-security and public metadata/docs, refreshes reproducibility hashes, grades the release, runs the world-class scrutiny sidecar, runs the symbolic release judgement rubric, audits public-claim consistency, builds the checksummed release bundle, and uploads the bundle as a CI artifact.
 It also captures the pilot event trace, trains/evaluates the Transformer comparator, evaluates the pilot harness, and runs adversarial controls before the release verifier.
 
 ## Clean Reproduction

@@ -53,9 +53,11 @@ PUBLIC_FILES = (
     "reports/frontier_judgement.md",
     "reports/human_event_protocol_audit.json",
     "reports/huggingface_release_manifest.json",
+    "reports/huggingface_offline_validation.json",
     "reports/simulated_reviewer_gauntlet.json",
     "reports/simulated_reviewer_gauntlet.md",
     "reports/unseen_seed_stress.json",
+    "reports/nuisance_invariance_controls.json",
     "reports/external_review_validation.json",
     "reports/security_audit.json",
     "reports/timeline_gallery.html",
@@ -133,6 +135,7 @@ def audit(root: Path) -> dict[str, Any]:
     release = _read_json(root / "reports/release_verification.json")
     security = _read_json(root / "reports/security_audit.json")
     hf_manifest = _read_json(root / "reports/huggingface_release_manifest.json")
+    hf_offline = _read_json(root / "reports/huggingface_offline_validation.json")
     checks.append(_check(release.get("status") == "pass", "release_verifier_passes", "release_verification.status"))
     checks.append(
         _check(
@@ -146,9 +149,33 @@ def audit(root: Path) -> dict[str, Any]:
             "dataset" in hf_manifest.get("repos", {})
             and "model" in hf_manifest.get("repos", {})
             and "space" in hf_manifest.get("repos", {})
+            and hf_manifest.get("repos", {}).get("dataset", {}).get("repo_id") == "jlov7/nanoim-symbolic"
+            and hf_manifest.get("repos", {}).get("model", {}).get("repo_id") == "jlov7/nanoim-microturn-tiny"
+            and hf_manifest.get("repos", {}).get("space", {}).get("repo_id")
+            == "jlov7/nanoim-temporal-aliasing-gallery"
             and "does not claim natural audio/video" in hf_manifest.get("claim_boundary", ""),
             "huggingface_manifest_scoped",
-            "HF bundle manifest covers dataset/model/space and states the claim boundary",
+            "HF bundle manifest covers dataset/model/space repo IDs and states the claim boundary",
+        )
+    )
+    checks.append(
+        _check(
+            hf_offline.get("status") == "pass"
+            and hf_offline.get("replay_metrics", {}).get("temporal_aliasing_accuracy", 0.0) >= 0.99,
+            "huggingface_offline_validation_passes",
+            f"status={hf_offline.get('status')}, replay={hf_offline.get('replay_metrics')}",
+        )
+    )
+    hf_files = hf_manifest.get("files", [])
+    hf_paths = {item.get("path") for item in hf_files if isinstance(item, dict)}
+    checks.append(
+        _check(
+            "dataset/MANIFEST.json" in hf_paths
+            and "model/MANIFEST.json" in hf_paths
+            and "space/MANIFEST.json" in hf_paths
+            and "dataset/data/noisy/test.jsonl" in hf_paths,
+            "evidence_and_hf_manifests_current",
+            "HF export includes split files plus per-repo manifests",
         )
     )
     checks.append(
@@ -203,7 +230,9 @@ def audit(root: Path) -> dict[str, Any]:
         _check(
             "license: mit" in hf_dataset_card
             and "configs:" in hf_dataset_card
+            and "data/noisy/test.jsonl" in hf_dataset_card
             and "library_name: pytorch" in hf_model_card
+            and "checkpoints/noisy/best.pt" in hf_model_card
             and "sdk: static" in hf_space_card,
             "huggingface_cards_scoped",
             "HF dataset/model/space cards include required metadata",
@@ -219,10 +248,12 @@ def audit(root: Path) -> dict[str, Any]:
                     "assets/readme/nanoim-hero.svg",
                     "assets/readme/release-badges.svg",
                     "assets/readme/proof-spine.svg",
-                    "local release gate 100/100",
+                    "release gate 100/100",
                     "symbolic release gate 100/100",
+                    "controlled symbolic release candidate",
+                    "external world-class validation is intentionally incomplete",
                     "Hugging Face",
-                    "Hosted CI is enabled",
+                    "public Hugging Face validation remain separate gates",
                     "Start Here For Reviewers",
                     "Personal Work Disclaimer",
                     "not affiliated with, endorsed by, sponsored by, or representative of any current or former employer",
@@ -230,6 +261,15 @@ def audit(root: Path) -> dict[str, Any]:
             ),
             "readme_launch_surface",
             "README includes visual assets, evidence badges, and personal-work disclaimer",
+        )
+    )
+    checks.append(
+        _check(
+            "94.6" not in readme
+            and "94.6" not in (root / "assets/readme/release-badges.svg").read_text(encoding="utf-8")
+            and "96.25" not in (root / "hf/space/index.html").read_text(encoding="utf-8"),
+            "no_stale_public_metric_surfaces",
+            "README, committed badge SVG, and HF Space template have no stale noisy TAA values",
         )
     )
 

@@ -10,11 +10,15 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme/release-badges.svg" alt="local release gate 100/100; symbolic release gate 100/100; mini temporal aliasing delta plus 70 percentage points; noisy multi seed temporal aliasing accuracy 94.6 percent; package build gated; no paid API keys" width="100%">
+  <strong>Current status:</strong> controlled symbolic release candidate; external world-class validation is intentionally incomplete.
 </p>
 
 <p align="center">
-  <sub>All top badges are committed local assets, not live badge-service claims. Hosted CI is enabled; private-repo CI visibility depends on collaborator access.</sub>
+  <img src="assets/readme/release-badges.svg" alt="local symbolic evidence badges: release gate 100/100; symbolic release gate 100/100; hard/noisy/Transformer temporal aliasing accuracy 100 percent; package build gated; no paid API keys" width="100%">
+</p>
+
+<p align="center">
+  <sub>Badges summarize local symbolic evidence only. They are committed assets, not live badge-service claims or external validation. Hosted CI and public Hugging Face validation remain separate gates.</sub>
 </p>
 
 ---
@@ -339,6 +343,7 @@ The current committed release artifacts report:
 | Public artifact audit | `reports/audit_release.json` | `status=pass` |
 | Release-security audit | `reports/security_audit.json` | `status=pass` |
 | Hugging Face bundle | `reports/huggingface_release_manifest.json` | dataset/model/static Space package |
+| Hugging Face offline validator | `reports/huggingface_offline_validation.json` | local bundle checksums, cards, split schema, and exported-checkpoint replay pass |
 | Release grade | `reports/release_grade.json` | `ready=true`, `100/100` |
 | Symbolic release judgement | `reports/frontier_judgement.json` | `symbolic_release_ready=true`, `100/100`; `frontier_ready` is a legacy alias |
 | Unseen-seed stress benchmark | `reports/unseen_seed_stress.json` | fresh noisy seeds `13/99/123`; min TAA `0.99375`; transcript upper bound `0.50` |
@@ -371,10 +376,11 @@ nanoIM includes local Hub-ready package templates for a dataset repo, a model re
 
 ```bash
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
 uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifest-out reports/release_bundle_manifest.json
 ```
 
-`dist/huggingface/dataset` contains the JSONL data and dataset card. `dist/huggingface/model` contains checkpoints, configs, scorecards, and a model card. `dist/huggingface/space` contains a static proof-gallery front door. The export is local-only and does not upload credentials or call the Hugging Face API.
+`dist/huggingface/dataset` contains the JSONL data and dataset card. `dist/huggingface/model` contains checkpoints, configs, scorecards, and a model card. `dist/huggingface/space` contains a static proof-gallery front door. The offline validator checks cards, repo IDs, split files, checksums, manifests, alias contracts, and exported noisy-checkpoint replay before upload. The export is local-only and does not upload credentials or call the Hugging Face API.
 
 See `docs/huggingface_release.md` and `docs/release_engineering.md` for the pre-upload checklist, `.hfignore` hygiene, SBOM/checksum bundle, and provenance workflow.
 
@@ -416,6 +422,7 @@ uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out repor
 uv run python -m nanoim.verify_release --out reports/release_verification.json
 uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
 uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
 uv run python -m nanoim.security_audit --out reports/security_audit.json
 uv run python -m nanoim.audit_release --out reports/audit_release.json
 uv run python -m nanoim.grade_release --out reports/release_grade.json
@@ -442,6 +449,8 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.0 --manifes
 | `nanoim/verify_release.py` | scientific release contract |
 | `nanoim/security_audit.py` | local release-security audit |
 | `nanoim/hf_export.py` | Hugging Face dataset/model/Space export |
+| `nanoim/hf_validate.py` | offline Hugging Face bundle validator |
+| `nanoim/hf_public_validation.py` | published Hugging Face URL validator |
 | `nanoim/release_bundle.py` | checksummed release bundle and SBOM |
 | `nanoim/audit_release.py` | public artifact audit |
 | `nanoim/grade_release.py` | machine-readable release grade |
