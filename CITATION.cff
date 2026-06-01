@@ -15,3 +15,7 @@ keywords:
   - benchmark
 license: "MIT"
 repository-code: "https://github.com/jlov7/nanoIM"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.20492362
+    description: "Zenodo DOI for nanoIM (v0.1.6 release and concept)"

@@ -18,11 +18,12 @@
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11_%7C_3.12-3776AB?logo=python&logoColor=white" alt="Python 3.11 | 3.12"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/PyTorch-2.12.0-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch 2.12.0"></a>
   <a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/managed_by-uv-DE5FE9" alt="Managed by uv"></a>
-  <a href="tests/"><img src="https://img.shields.io/badge/tests-247_passing-brightgreen?logo=pytest&logoColor=white" alt="247 tests passing"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/tests-253_passing-brightgreen?logo=pytest&logoColor=white" alt="253 tests passing"></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/pyright-nanoim%2F_clean-brightgreen" alt="pyright clean on nanoim package"></a>
   <a href="reports/release_verification.json"><img src="https://img.shields.io/badge/verify__release-pass-brightgreen" alt="verify_release pass"></a>
   <a href="reports/reproducibility.json"><img src="https://img.shields.io/badge/manifest-155_artifacts-blue" alt="155 hashed artifacts"></a>
   <a href="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml"><img src="https://github.com/jlov7/nanoIM/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://doi.org/10.5281/zenodo.20492362"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.20492362.svg" alt="DOI: 10.5281/zenodo.20492362"></a>
 </p>
 
 <p align="center">
@@ -431,7 +432,7 @@ These are correctness checks, not a self-administered quality score. Each recomp
 | Hugging Face bundle | `nanoim.hf_export` + `nanoim.hf_validate` | deterministic bundle, card/split/checksum/replay validation with explicit noisy-checkpoint replay thresholds |
 | Reproducibility | `nanoim.repro` | sha256 of every canonical source and evidence artifact |
 
-What is intentionally **not** here: there is no consented natural human-event corpus, no published Hugging Face URLs yet, no public artifact attestation while the repository remains private, and no independent external review. Those are real-world steps the repo does not pretend to have completed. Hosted CI is part of the release gate and should be checked on the published tag before public citation.
+What is intentionally **not** here: there is no consented natural human-event corpus, and no independent external review. Those are real-world steps the repo does not pretend to have completed. Hosted CI runs on every released tag and should be confirmed green before public citation.
 
 ## Human Event Bridge
 
@@ -557,14 +558,18 @@ uv run python -m nanoim.release_bundle --out dist/release/nanoim-0.1.5 --manifes
 
 ```bibtex
 @software{lovell_nanoim,
-  title = {nanoIM: A Tiny Interaction-Model Lab for Temporal Aliasing},
-  author = {Jason Lovell},
-  license = {MIT},
-  url = {https://github.com/jlov7/nanoIM}
+  title     = {nanoIM: A Tiny Interaction-Model Lab for Temporal Aliasing},
+  author    = {Jason Lovell},
+  year      = {2026},
+  version   = {0.1.6},
+  doi       = {10.5281/zenodo.20492362},
+  publisher = {Zenodo},
+  license   = {MIT},
+  url       = {https://github.com/jlov7/nanoIM}
 }
 ```
 
-See `CITATION.cff` for machine-readable citation metadata.
+See `CITATION.cff` for machine-readable citation metadata. Zenodo record: <https://doi.org/10.5281/zenodo.20492362>.
 
 ## Launch Line
 
