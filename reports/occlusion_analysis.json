@@ -1,0 +1,198 @@
+{
+  "checkpoints": {
+    "tiny_gru": "runs/hard/full/seed_7/best.pt",
+    "tiny_transformer": "runs/transformer/hard/seed_7/best.pt"
+  },
+  "data_path": "data/hard.jsonl",
+  "importance_ranking": [
+    {
+      "architecture": "tiny_transformer",
+      "field": "audio",
+      "paired_separation_drop": 0.6,
+      "taa_drop": 0.4
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "audio",
+      "paired_separation_drop": 0.6,
+      "taa_drop": 0.35
+    },
+    {
+      "architecture": "tiny_transformer",
+      "field": "visual",
+      "paired_separation_drop": 0.30000000000000004,
+      "taa_drop": 0.19999999999999996
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "visual",
+      "paired_separation_drop": 0.3666666666666667,
+      "taa_drop": 0.18333333333333335
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "background",
+      "paired_separation_drop": 0.19999999999999996,
+      "taa_drop": 0.09999999999999998
+    },
+    {
+      "architecture": "tiny_transformer",
+      "field": "background",
+      "paired_separation_drop": 0.19999999999999996,
+      "taa_drop": 0.09999999999999998
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "timing",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "model_state",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    },
+    {
+      "architecture": "tiny_gru",
+      "field": "policy",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    },
+    {
+      "architecture": "tiny_transformer",
+      "field": "timing",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    },
+    {
+      "architecture": "tiny_transformer",
+      "field": "model_state",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    },
+    {
+      "architecture": "tiny_transformer",
+      "field": "policy",
+      "paired_separation_drop": 0.09999999999999998,
+      "taa_drop": 0.050000000000000044
+    }
+  ],
+  "n_test_examples": 120,
+  "note": "Same trained checkpoints (no retraining). Each input field is replaced with its default empty value across the entire hard-suite test split, then the model is evaluated. The TAA drop and paired-separation drop measure how much each architecture relies on that field at inference time. Compare against the no_X retraining ablations in reports/hard_sweep.json to see which fields the model can compensate for in training versus which are load-bearing at inference.",
+  "results": {
+    "tiny_gru": {
+      "baseline": {
+        "action_accuracy": 1.0,
+        "n_examples": 120,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "no_audio": {
+        "action_accuracy": 0.65,
+        "n_examples": 120,
+        "paired_separation_drop": 0.6,
+        "paired_separation_rate": 0.4,
+        "taa_drop": 0.35,
+        "temporal_aliasing_accuracy": 0.65
+      },
+      "no_background": {
+        "action_accuracy": 0.9,
+        "n_examples": 120,
+        "paired_separation_drop": 0.19999999999999996,
+        "paired_separation_rate": 0.8,
+        "taa_drop": 0.09999999999999998,
+        "temporal_aliasing_accuracy": 0.9
+      },
+      "no_model_state": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_policy": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_timing": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_visual": {
+        "action_accuracy": 0.8166666666666667,
+        "n_examples": 120,
+        "paired_separation_drop": 0.3666666666666667,
+        "paired_separation_rate": 0.6333333333333333,
+        "taa_drop": 0.18333333333333335,
+        "temporal_aliasing_accuracy": 0.8166666666666667
+      }
+    },
+    "tiny_transformer": {
+      "baseline": {
+        "action_accuracy": 1.0,
+        "n_examples": 120,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "no_audio": {
+        "action_accuracy": 0.6,
+        "n_examples": 120,
+        "paired_separation_drop": 0.6,
+        "paired_separation_rate": 0.4,
+        "taa_drop": 0.4,
+        "temporal_aliasing_accuracy": 0.6
+      },
+      "no_background": {
+        "action_accuracy": 0.9,
+        "n_examples": 120,
+        "paired_separation_drop": 0.19999999999999996,
+        "paired_separation_rate": 0.8,
+        "taa_drop": 0.09999999999999998,
+        "temporal_aliasing_accuracy": 0.9
+      },
+      "no_model_state": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_policy": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_timing": {
+        "action_accuracy": 0.95,
+        "n_examples": 120,
+        "paired_separation_drop": 0.09999999999999998,
+        "paired_separation_rate": 0.9,
+        "taa_drop": 0.050000000000000044,
+        "temporal_aliasing_accuracy": 0.95
+      },
+      "no_visual": {
+        "action_accuracy": 0.8,
+        "n_examples": 120,
+        "paired_separation_drop": 0.30000000000000004,
+        "paired_separation_rate": 0.7,
+        "taa_drop": 0.19999999999999996,
+        "temporal_aliasing_accuracy": 0.8
+      }
+    }
+  },
+  "split": "test"
+}

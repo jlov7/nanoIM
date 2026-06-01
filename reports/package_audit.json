@@ -1,0 +1,170 @@
+{
+  "artifacts": {
+    "install_smoke": {
+      "commands": {
+        "console_version": {
+          "command": [
+            "<venv>/nanoim",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "0.1.5"
+        },
+        "create_env": {
+          "command": [
+            "uv",
+            "venv",
+            "--seed",
+            "--python",
+            "python3",
+            "--no-project",
+            "<venv>"
+          ],
+          "returncode": 0,
+          "stdout": "Using CPython 3.12.10 interpreter at: .venv/bin/python3\nCreating virtual environment with seed packages at: <tmp>\n + pip==26.1.2\nActivate with: source <tmp>"
+        },
+        "install": {
+          "command": [
+            "<venv>",
+            "install",
+            "--no-deps",
+            "<wheel>"
+          ],
+          "returncode": 0,
+          "stdout": "Processing ./dist/nanoim-0.1.5-py3-none-any.whl\nInstalling collected packages: nanoim\nSuccessfully installed nanoim-0.1.5"
+        },
+        "module_help": {
+          "command": [
+            "<venv>/python",
+            "-m",
+            "nanoim",
+            "--help"
+          ],
+          "returncode": 0,
+          "stdout": "usage: python -m nanoim [-h] [--version]\n\nnanoIM: a tiny symbolic interaction-model lab.\n\noptions:\n  -h, --help  show this help message and exit\n  --version   Print package version."
+        },
+        "module_version": {
+          "command": [
+            "<venv>/python",
+            "-m",
+            "nanoim",
+            "--version"
+          ],
+          "returncode": 0,
+          "stdout": "0.1.5"
+        }
+      },
+      "enabled": true,
+      "method": "uv venv --seed + venv pip install --no-deps + module/console CLI smoke"
+    },
+    "sdist": {
+      "bytes": 117625,
+      "path": "dist/nanoim-0.1.5.tar.gz",
+      "sha256": "8e2c54c11d34a274a57c60427eca218ec04fd528b421280fe41ecd47df0bfecd"
+    },
+    "wheel": {
+      "bytes": 97676,
+      "name": "nanoim",
+      "path": "dist/nanoim-0.1.5-py3-none-any.whl",
+      "requires_dist": [
+        "numpy",
+        "pyyaml",
+        "torch"
+      ],
+      "sha256": "38906a9da4a631bdc33df0e0ca1c5b79cc78ae25af71e8a214b81ebe2c2c9887",
+      "version": "0.1.5"
+    }
+  },
+  "checks": [
+    {
+      "detail": "wheel=nanoim-0.1.5-py3-none-any.whl, sdist=nanoim-0.1.5.tar.gz, failures=[]",
+      "name": "exactly_one_wheel_and_sdist",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "name": "wheel_required_modules_present",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "wheel_has_no_forbidden_paths",
+      "pass": true
+    },
+    {
+      "detail": "name=nanoim, version=0.1.5, requires=['numpy', 'pyyaml', 'torch']",
+      "name": "wheel_metadata_matches_project",
+      "pass": true
+    },
+    {
+      "detail": "[console_scripts]\nnanoim = nanoim.__main__:main",
+      "name": "wheel_console_script_present",
+      "pass": true
+    },
+    {
+      "detail": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: true\nTag: py3-none-any",
+      "name": "wheel_is_pure_python",
+      "pass": true
+    },
+    {
+      "detail": "license_path=nanoim-0.1.5.dist-info/licenses/LICENSE",
+      "name": "wheel_license_present",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "wheel_has_no_private_text",
+      "pass": true
+    },
+    {
+      "detail": "missing=[]",
+      "name": "sdist_required_files_present",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "sdist_has_no_forbidden_paths",
+      "pass": true
+    },
+    {
+      "detail": "name=nanoim, version=0.1.5",
+      "name": "sdist_metadata_matches_project",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "sdist_has_no_private_text",
+      "pass": true
+    },
+    {
+      "detail": "returncode=0, output=Using CPython 3.12.10 interpreter at: .venv/bin/python3\nCreating virtual environment with seed packages at: <tmp>\n + pip==26.1.2\nActivate with: source <tmp>",
+      "name": "wheel_smoke_venv_created",
+      "pass": true
+    },
+    {
+      "detail": "returncode=0, output=Processing ./dist/nanoim-0.1.5-py3-none-any.whl\nInstalling collected packages: nanoim\nSuccessfully installed nanoim-0.1.5",
+      "name": "wheel_installs_without_dependencies",
+      "pass": true
+    },
+    {
+      "detail": "returncode=0, output=0.1.5",
+      "name": "installed_module_cli_version_runs",
+      "pass": true
+    },
+    {
+      "detail": "returncode=0, output=0.1.5",
+      "name": "installed_console_script_version_runs",
+      "pass": true
+    },
+    {
+      "detail": "returncode=0, output=usage: python -m nanoim [-h] [--version]\n\nnanoIM: a tiny symbolic interaction-model lab.\n\noptions:\n  -h, --help  show this help message and exit\n  --version   Print package version.",
+      "name": "installed_module_cli_help_runs",
+      "pass": true
+    }
+  ],
+  "dist_dir": "dist",
+  "failures": [],
+  "scope": "Local package artifact audit. It verifies built wheel/sdist metadata, expected nanoim CLI modules, console script entry point, license inclusion, absence of obvious private/generated paths, and isolated wheel install/module/console CLI smoke behavior.",
+  "status": "pass",
+  "version": "0.1.5"
+}

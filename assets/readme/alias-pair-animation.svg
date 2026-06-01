@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">Same transcript, different next action</title>
+  <desc id="desc">An animation of one alias pair from the hard suite. Two micro-turn timelines, Trace A on the left and Trace B on the right. Both produce the identical flattened transcript "Can you review the budget draft" word by word. At the critical timestep the user_audio_state differs between traces (Trace A is hesitating, Trace B is silent), so the correct next action differs (Trace A WAIT, Trace B SPEAK). A transcript-only policy cannot distinguish the pair because the transcripts are identical.</desc>
+
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1424"/>
+      <stop offset="100%" stop-color="#07111f"/>
+    </linearGradient>
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <rect width="1000" height="520" fill="url(#bgGradient)"/>
+
+  <!-- Header -->
+  <text x="500" y="38" fill="#eef5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="600" text-anchor="middle">An alias pair. Same transcript. Different correct action.</text>
+  <text x="500" y="60" fill="#a6b3c5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">A transcript-only model receives the same input for both members and cannot separate them.</text>
+
+  <!-- Panel A (left) -->
+  <g transform="translate(40, 100)">
+    <rect width="440" height="360" rx="10" fill="#0d1727" stroke="#1c2a44" stroke-width="1"/>
+    <text x="20" y="28" fill="#9fe2bd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">TRACE A</text>
+    <text x="20" y="48" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">family: yield_detection</text>
+
+    <text x="20" y="84" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">flattened transcript</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#eef5ff">
+      <text x="20" y="108" opacity="0"><tspan>Can</tspan><animate attributeName="opacity" values="0;1;1;1;1;1;1;1;1" keyTimes="0;0.05;0.20;0.40;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="68" y="108" opacity="0"><tspan>you</tspan><animate attributeName="opacity" values="0;0;1;1;1;1;1;1;1" keyTimes="0;0.10;0.20;0.40;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="112" y="108" opacity="0"><tspan>review</tspan><animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="180" y="108" opacity="0"><tspan>the</tspan><animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="220" y="108" opacity="0"><tspan>budget</tspan><animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="288" y="108" opacity="0"><tspan>draft</tspan><animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.70;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+    </g>
+
+    <text x="20" y="158" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">user_audio_state per micro-turn (critical: t=6)</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0a1424">
+      <rect x="20"  y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="49"  y="190" text-anchor="middle">speaking</text>
+      <rect x="84"  y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="113" y="190" text-anchor="middle">speaking</text>
+      <rect x="148" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="177" y="190" text-anchor="middle">speaking</text>
+      <rect x="212" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="241" y="190" text-anchor="middle">speaking</text>
+      <rect x="276" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="305" y="190" text-anchor="middle">speaking</text>
+      <rect x="340" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="369" y="190" text-anchor="middle">speaking</text>
+      <!-- Critical timestep — Trace A: hesitation -->
+      <rect x="20" y="220" width="120" height="32" rx="6" fill="#ffb000" stroke="#ffd07a" stroke-width="2"/>
+      <text x="80" y="240" text-anchor="middle" font-size="12" font-weight="700">HESITATION</text>
+    </g>
+    <text x="156" y="240" fill="#ffd07a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">at critical timestep</text>
+
+    <text x="20" y="290" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">required next action</text>
+    <g opacity="0">
+      <rect x="20" y="304" width="180" height="44" rx="6" fill="#00a676"/>
+      <text x="110" y="334" fill="#0a1424" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800" text-anchor="middle">WAIT</text>
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.70;0.85;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Panel B (right) -->
+  <g transform="translate(520, 100)">
+    <rect width="440" height="360" rx="10" fill="#0d1727" stroke="#1c2a44" stroke-width="1"/>
+    <text x="20" y="28" fill="#b8cffd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">TRACE B</text>
+    <text x="20" y="48" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">family: yield_detection</text>
+
+    <text x="20" y="84" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">flattened transcript</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#eef5ff">
+      <text x="20" y="108" opacity="0"><tspan>Can</tspan><animate attributeName="opacity" values="0;1;1;1;1;1;1;1;1" keyTimes="0;0.05;0.20;0.40;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="68" y="108" opacity="0"><tspan>you</tspan><animate attributeName="opacity" values="0;0;1;1;1;1;1;1;1" keyTimes="0;0.10;0.20;0.40;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="112" y="108" opacity="0"><tspan>review</tspan><animate attributeName="opacity" values="0;0;0;1;1;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.55;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="180" y="108" opacity="0"><tspan>the</tspan><animate attributeName="opacity" values="0;0;0;0;1;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.70;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="220" y="108" opacity="0"><tspan>budget</tspan><animate attributeName="opacity" values="0;0;0;0;0;1;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.85;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+      <text x="288" y="108" opacity="0"><tspan>draft</tspan><animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.70;0.95;1" dur="9s" repeatCount="indefinite"/></text>
+    </g>
+
+    <text x="20" y="158" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">user_audio_state per micro-turn (critical: t=6)</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#0a1424">
+      <rect x="20"  y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="49"  y="190" text-anchor="middle">speaking</text>
+      <rect x="84"  y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="113" y="190" text-anchor="middle">speaking</text>
+      <rect x="148" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="177" y="190" text-anchor="middle">speaking</text>
+      <rect x="212" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="241" y="190" text-anchor="middle">speaking</text>
+      <rect x="276" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="305" y="190" text-anchor="middle">speaking</text>
+      <rect x="340" y="172" width="58" height="26" rx="4" fill="#4c8dff"/><text x="369" y="190" text-anchor="middle">speaking</text>
+      <!-- Critical timestep — Trace B: silence -->
+      <rect x="20" y="220" width="120" height="32" rx="6" fill="#7a8aa8" stroke="#a6b3c5" stroke-width="2"/>
+      <text x="80" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#0a1424">SILENCE</text>
+    </g>
+    <text x="156" y="240" fill="#b8cffd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">at critical timestep</text>
+
+    <text x="20" y="290" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">required next action</text>
+    <g opacity="0">
+      <rect x="20" y="304" width="180" height="44" rx="6" fill="#ff6b6b"/>
+      <text x="110" y="334" fill="#0a1424" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="800" text-anchor="middle">SPEAK</text>
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0;1;1" keyTimes="0;0.10;0.20;0.30;0.45;0.55;0.70;0.85;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Footer line -->
+  <text x="500" y="488" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" text-anchor="middle">The transcripts are identical. Only the stream state at the critical timestep differs.</text>
+  <text x="500" y="506" fill="#6b7d99" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="middle">github.com/jlov7/nanoIM</text>
+</svg>

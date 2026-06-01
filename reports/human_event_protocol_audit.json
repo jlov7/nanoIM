@@ -1,0 +1,24 @@
+{
+  "candidate_examples": {
+    "alias_ready": false,
+    "example_count": 0,
+    "failures": [],
+    "pair_count": 0
+  },
+  "candidate_examples_present": false,
+  "checks": {
+    "alias_contract_documented": true,
+    "consent_boundary_documented": true,
+    "privacy_exclusions_documented": true,
+    "protocol_doc_present": true
+  },
+  "corpus_present": false,
+  "event_count": 0,
+  "event_failures": [],
+  "failures": [],
+  "human_corpus_ready": false,
+  "schema_version": "nanoim-human-event-v0",
+  "scope_note": "This is a protocol audit. Passing without a human_corpus_ready=true corpus does not constitute real-world validation; synthetic templates or candidate examples without the alias-pair contract cannot satisfy the natural human-event corpus gate.",
+  "status": "pass",
+  "synthetic_event_count": 0
+}

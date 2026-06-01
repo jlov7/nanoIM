@@ -1,0 +1,107 @@
+{
+  "bins": [
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.0,
+      "upper": 0.1
+    },
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.1,
+      "upper": 0.2
+    },
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.2,
+      "upper": 0.3
+    },
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.3,
+      "upper": 0.4
+    },
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.4,
+      "upper": 0.5
+    },
+    {
+      "abs_gap": 0.43254029750823975,
+      "accuracy": 1.0,
+      "avg_confidence": 0.5674597024917603,
+      "count": 1,
+      "lower": 0.5,
+      "upper": 0.6
+    },
+    {
+      "abs_gap": 0.0,
+      "accuracy": 0.0,
+      "avg_confidence": 0.0,
+      "count": 0,
+      "lower": 0.6,
+      "upper": 0.7
+    },
+    {
+      "abs_gap": 0.2559557557106018,
+      "accuracy": 1.0,
+      "avg_confidence": 0.7440442442893982,
+      "count": 4,
+      "lower": 0.7,
+      "upper": 0.8
+    },
+    {
+      "abs_gap": 0.12768304347991943,
+      "accuracy": 1.0,
+      "avg_confidence": 0.8723169565200806,
+      "count": 4,
+      "lower": 0.8,
+      "upper": 0.9
+    },
+    {
+      "abs_gap": 0.013600688501699043,
+      "accuracy": 1.0,
+      "avg_confidence": 0.986399311498301,
+      "count": 151,
+      "lower": 0.9,
+      "upper": 1.0
+    }
+  ],
+  "checkpoint": "runs/noisy/full/seed_7/best.pt",
+  "eval_split": "test",
+  "failure_examples": [],
+  "failures": [],
+  "generated_at": "2026-06-01T02:44:48Z",
+  "metrics": {
+    "accuracy": 1.0,
+    "brier_score": 0.007447864311408874,
+    "expected_calibration_error": 0.025129996612668,
+    "mean_confidence": 0.974870003387332,
+    "negative_log_likelihood": 0.027524320052633368
+  },
+  "n_bins": 10,
+  "n_examples": 160,
+  "scope": "Confidence calibration audit for a symbolic micro-turn checkpoint on a held-out split. It is not a natural-interaction calibration claim.",
+  "status": "pass",
+  "suite": "noisy",
+  "thresholds": {
+    "max_brier_score": 0.03,
+    "max_expected_calibration_error": 0.1,
+    "max_negative_log_likelihood": 0.2,
+    "min_accuracy": 0.99
+  }
+}

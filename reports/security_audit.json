@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "detail": "hits=[]",
+      "name": "no_forbidden_tracked_paths",
+      "pass": true
+    },
+    {
+      "detail": "files_over_10mb=[]",
+      "name": "tracked_file_size_policy",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "secret_pattern_scan",
+      "pass": true
+    },
+    {
+      "detail": ".hfignore exists for Hub upload hygiene",
+      "name": "hfignore_present",
+      "pass": true
+    },
+    {
+      "detail": "HF dataset/model/space cards exist",
+      "name": "hf_cards_present",
+      "pass": true
+    },
+    {
+      "detail": "Dependabot configuration exists",
+      "name": "dependabot_present",
+      "pass": true
+    },
+    {
+      "detail": "Scheduled security workflow exists",
+      "name": "security_workflow_present",
+      "pass": true
+    },
+    {
+      "detail": "Tag/manual release workflow exists",
+      "name": "release_workflow_present",
+      "pass": true
+    },
+    {
+      "detail": "hits=[]",
+      "name": "no_forbidden_paths_in_git_history",
+      "pass": true
+    },
+    {
+      "detail": "expected='v0.1.5', unexpected=[]",
+      "name": "only_expected_public_version_tag",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "public_history": {
+    "checked": true,
+    "expected_public_tag": "v0.1.5",
+    "forbidden_path_hits": [],
+    "unexpected_version_tags": []
+  },
+  "status": "pass",
+  "tracked_files": 199
+}

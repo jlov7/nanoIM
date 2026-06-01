@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproduction failure, a leak in the anti-leakage tests, or a number that doesn't match the scorecard.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing. Please give enough context that someone else can reproduce the issue.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit SHA or release tag
+      description: The exact commit you saw the issue on.
+      placeholder: "ex: 0e827a3 or v0.1.5"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+      placeholder: "ex: 3.12.10"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: macOS / Linux / Windows version.
+      placeholder: "ex: macOS 14.5 Apple Silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command that triggers the issue
+      description: The exact `uv run ...` or `python -m ...` command.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual output
+      description: Paste the failing output. Trim to the relevant section.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected output
+      description: What you expected to see and where the expectation comes from (which README line, which scorecard field).
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Anything else useful — for example, whether the issue is deterministic, whether it reproduces on a fresh clone, or whether a particular environment variable is involved.

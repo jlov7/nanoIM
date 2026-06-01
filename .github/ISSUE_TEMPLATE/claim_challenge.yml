@@ -1,0 +1,50 @@
+name: Claim challenge
+description: Push back on a specific claim, an anti-leakage assertion, a destructive control, or a citation. The most valuable kind of contribution.
+title: "[claim] "
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        nanoIM exists to be argued with. The strongest contributions are the ones that try to break the central claim with evidence.
+  - type: dropdown
+    id: target
+    attributes:
+      label: What are you challenging?
+      options:
+        - The transcript-only structural ceiling (0.50 TAA, 0.00 paired separation)
+        - An anti-leakage test in tests/test_aliasing.py
+        - A destructive control drop in reports/adversarial_controls.json or transformer_hard_controls.json
+        - The LOFO generalization claim
+        - The occlusion-analysis field-importance ordering
+        - A citation in RELATED_WORK_MAP.md or paper/the_interaction_bottleneck.md
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: The exact claim you are pushing back on
+      description: Quote it from the README, paper, or scorecard JSON, with the file path or URL.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Your counter-evidence
+      description: What you ran, what you found, why the claim does not hold.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction instructions
+      description: The exact commands or code snippet so someone else can verify your finding.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Context, related work, alternate interpretations.

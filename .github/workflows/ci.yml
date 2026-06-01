@@ -1,0 +1,141 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release-security-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Check lockfile
+        run: uv lock --check
+      - name: Install dependencies
+        run: uv sync --dev --frozen
+      - name: Read package version
+        id: package_version
+        run: echo "version=$(uv run python -c 'import nanoim; print(nanoim.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Run release-security audit
+        run: uv run python -m nanoim.security_audit --out reports/security_audit.json
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - name: Check lockfile
+        run: uv lock --check
+      - name: Install dependencies
+        run: uv sync --dev --frozen
+      - name: Read package version
+        id: package_version
+        run: echo "version=$(uv run python -c 'import nanoim; print(nanoim.__version__)')" >> "$GITHUB_OUTPUT"
+      - name: Generate mini suite
+        run: uv run python -m nanoim.data.generate --suite mini --out data/mini.jsonl
+      - name: Generate hard suite
+        run: uv run python -m nanoim.data.generate --suite hard --out data/hard.jsonl
+      - name: Generate noisy suite
+        run: uv run python -m nanoim.data.generate --suite noisy --seed 7 --out data/noisy.jsonl
+      - name: Replay pilot event trace
+        run: uv run python -m nanoim.data.pilot --from-events data/pilot_events.jsonl --events data/pilot_events.jsonl --out data/pilot.jsonl
+      - name: Run tests
+        run: uv run pytest
+      - name: Build package
+        run: uv build
+      - name: Audit package artifacts
+        run: uv run python -m nanoim.package_audit --out reports/package_audit.json
+      - name: Train tiny model
+        run: uv run python -m nanoim.train --config configs/tiny.yaml
+      - name: Evaluate tiny model
+        run: uv run python -m nanoim.eval --checkpoint runs/tiny/best.pt --suite mini --out reports/scorecard.json
+      - name: Train hard model
+        run: uv run python -m nanoim.train --config configs/hard.yaml
+      - name: Evaluate hard model
+        run: uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/hard_scorecard.json
+      - name: Evaluate hard transcript baseline
+        run: uv run python -m nanoim.eval --baseline transcript --suite hard --data data/hard.jsonl --out reports/hard_transcript_scorecard.json
+      - name: Evaluate hard transcript naive Bayes baseline
+        run: uv run python -m nanoim.eval --baseline transcript_nb --suite hard --data data/hard.jsonl --out reports/hard_transcript_nb_scorecard.json
+      - name: Evaluate hard rule baseline
+        run: uv run python -m nanoim.eval --baseline rule --suite hard --data data/hard.jsonl --out reports/hard_rule_scorecard.json
+      - name: Run hard multi-seed sweep
+        run: uv run python -m nanoim.experiments.sweep --suite hard --seeds 3,7,11 --ablations 'full;small_model;no_audio;no_visual;no_background;no_policy;no_timing' --epochs 45 --data-seed 7 --out reports/hard_sweep.json
+      - name: Train Transformer hard model
+        run: uv run python -m nanoim.train --config configs/transformer_hard.yaml
+      - name: Evaluate Transformer hard model
+        run: uv run python -m nanoim.eval --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --data data/hard.jsonl --out reports/transformer_hard_scorecard.json
+      - name: Run Transformer hard controls
+        run: uv run python -m nanoim.controls --data data/hard.jsonl --checkpoint runs/transformer/hard/seed_7/best.pt --suite hard --out reports/transformer_hard_controls.json
+      - name: Train noisy model
+        run: uv run python -m nanoim.train --config configs/noisy.yaml
+      - name: Evaluate noisy model
+        run: uv run python -m nanoim.eval --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/noisy_scorecard.json
+      - name: Audit noisy checkpoint calibration
+        run: uv run python -m nanoim.calibration --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --data data/noisy.jsonl --out reports/calibration_audit.json
+      - name: Evaluate noisy transcript baseline
+        run: uv run python -m nanoim.eval --baseline transcript --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_scorecard.json
+      - name: Evaluate noisy transcript naive Bayes baseline
+        run: uv run python -m nanoim.eval --baseline transcript_nb --suite noisy --data data/noisy.jsonl --out reports/noisy_transcript_nb_scorecard.json
+      - name: Evaluate noisy rule baseline
+        run: uv run python -m nanoim.eval --baseline rule --suite noisy --data data/noisy.jsonl --out reports/noisy_rule_scorecard.json
+      - name: Evaluate hard field-lookup baseline
+        run: uv run python -m nanoim.eval --baseline field_lookup --suite hard --data data/hard.jsonl --out reports/hard_field_lookup_scorecard.json
+      - name: Evaluate noisy field-lookup baseline
+        run: uv run python -m nanoim.eval --baseline field_lookup --suite noisy --data data/noisy.jsonl --out reports/noisy_field_lookup_scorecard.json
+      - name: Evaluate pilot checkpoint transfer
+        run: uv run python -m nanoim.eval --checkpoint runs/hard/full/seed_7/best.pt --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_scorecard.json
+      - name: Evaluate pilot rule harness
+        run: uv run python -m nanoim.eval --baseline rule --suite pilot --data data/pilot.jsonl --eval-split all --out reports/pilot_rule_scorecard.json
+      - name: Run noisy multi-seed sweep
+        run: uv run python -m nanoim.experiments.sweep --suite noisy --seeds 3,7,11 --ablations 'full;no_timing;no_audio;no_visual;no_background;no_policy' --epochs 120 --data-seed 7 --out reports/noisy_sweep.json
+      - name: Run adversarial controls
+        run: uv run python -m nanoim.controls --data data/noisy.jsonl --checkpoint runs/noisy/full/seed_7/best.pt --suite noisy --out reports/adversarial_controls.json
+      - name: Render timeline
+        run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline.html
+      - name: Render timeline gallery
+        run: uv run python -m nanoim.viz.render --run reports/example_trace.jsonl --out reports/timeline_gallery.html
+      - name: Verify release evidence
+        run: uv run python -m nanoim.verify_release --out reports/release_verification.json
+      - name: Audit human event protocol
+        run: uv run python -m nanoim.data.human_protocol --out reports/human_event_protocol_audit.json
+      - name: Restore committed release packet inputs
+        run: |
+          git restore --source=HEAD -- \
+            runs/tiny/best.pt \
+            runs/hard/full/seed_7/best.pt \
+            runs/noisy/full/seed_7/best.pt \
+            runs/transformer/hard/seed_7/best.pt \
+            reports/hard_scorecard.json \
+            reports/noisy_scorecard.json \
+            reports/transformer_hard_scorecard.json \
+            reports/hard_field_lookup_scorecard.json \
+            reports/noisy_field_lookup_scorecard.json \
+            reports/hard_sweep.json \
+            reports/noisy_sweep.json \
+            reports/calibration_audit.json \
+            reports/release_verification.json
+      - name: Build Hugging Face publication bundle
+        run: uv run python -m nanoim.hf_export --out dist/huggingface --manifest-out reports/huggingface_release_manifest.json
+      - name: Validate local Hugging Face bundle offline
+        run: uv run python -m nanoim.hf_validate --bundle dist/huggingface --manifest reports/huggingface_release_manifest.json --out reports/huggingface_offline_validation.json
+      - name: Run release-security audit
+        run: uv run python -m nanoim.security_audit --out reports/security_audit.json
+      - name: Hash release artifacts
+        run: uv run python -m nanoim.repro --out reports/reproducibility.json
+      - name: Build checksummed release bundle
+        run: uv run python -m nanoim.release_bundle --out "dist/release/nanoim-${{ steps.package_version.outputs.version }}" --manifest-out reports/release_bundle_manifest.json
+      - name: Upload release bundle artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: nanoim-${{ steps.package_version.outputs.version }}-release-bundle
+          path: dist/release/nanoim-${{ steps.package_version.outputs.version }}
+          if-no-files-found: error

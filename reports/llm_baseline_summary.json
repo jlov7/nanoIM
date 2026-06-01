@@ -1,0 +1,79 @@
+{
+  "max_paired_separation": 0.0,
+  "max_taa": 0.20833333333333334,
+  "models": [
+    {
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "model": "gemma4:26b",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_gemma4_26b.json",
+      "temporal_aliasing_accuracy": 0.20833333333333334,
+      "wall_seconds": 775.8745369911194
+    },
+    {
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "model": "glm-4.7-flash",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_glm_4_7_flash.json",
+      "temporal_aliasing_accuracy": 0.11666666666666667,
+      "wall_seconds": 2300.2106478214264
+    },
+    {
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "model": "llama3.2:3b",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_llama3_2_3b.json",
+      "temporal_aliasing_accuracy": 0.20833333333333334,
+      "wall_seconds": 17.99717617034912
+    },
+    {
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "model": "phi4:14b",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_phi4_14b.json",
+      "temporal_aliasing_accuracy": 0.13333333333333333,
+      "wall_seconds": 35.01698017120361
+    },
+    {
+      "endpoint": "http://127.0.0.1:1234/v1",
+      "model": "qwen3-14b-mlx",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_qwen3_14b_mlx.json",
+      "temporal_aliasing_accuracy": 0.15833333333333333,
+      "wall_seconds": 675.7596969604492
+    },
+    {
+      "endpoint": "http://127.0.0.1:1234/v1",
+      "model": "qwen3-30b-a3b-mlx",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_qwen3_30b_a3b_mlx.json",
+      "temporal_aliasing_accuracy": 0.18333333333333332,
+      "wall_seconds": 467.27781081199646
+    },
+    {
+      "endpoint": "http://127.0.0.1:11434/v1",
+      "model": "qwen3:4b",
+      "n_examples": 120,
+      "n_pairs": 60,
+      "paired_separation_rate": 0.0,
+      "report": "llm_baseline_qwen3_4b.json",
+      "temporal_aliasing_accuracy": 0.13333333333333333,
+      "wall_seconds": 953.6574487686157
+    }
+  ],
+  "n_models": 7,
+  "note": "Aggregate of per-model transcript-only LLM baselines on the hard-suite test split. Every modern open-weights LLM hits paired separation 0.000, consistent with the structural argument that any deterministic transcript-only policy is capped at 0.500 TAA on balanced alias pairs. Reproduce per-model with `python -m nanoim.experiments.llm_baseline` and regenerate this summary with `python -m nanoim.experiments.llm_baseline_summary`.",
+  "transcript_oracle_temporal_aliasing_accuracy": 0.5
+}

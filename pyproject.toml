@@ -1,0 +1,70 @@
+[project]
+name = "nanoim"
+version = "0.1.5"
+description = "A tiny from-scratch interaction-model lab for temporal aliasing."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [
+  { name = "Jason Lovell" },
+]
+license = "MIT"
+keywords = [
+  "interaction-models",
+  "temporal-aliasing",
+  "dialogue",
+  "machine-learning",
+  "pytorch",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=2.4.6",
+  "pyyaml>=6.0.2",
+  "torch>=2.5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jlov7/nanoIM"
+Repository = "https://github.com/jlov7/nanoIM"
+Issues = "https://github.com/jlov7/nanoIM/issues"
+
+[project.scripts]
+nanoim = "nanoim.__main__:main"
+
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nanoim*"]
+exclude = ["data*", "reports*", "runs*", "paper*", "docs*", "assets*", "configs*", "tests*"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+# Scope pyright to the package surface only. Test files use loose typing on
+# dict[str, object] returns (indexing into JSON-shaped dicts where the value
+# type cant be inferred locally) which produces noise without flagging any
+# real correctness issue. Run pyright on tests manually if you want to see them.
+include = ["nanoim"]
+exclude = ["tests", "dist", "drafts", ".venv", "**/__pycache__"]
+# torchs stubs do not export everyday names like torch.tensor/torch.device in
+# __all__; this is a well-known pyright/PyTorch interaction, not a real
+# correctness issue.
+reportPrivateImportUsage = false

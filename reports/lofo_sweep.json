@@ -1,0 +1,896 @@
+{
+  "note": "Leave-one-family-out generalization on the hard suite. For each held-out family the tiny GRU is retrained from scratch across multiple seeds, and the tiny Transformer is retrained for at least one seed. The rule harness has no training step (its fit is a no-op) so it transfers trivially. The field-lookup table is fit on the filtered training pool and falls back to its global default action on stream keys it has never seen.",
+  "per_family": [
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "yield_detection",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.5555555555555555,
+        "temporal_aliasing_accuracy_mean": 0.7777777777777778,
+        "temporal_aliasing_accuracy_std": 0.2545875386086578
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 1.0,
+          "n_examples": 12,
+          "paired_separation_rate": 1.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 1.0,
+          "train_seconds": 3.8969900608062744
+        },
+        {
+          "action_accuracy": 0.8333333333333334,
+          "n_examples": 12,
+          "paired_separation_rate": 0.6666666666666666,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.8333333333333334,
+          "train_seconds": 2.9100799560546875
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.8750510215759277
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 4.4201438426971436
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9240498542785645
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 4.477093935012817
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "hesitation_handling",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.915282964706421
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.8530919551849365
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.978731870651245
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.938533067703247
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.961082935333252
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9040119647979736
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "barge_in_recovery",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.117461919784546
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.967449903488159
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.94045090675354
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.8263790607452393
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.8535029888153076
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.9198760986328125
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "user_self_correction",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.3333333333333333,
+        "temporal_aliasing_accuracy_mean": 0.3333333333333333,
+        "temporal_aliasing_accuracy_std": 0.5773502691896258
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.9933159351348877
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.909209966659546
+        },
+        {
+          "action_accuracy": 1.0,
+          "n_examples": 12,
+          "paired_separation_rate": 1.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 1.0,
+          "train_seconds": 3.375488042831421
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.3333333333333333,
+        "temporal_aliasing_accuracy_std": 0.2886751345948129
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9565820693969727
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.965057134628296
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.93451189994812
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      },
+      "held_out_family": "backchannel_timing",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.948579788208008
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.9323439598083496
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.895514726638794
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 4.484822988510132
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9566149711608887
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.821995973587036
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "clarification_timing",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.2222222222222222,
+        "temporal_aliasing_accuracy_mean": 0.6111111111111112,
+        "temporal_aliasing_accuracy_std": 0.1924500897298753
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.86899471282959
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.8965110778808594
+        },
+        {
+          "action_accuracy": 0.8333333333333334,
+          "n_examples": 12,
+          "paired_separation_rate": 0.6666666666666666,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.8333333333333334,
+          "train_seconds": 2.9332070350646973
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.5,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9124808311462402
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 4.41275691986084
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 3.9331259727478027
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      },
+      "held_out_family": "visual_cue_trigger",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.4444444444444444,
+        "temporal_aliasing_accuracy_mean": 0.7222222222222222,
+        "temporal_aliasing_accuracy_std": 0.2545875386086578
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.6666666666666666,
+          "n_examples": 12,
+          "paired_separation_rate": 0.3333333333333333,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.6666666666666666,
+          "train_seconds": 2.7895259857177734
+        },
+        {
+          "action_accuracy": 1.0,
+          "n_examples": 12,
+          "paired_separation_rate": 1.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 1.0,
+          "train_seconds": 2.899132251739502
+        },
+        {
+          "action_accuracy": 0.5,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.5,
+          "train_seconds": 2.915832042694092
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.1111111111111111,
+        "temporal_aliasing_accuracy_mean": 0.2222222222222222,
+        "temporal_aliasing_accuracy_std": 0.09622504486493763
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.16666666666666666,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.16666666666666666,
+          "train_seconds": 4.044151067733765
+        },
+        {
+          "action_accuracy": 0.3333333333333333,
+          "n_examples": 12,
+          "paired_separation_rate": 0.3333333333333333,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.3333333333333333,
+          "train_seconds": 4.103627920150757
+        },
+        {
+          "action_accuracy": 0.16666666666666666,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.16666666666666666,
+          "train_seconds": 4.438006162643433
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      },
+      "held_out_family": "approval_interruption",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.586700916290283
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.8987441062927246
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.7941298484802246
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.9076430797576904
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.9201278686523438
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.930183172225952
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      },
+      "held_out_family": "async_tool_weaving",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.9234838485717773
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.4632179737091064
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.878298044204712
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 4.138556241989136
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.9372761249542236
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.958101987838745
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.5,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.5
+      }
+    },
+    {
+      "field_lookup": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      },
+      "held_out_family": "background_result_integration",
+      "n_heldout_examples": 12,
+      "n_train_examples": 108,
+      "rule_harness": {
+        "action_accuracy": 1.0,
+        "n_examples": 12,
+        "paired_separation_rate": 1.0,
+        "temporal_aliasing_accuracy": 1.0
+      },
+      "tiny_gru_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_gru_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.889650821685791
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 2.921506881713867
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.1515378952026367
+        }
+      ],
+      "tiny_transformer_aggregate": {
+        "n_seeds": 3,
+        "paired_separation_rate_mean": 0.0,
+        "temporal_aliasing_accuracy_mean": 0.0,
+        "temporal_aliasing_accuracy_std": 0.0
+      },
+      "tiny_transformer_per_seed": [
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 3,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 4.200393915176392
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 7,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 4.147319078445435
+        },
+        {
+          "action_accuracy": 0.0,
+          "n_examples": 12,
+          "paired_separation_rate": 0.0,
+          "seed": 11,
+          "temporal_aliasing_accuracy": 0.0,
+          "train_seconds": 3.832711935043335
+        }
+      ],
+      "transcript_majority": {
+        "action_accuracy": 0.0,
+        "n_examples": 12,
+        "paired_separation_rate": 0.0,
+        "temporal_aliasing_accuracy": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "field_lookup_mean_paired_separation_rate": 0.0,
+    "field_lookup_mean_temporal_aliasing_accuracy": 0.3,
+    "gru_seeds": [
+      3,
+      7,
+      11
+    ],
+    "rule_harness_mean_paired_separation_rate": 1.0,
+    "rule_harness_mean_temporal_aliasing_accuracy": 1.0,
+    "tiny_gru_mean_paired_separation_rate": 0.15555555555555553,
+    "tiny_gru_mean_temporal_aliasing_accuracy": 0.34444444444444444,
+    "tiny_transformer_mean_paired_separation_rate": 0.01111111111111111,
+    "tiny_transformer_mean_temporal_aliasing_accuracy": 0.25555555555555554,
+    "transcript_majority_mean_temporal_aliasing_accuracy": 0.3,
+    "transformer_seeds": [
+      3,
+      7,
+      11
+    ]
+  }
+}

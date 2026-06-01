@@ -1,0 +1,316 @@
+{
+  "claim_boundary": "The bundle publishes a controlled symbolic temporal-aliasing artifact. It does not claim natural audio/video understanding or human-subject validation.",
+  "files": [
+    {
+      "bytes": 78,
+      "path": "dataset/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 614,
+      "path": "dataset/CITATION.cff",
+      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+    },
+    {
+      "bytes": 2730,
+      "path": "dataset/DATASET_CARD.md",
+      "sha256": "a59cb8e4b3db22cf34f8d38400820705397ed7a4625abd046ca896cb28554986"
+    },
+    {
+      "bytes": 1069,
+      "path": "dataset/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 3369,
+      "path": "dataset/MANIFEST.json",
+      "sha256": "3dba8356697a2a3c86b48357c4fb82fd9a0e7c6632b22278dd8a4e67a3496d22"
+    },
+    {
+      "bytes": 3175,
+      "path": "dataset/README.md",
+      "sha256": "f99b9bbfba157e348bfe1f553261c2e6dc06070bf556a06ccc4538995acc752a"
+    },
+    {
+      "bytes": 1863,
+      "path": "dataset/SHA256SUMS",
+      "sha256": "0c8da6aaa7172bd9363c22f48f8c2300327cea9016c27a09f7044d3639f83680"
+    },
+    {
+      "bytes": 608744,
+      "path": "dataset/data/hard/test.jsonl",
+      "sha256": "3ee8b3a6deb5e638d93ef1911683e4e4343b46205f07f3674a78d32e8b38c12b"
+    },
+    {
+      "bytes": 608084,
+      "path": "dataset/data/hard/train.jsonl",
+      "sha256": "532541037f5a1b33499899755196d3fa3533a3a170ffaba6450c88f89e2bb89a"
+    },
+    {
+      "bytes": 608144,
+      "path": "dataset/data/hard/validation.jsonl",
+      "sha256": "6cfa4b63d3f096cdb6bd350afb0f36452c1febdceb8fa98ff20d297b8a68613e"
+    },
+    {
+      "bytes": 1824972,
+      "path": "dataset/data/hard.jsonl",
+      "sha256": "c8a85c2acedb537ac3338850cdf0a3b103ec2c24e9712457605f7dfd1f59fbaa"
+    },
+    {
+      "bytes": 205416,
+      "path": "dataset/data/mini/test.jsonl",
+      "sha256": "8f80bb46d5464ee05e25dbd834415c55f49e62bcb94178f2800f8d5fd96f47e9"
+    },
+    {
+      "bytes": 205176,
+      "path": "dataset/data/mini/train.jsonl",
+      "sha256": "c9cb6ede48b1a8613b3e894137e3b7a8a344afe759bd90223dbb5f61850e6821"
+    },
+    {
+      "bytes": 205236,
+      "path": "dataset/data/mini/validation.jsonl",
+      "sha256": "2d0b7f6501b67aee19d5147cdeed5125ae20c4da6df3fbef5a14b8bc2839b08a"
+    },
+    {
+      "bytes": 615828,
+      "path": "dataset/data/mini.jsonl",
+      "sha256": "8959c0e814ed9d6094ac347b516b0cb4b3bfbe620495084e80fe5e6e62a2df29"
+    },
+    {
+      "bytes": 1291812,
+      "path": "dataset/data/noisy/test.jsonl",
+      "sha256": "42dfc37e380fef27e4d842ae4430cfe5410d94ff736530fc1e796dc7e088c5c4"
+    },
+    {
+      "bytes": 1291736,
+      "path": "dataset/data/noisy/train.jsonl",
+      "sha256": "c4e9956290dc9236e3f289796aeae117d2fcb6cb4e6fefb587290201316d985d"
+    },
+    {
+      "bytes": 1291504,
+      "path": "dataset/data/noisy/validation.jsonl",
+      "sha256": "00813b7299dfc45a11540130aa375dc3eb5af25c605c7277803c30ac605851fb"
+    },
+    {
+      "bytes": 3875052,
+      "path": "dataset/data/noisy.jsonl",
+      "sha256": "29641b5a08b594357836dda30aab2d2b0594f08c21910aefb75c9de615da92ed"
+    },
+    {
+      "bytes": 21405,
+      "path": "dataset/data/pilot/test.jsonl",
+      "sha256": "94779a84f8e59c795779a96d62ec0a4715c521ff6eb8ecf0639f47f2b794881e"
+    },
+    {
+      "bytes": 21405,
+      "path": "dataset/data/pilot.jsonl",
+      "sha256": "94779a84f8e59c795779a96d62ec0a4715c521ff6eb8ecf0639f47f2b794881e"
+    },
+    {
+      "bytes": 757,
+      "path": "dataset/data/pilot_events.jsonl",
+      "sha256": "1e3105117c58bdea1b99777731ce0c3d9972ed63edda7e392a76da312be9dd98"
+    },
+    {
+      "bytes": 2309,
+      "path": "dataset/docs/schema.md",
+      "sha256": "69968237f82e0529a26e567a0e2a160edeef30267fb99e16729d897c396b089f"
+    },
+    {
+      "bytes": 78,
+      "path": "model/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 614,
+      "path": "model/CITATION.cff",
+      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+    },
+    {
+      "bytes": 1069,
+      "path": "model/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 3632,
+      "path": "model/MANIFEST.json",
+      "sha256": "3ce32468d02df294b5eef047cadddc08eedced6c4c674d77a44edd90cb1fd41f"
+    },
+    {
+      "bytes": 2872,
+      "path": "model/MODEL_CARD.md",
+      "sha256": "ba2d3453ab69066d660d1dba47e8351d83a211bf8e3eff711dc84f937a2b0539"
+    },
+    {
+      "bytes": 4593,
+      "path": "model/README.md",
+      "sha256": "e593e2ca0f9c75295023ff7307464e88b580e207a0b4549a088935a03a7e11b0"
+    },
+    {
+      "bytes": 2079,
+      "path": "model/SHA256SUMS",
+      "sha256": "2648378bb801b6622dedaf01c010790dd633b559d9a2dbd8ba7005fc1a8dda22"
+    },
+    {
+      "bytes": 287665,
+      "path": "model/checkpoints/hard/best.pt",
+      "sha256": "711c50d5f28a4ebb7ab85432ba895a1fa90083ca73774055b4a272c3fc23f62d"
+    },
+    {
+      "bytes": 493617,
+      "path": "model/checkpoints/noisy/best.pt",
+      "sha256": "62d0da9d97306327fd9021580ff2bdd60219e239beb01a199db7381e9a47a4da"
+    },
+    {
+      "bytes": 89329,
+      "path": "model/checkpoints/tiny/best.pt",
+      "sha256": "0b2a38edc8216ccc4a15c9b865fcf2f1499b4e3956e1e9c294553013aa8a3872"
+    },
+    {
+      "bytes": 1079603,
+      "path": "model/checkpoints/transformer_hard/best.pt",
+      "sha256": "136e98843cfb93a2dc74e613bd0571fafb360c75bfdb99b42606be776dfdcd91"
+    },
+    {
+      "bytes": 365,
+      "path": "model/configs/hard.yaml",
+      "sha256": "4f19eed2140f3aa5fea85cee2a9dee0293f1635c9c7903830c9187fb6a06ed15"
+    },
+    {
+      "bytes": 368,
+      "path": "model/configs/noisy.yaml",
+      "sha256": "60e82d0c91a0cfc42c9f4f0d628cda742f374d83275c2579553a6994081554d3"
+    },
+    {
+      "bytes": 288,
+      "path": "model/configs/tiny.yaml",
+      "sha256": "acfdbb709c34b5a9f386684dc50ed8dc7d3bc598ee38e2fb09534bc9dca27e77"
+    },
+    {
+      "bytes": 458,
+      "path": "model/configs/transformer_hard.yaml",
+      "sha256": "801db94cbd5984e7fc6ebfe5cbe51cd99fe5989b869d303096f5fff8a875a26c"
+    },
+    {
+      "bytes": 2362,
+      "path": "model/reports/calibration_audit.json",
+      "sha256": "9e09f33d74c8320ab8d13db309db5e6b519c80b92d3cc648cea10b516604e8b4"
+    },
+    {
+      "bytes": 11948,
+      "path": "model/reports/hard_field_lookup_scorecard.json",
+      "sha256": "264e9ff60b2ed55ade2ab7b01c10319aaad445461675dc062704d655095dd34d"
+    },
+    {
+      "bytes": 11994,
+      "path": "model/reports/hard_scorecard.json",
+      "sha256": "cf5a6ea96dd95105c1dabeb7f2433392080d21b1d4ff9b440a4dfd34e4814a2a"
+    },
+    {
+      "bytes": 73284,
+      "path": "model/reports/hard_sweep.json",
+      "sha256": "d135df0e2f13377c35f866b5367df0e37af9d9ecf4ebd4a68d88ac3ac743c1e2"
+    },
+    {
+      "bytes": 11823,
+      "path": "model/reports/noisy_field_lookup_scorecard.json",
+      "sha256": "d7a659c6e854c8bd78a1f56e8d4ea4ec16fb71de57b0e4f17f8ece8c4b0a86e9"
+    },
+    {
+      "bytes": 12056,
+      "path": "model/reports/noisy_scorecard.json",
+      "sha256": "8f0463e728d6c6a15f9876c9e3d5af44f898f37a5570226f2e8e13c7842dfa1e"
+    },
+    {
+      "bytes": 67673,
+      "path": "model/reports/noisy_sweep.json",
+      "sha256": "a15ae70023d231307c5a8d5763f4e45c1c2b5cca5e333f06b739dfdbcf34fd7c"
+    },
+    {
+      "bytes": 5642,
+      "path": "model/reports/release_verification.json",
+      "sha256": "b44ab3860f48fd9a1586564c7572e933b21cc4090db7b29edbf6d48a33e76f00"
+    },
+    {
+      "bytes": 12017,
+      "path": "model/reports/transformer_hard_scorecard.json",
+      "sha256": "755f4bb6e1958a09038e50204371d9c505923d58c2e6505f049f1fecf339fbca"
+    },
+    {
+      "bytes": 78,
+      "path": "space/.hfignore",
+      "sha256": "b6b9ab7bbfca1e94b9cc2ed114495b903453124409b164d398b570523a6c4958"
+    },
+    {
+      "bytes": 1069,
+      "path": "space/LICENSE",
+      "sha256": "bba3001293375ea874b17b15bd82402110228db2f97011d5139fa565a463cbe2"
+    },
+    {
+      "bytes": 1168,
+      "path": "space/MANIFEST.json",
+      "sha256": "014ac250a763a651c30bcdd570827d73262c07c10f9823351e198c4cfd904297"
+    },
+    {
+      "bytes": 620,
+      "path": "space/README.md",
+      "sha256": "29b3656271fc3a5d63fe761add73f97772d88b4337e92c3ab585fbbbf893de7c"
+    },
+    {
+      "bytes": 645,
+      "path": "space/SHA256SUMS",
+      "sha256": "249f2072be4f367978077250a5783238f596230d568caac814ac76e7dfd49501"
+    },
+    {
+      "bytes": 6271,
+      "path": "space/assets/nanoim-hero.svg",
+      "sha256": "f1a7e7581c19b117e38ad8a1bc06a097907ac3fd3155bb965ae9db0bd20f1b95"
+    },
+    {
+      "bytes": 4659,
+      "path": "space/index.html",
+      "sha256": "efe34911a1c59fc78dafb5e86f5010d5800e073da7b8fb1ba08eacd8f4b20900"
+    },
+    {
+      "bytes": 4244,
+      "path": "space/release_summary.md",
+      "sha256": "31ccb2ec55b7bf9b00b365e5042975279f573550377ba552f6af73e45bd44545"
+    },
+    {
+      "bytes": 22845,
+      "path": "space/timeline_gallery.html",
+      "sha256": "7e7ae915e174539494824a4abe71988d79f2f29a676c030a20135d22efff89c7"
+    }
+  ],
+  "generated_at": "2026-06-01T13:07:04Z",
+  "repos": {
+    "dataset": {
+      "card": "README.md",
+      "configs": [
+        "mini",
+        "hard",
+        "noisy",
+        "pilot"
+      ],
+      "path": "dist/huggingface/dataset",
+      "repo_id": "jlov7/nanoim-symbolic",
+      "type": "dataset"
+    },
+    "model": {
+      "card": "README.md",
+      "library_name": "pytorch",
+      "path": "dist/huggingface/model",
+      "repo_id": "jlov7/nanoim-microturn-tiny",
+      "type": "model"
+    },
+    "space": {
+      "app_file": "index.html",
+      "card": "README.md",
+      "path": "dist/huggingface/space",
+      "repo_id": "jlov7/nanoim-temporal-aliasing-gallery",
+      "sdk": "static",
+      "type": "space"
+    }
+  },
+  "scope": "Local Hugging Face publication bundle. No upload is performed by this command."
+}

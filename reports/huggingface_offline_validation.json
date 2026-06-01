@@ -1,0 +1,121 @@
+{
+  "bundle": "dist/huggingface",
+  "checks": [
+    {
+      "detail": "dist/huggingface",
+      "name": "repo_dirs_present",
+      "pass": true
+    },
+    {
+      "detail": "files=21, mismatches=[]",
+      "name": "dataset_manifest_matches_files",
+      "pass": true
+    },
+    {
+      "detail": "files=22, mismatches=[]",
+      "name": "dataset_sha256sums_match_files",
+      "pass": true
+    },
+    {
+      "detail": "files=22, mismatches=[]",
+      "name": "model_manifest_matches_files",
+      "pass": true
+    },
+    {
+      "detail": "files=23, mismatches=[]",
+      "name": "model_sha256sums_match_files",
+      "pass": true
+    },
+    {
+      "detail": "files=7, mismatches=[]",
+      "name": "space_manifest_matches_files",
+      "pass": true
+    },
+    {
+      "detail": "files=8, mismatches=[]",
+      "name": "space_sha256sums_match_files",
+      "pass": true
+    },
+    {
+      "detail": "configs=['hard', 'mini', 'noisy', 'pilot'], failures=[]",
+      "name": "dataset_configs_load_and_preserve_alias_contract",
+      "pass": true
+    },
+    {
+      "detail": "{\"dataset_license\": true, \"model_dataset_ref\": true, \"space_dataset_ref\": true, \"space_model_ref\": true, \"space_static\": true}",
+      "name": "cards_reference_expected_repo_ids",
+      "pass": true
+    },
+    {
+      "detail": "{\"entries\": [\"nanoim-microturn-tiny-gru-hard\", \"nanoim-microturn-tiny-gru-mini\", \"nanoim-microturn-tiny-gru-noisy\", \"nanoim-microturn-tiny-transformer-hard\"], \"extra_names\": [], \"missing_metrics\": [], \"missing_names\": [], \"missing_paths\": []}",
+      "name": "model_card_covers_exported_checkpoints",
+      "pass": true
+    },
+    {
+      "detail": "index.html links timeline gallery",
+      "name": "space_static_assets_present",
+      "pass": true
+    },
+    {
+      "detail": "files=56, mismatches=[]",
+      "name": "top_level_manifest_matches_export",
+      "pass": true
+    },
+    {
+      "detail": "{\"metrics\": {\"delta_vs_transcript_oracle\": 0.5, \"paired_separation_rate\": 1.0, \"temporal_aliasing_accuracy\": 1.0, \"transcript_oracle_temporal_aliasing_accuracy\": 0.5}, \"thresholds\": {\"max_transcript_oracle_temporal_aliasing_accuracy\": 0.5, \"min_paired_separation_rate\": 0.97, \"min_temporal_aliasing_accuracy\": 0.98}}",
+      "name": "exported_noisy_checkpoint_replays",
+      "pass": true
+    }
+  ],
+  "dataset_summary": {
+    "hard": {
+      "pairs": 180,
+      "rows": 360,
+      "splits": {
+        "test": 120,
+        "train": 120,
+        "validation": 120
+      }
+    },
+    "mini": {
+      "pairs": 60,
+      "rows": 120,
+      "splits": {
+        "test": 40,
+        "train": 40,
+        "validation": 40
+      }
+    },
+    "noisy": {
+      "pairs": 240,
+      "rows": 480,
+      "splits": {
+        "test": 160,
+        "train": 160,
+        "validation": 160
+      }
+    },
+    "pilot": {
+      "pairs": 2,
+      "rows": 4,
+      "splits": {
+        "test": 4
+      }
+    }
+  },
+  "expected_repos": {
+    "dataset": "jlov7/nanoim-symbolic",
+    "model": "jlov7/nanoim-microturn-tiny",
+    "space": "jlov7/nanoim-temporal-aliasing-gallery"
+  },
+  "failures": [],
+  "manifest": "reports/huggingface_release_manifest.json",
+  "replay_metrics": {
+    "delta_vs_transcript_oracle": 0.5,
+    "paired_separation_rate": 1.0,
+    "temporal_aliasing_accuracy": 1.0,
+    "transcript_oracle_temporal_aliasing_accuracy": 0.5
+  },
+  "scope": "Offline validation of the local Hugging Face dataset/model/static Space export. This is not public Hub URL validation.",
+  "status": "pass"
+}

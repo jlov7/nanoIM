@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">The transcript ceiling: TAA vs paired separation across methods</title>
+  <desc id="desc">Scatter plot. Transcript-only methods cluster at paired separation 0.000 and temporal aliasing accuracy at or below 0.500. Stream-aware methods (rule harness, field-lookup table, tiny GRU, tiny Transformer) cluster at 1.000 / 1.000. The structural ceiling for any transcript-only policy is marked by a dashed line at TAA 0.500.</desc>
+
+  <!-- Background -->
+  <rect width="720" height="460" fill="#07111f"/>
+
+  <!-- Grid + axes area: plot region 80,40 to 660,360 -->
+  <!-- Gridlines -->
+  <g stroke="#1c2a44" stroke-width="1">
+    <line x1="80" y1="40"  x2="660" y2="40"/>
+    <line x1="80" y1="120" x2="660" y2="120"/>
+    <line x1="80" y1="200" x2="660" y2="200"/>
+    <line x1="80" y1="280" x2="660" y2="280"/>
+    <line x1="80" y1="360" x2="660" y2="360"/>
+    <line x1="80"  y1="40" x2="80"  y2="360"/>
+    <line x1="225" y1="40" x2="225" y2="360"/>
+    <line x1="370" y1="40" x2="370" y2="360"/>
+    <line x1="515" y1="40" x2="515" y2="360"/>
+    <line x1="660" y1="40" x2="660" y2="360"/>
+  </g>
+
+  <!-- Structural ceiling at TAA = 0.50 (x = 80 + 0.5*580 = 370) -->
+  <line x1="370" y1="40" x2="370" y2="360" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="6,5" opacity="0.9"/>
+  <text x="378" y="58" fill="#ff6b6b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">transcript oracle bound</text>
+
+  <!-- Axis labels -->
+  <!-- Y axis label: paired separation -->
+  <text x="-200" y="28" fill="#a6b3c5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" transform="rotate(-90)" text-anchor="middle">paired separation rate</text>
+  <text x="60" y="44" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">1.000</text>
+  <text x="60" y="124" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">0.750</text>
+  <text x="60" y="204" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">0.500</text>
+  <text x="60" y="284" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">0.250</text>
+  <text x="60" y="364" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">0.000</text>
+
+  <!-- X axis label: TAA -->
+  <text x="370" y="400" fill="#a6b3c5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">temporal aliasing accuracy</text>
+  <text x="80" y="380" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">0.00</text>
+  <text x="225" y="380" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">0.25</text>
+  <text x="370" y="380" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">0.50</text>
+  <text x="515" y="380" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">0.75</text>
+  <text x="660" y="380" fill="#a6b3c5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">1.00</text>
+
+  <!-- Title bar -->
+  <text x="80" y="28" fill="#eef5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Hard suite, held-out test split</text>
+
+  <!-- Coordinate helper: x = 80 + TAA*580, y = 360 - paired*320 -->
+  <!-- Transcript-only cluster (paired = 0.000) -->
+  <!-- Transcript majority at (0.300, 0.000) -> x=254, y=360 -->
+  <g>
+    <circle cx="254" cy="360" r="7" fill="#ff6b6b" stroke="#07111f" stroke-width="2"/>
+    <text x="244" y="345" fill="#ffb3b3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">majority</text>
+  </g>
+  <!-- Transcript naive Bayes at (0.467, 0.000) -> x=351, y=360 -->
+  <g>
+    <circle cx="351" cy="360" r="7" fill="#ff6b6b" stroke="#07111f" stroke-width="2"/>
+    <text x="351" y="345" fill="#ffb3b3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">naive Bayes</text>
+  </g>
+  <!-- Transcript oracle at (0.500, 0.000) -> x=370, y=360 -->
+  <g>
+    <circle cx="370" cy="360" r="9" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+    <text x="378" y="378" fill="#ffb3b3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">oracle bound</text>
+  </g>
+
+  <!-- Stream-aware cluster at (1.000, 1.000) -> x=660, y=40 -->
+  <!-- Slight jitter so the four points are visible -->
+  <g>
+    <circle cx="660" cy="40" r="9" fill="#00a676" stroke="#07111f" stroke-width="2"/>
+    <circle cx="648" cy="48" r="9" fill="#00a676" stroke="#07111f" stroke-width="2"/>
+    <circle cx="660" cy="56" r="9" fill="#4c8dff" stroke="#07111f" stroke-width="2"/>
+    <circle cx="648" cy="64" r="9" fill="#4c8dff" stroke="#07111f" stroke-width="2"/>
+    <text x="640" y="80" fill="#9fe2bd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">rule harness</text>
+    <text x="640" y="95" fill="#9fe2bd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">field-lookup</text>
+    <text x="640" y="110" fill="#b8cffd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">tiny GRU</text>
+    <text x="640" y="125" fill="#b8cffd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="end">tiny Transformer</text>
+  </g>
+
+  <!-- Annotated gap arrow from transcript cluster centroid to stream-aware cluster centroid -->
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a6b3c5"/>
+    </marker>
+  </defs>
+  <path d="M 380 340 Q 510 220 640 70" stroke="#a6b3c5" stroke-width="1.5" stroke-dasharray="4,4" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="500" y="225" fill="#eef5ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" text-anchor="middle">restore the streams</text>
+  <text x="500" y="245" fill="#a6b3c5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">+0.500 TAA, +1.000 paired sep</text>
+
+  <!-- Footer / source -->
+  <text x="80" y="440" fill="#6b7d99" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">source: reports/hard_*_scorecard.json, three seeds</text>
+  <text x="660" y="440" fill="#6b7d99" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" text-anchor="end">github.com/jlov7/nanoIM</text>
+</svg>

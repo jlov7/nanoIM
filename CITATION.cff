@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use nanoIM, please cite this repository."
+title: "nanoIM: A Tiny Interaction-Model Lab for Temporal Aliasing"
+version: "0.1.5"
+date-released: "2026-06-01"
+authors:
+  - family-names: "Lovell"
+    given-names: "Jason"
+abstract: "nanoIM is a from-scratch symbolic micro-turn lab showing that final-transcript chat can alias timing-sensitive interaction states that native micro-turn models can separate."
+keywords:
+  - interaction models
+  - temporal aliasing
+  - turn taking
+  - full duplex dialogue
+  - benchmark
+license: "MIT"
+repository-code: "https://github.com/jlov7/nanoIM"

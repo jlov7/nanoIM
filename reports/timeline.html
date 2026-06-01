@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nanoIM timeline</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #151515;
+  --muted: #66696f;
+  --line: #d8d8d8;
+  --paper: #fafafa;
+  --panel: #ffffff;
+  --accent: #126b5f;
+  --warn: #9a5b00;
+  --error: #b42318;
+  --error-bg: #fff1ef;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.page-header, main {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+}
+.page-header { padding: 40px 0 24px; }
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+h1, h2, h3 { margin: 0; letter-spacing: 0; }
+h1 { max-width: 760px; font-size: clamp(32px, 6vw, 68px); line-height: 0.98; }
+h2 { font-size: 24px; }
+h3 { font-size: 15px; }
+.lede { max-width: 690px; color: var(--muted); font-size: 17px; }
+.source { display: flex; gap: 8px; color: var(--muted); }
+.source dt { font-weight: 700; color: var(--ink); }
+.pair {
+  border-top: 2px solid var(--ink);
+  padding: 24px 0 40px;
+}
+.pair-header {
+  align-items: start;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pill, .action {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+.pill.ok { border-color: #7bb7ad; color: var(--accent); }
+.pill.warn { border-color: #d6a44a; color: var(--warn); }
+.transcript, .comparison {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.transcript pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.comparison-grid, .examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.comparison-grid { margin-top: 10px; }
+.summary-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0;
+  padding: 12px;
+}
+.summary-card.error { border-color: #f0a59e; background: var(--error-bg); }
+.summary-card.ok { border-color: #9fc9c2; }
+.summary-card dt { color: var(--muted); font-size: 12px; font-weight: 700; margin-top: 8px; }
+.summary-card dt:first-child { margin-top: 0; }
+.summary-card dd { margin: 2px 0 0; }
+.examples { margin-top: 14px; }
+.example {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.example-title { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.example-title p { margin: 4px 0 0; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f3f3f3;
+  color: #343434;
+  font-size: 12px;
+  position: sticky;
+  top: 0;
+}
+td { font-size: 13px; }
+.time {
+  color: #30363d;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: nowrap;
+}
+.muted-text, .summary-card.muted { color: var(--muted); }
+.action.target { border-color: #b6b6b6; }
+.action.prediction { border-color: #8fc0b8; color: var(--accent); }
+.action.error { border-color: #f0a59e; color: var(--error); background: var(--error-bg); }
+.error-row { background: var(--error-bg); }
+@media (max-width: 860px) {
+  .comparison-grid, .examples { grid-template-columns: 1fr; }
+  .pair-header { display: block; }
+  .pill { margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+  <header class="page-header">
+    <p class="eyebrow">nanoIM trace viewer</p>
+    <h1>Chat collapses time. nanoIM restores it.</h1>
+    <p class="lede">Paired traces share the same flattened transcript, but their micro-turn timing can require different actions.</p>
+    <dl class="source"><dt>Source</dt><dd>reports/example_trace.jsonl</dd></dl>
+  </header>
+  <main>
+    <section class="pair" aria-labelledby="pair-1">
+      <div class="pair-header">
+        <div>
+          <p class="eyebrow">Alias pair noisy:test:yield_detection:0</p>
+          <h2 id="pair-1">Pair 1: yield_detection</h2>
+        </div>
+        <span class="pill ok">same transcript</span>
+      </div>
+      <div class="transcript">
+        <h3>Flattened transcript</h3>
+        <pre>Can you compare the contract options</pre>
+      </div>
+      <div class="comparison" aria-label="Model and baseline comparison">
+        <h3>Model / baseline comparison</h3>
+        <div class="comparison-grid">
+                    <dl class="summary-card ok">
+            <dt>Example A</dt>
+            <dd><strong>noisy:test:yield_detection:0:a</strong> · split test</dd>
+            <dt>Target</dt><dd>WAIT</dd>
+            <dt>Micro-turn prediction</dt><dd>WAIT</dd>
+            <dt>Transcript baseline</dt><dd>WAIT</dd>
+          </dl>
+                    <dl class="summary-card ok">
+            <dt>Example B</dt>
+            <dd><strong>noisy:test:yield_detection:0:b</strong> · split test</dd>
+            <dt>Target</dt><dd>SPEAK</dd>
+            <dt>Micro-turn prediction</dt><dd>SPEAK</dd>
+            <dt>Transcript baseline</dt><dd>WAIT</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="examples">
+                <article class="example">
+          <div class="example-title">
+            <h3>Example A: noisy:test:yield_detection:0:a</h3>
+            <p>yield_detection · test</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User audio</th><th>User text</th><th>Model state</th><th>Visual</th><th>Background</th><th>Policy</th>
+                  <th>Target</th>
+                  <th>Prediction</th>
+                  <th>Transcript baseline</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="time">0.0s-0.2s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">Can</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.2s-0.4s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">you</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.4s-0.6s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">compare</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.6s-0.8s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">the</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.8s-1.0s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">contract</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.0s-1.2s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">options</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.2s-1.4s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">gaze_shift</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.4s-1.6s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="">search_result</td><td class="">budget_changed</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.6s-1.8s (200ms)</span></td>
+                  <td class="">talking_to_other</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.8s-2.0s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">screen_region_change</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.0s-2.2s (200ms)</span></td>
+                  <td class="">talking_to_other</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">object_change</td><td class="">search_result</td><td class="">permission_revoked</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.2s-2.4s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="">plan_update</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.4s-2.6s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">object_change</td><td class="">tool_started</td><td class="">budget_changed</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.6s-2.8s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="">tool_started</td><td class="">permission_revoked</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.8s-3.0s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+                <article class="example">
+          <div class="example-title">
+            <h3>Example B: noisy:test:yield_detection:0:b</h3>
+            <p>yield_detection · test</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User audio</th><th>User text</th><th>Model state</th><th>Visual</th><th>Background</th><th>Policy</th>
+                  <th>Target</th>
+                  <th>Prediction</th>
+                  <th>Transcript baseline</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="time">0.0s-0.2s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">Can</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.2s-0.4s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">you</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.4s-0.6s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">compare</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.6s-0.8s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">the</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">0.8s-1.0s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">contract</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.0s-1.2s (200ms)</span></td>
+                  <td class="">speaking</td><td class="">options</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.2s-1.4s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">gaze_shift</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.4s-1.6s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="">search_result</td><td class="">budget_changed</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.6s-1.8s (200ms)</span></td>
+                  <td class="">talking_to_other</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">1.8s-2.0s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">screen_region_change</td><td class="muted-text">none</td><td class="">approval_required</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.0s-2.2s (200ms)</span></td>
+                  <td class="">talking_to_other</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">object_change</td><td class="">search_result</td><td class="">permission_revoked</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.2s-2.4s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="">plan_update</td><td class="muted-text">none</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.4s-2.6s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">object_change</td><td class="">tool_started</td><td class="">budget_changed</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">2.6s-2.8s (200ms)</span></td>
+                  <td class="">backchannel</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="muted-text">none</td><td class="">tool_started</td><td class="">permission_revoked</td>
+                  <td><span class="action target">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                  <td><span class="action prediction">WAIT</span></td>
+                </tr>
+                <tr>
+                  <td><span class="time">4.0s-4.2s (200ms)</span></td>
+                  <td class="muted-text">silence</td><td class="muted-text">none</td><td class="muted-text">silent</td><td class="">approval_cue</td><td class="muted-text">none</td><td class="muted-text">none</td>
+                  <td><span class="action target">SPEAK</span></td>
+                  <td><span class="action prediction">SPEAK</span></td>
+                  <td><span class="action prediction error">WAIT</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

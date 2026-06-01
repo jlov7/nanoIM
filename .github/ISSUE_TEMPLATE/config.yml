@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reading list before filing
+    url: https://github.com/jlov7/nanoIM#start-here-for-reviewers
+    about: The "Start Here For Reviewers" section in the README points at CLAIM_LEDGER, HOSTILE_REVIEW, AUTHOR_RESPONSE, and the reviewer guide. If your question is answered there, please link to the section in your issue.
