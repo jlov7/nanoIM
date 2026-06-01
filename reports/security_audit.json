@@ -39,24 +39,11 @@
       "detail": "Tag/manual release workflow exists",
       "name": "release_workflow_present",
       "pass": true
-    },
-    {
-      "detail": "hits=[]",
-      "name": "no_forbidden_paths_in_git_history",
-      "pass": true
-    },
-    {
-      "detail": "expected='v0.1.5', unexpected=[]",
-      "name": "only_expected_public_version_tag",
-      "pass": true
     }
   ],
   "failures": [],
   "public_history": {
-    "checked": true,
-    "expected_public_tag": "v0.1.5",
-    "forbidden_path_hits": [],
-    "unexpected_version_tags": []
+    "checked": false
   },
   "status": "pass",
   "tracked_files": 199

@@ -4,13 +4,13 @@
       "bytes": 1952,
       "exists": true,
       "path": "pyproject.toml",
-      "sha256": "4c159da8994845089f6ef73c07960f0d64576d78ac1d69e44e81640ecae2bb09"
+      "sha256": "4ee16e96ae8b0b466b488ab6533ba7b4e17d23c85b6c69ddb0807b3f5743ea0a"
     },
     {
       "bytes": 54918,
       "exists": true,
       "path": "uv.lock",
-      "sha256": "cd88075e8a76a706bb4fa288127178bcc63a41d2ba53ccf1b46f6a957296be51"
+      "sha256": "3ac34666980ab39fe1cf4301f7b1f8c58d5782b47fce60fe8b598c96dee5da36"
     },
     {
       "bytes": 2546,
@@ -91,10 +91,10 @@
       "sha256": "48440c8e7ad5e92672c3770852ebd2105abbc482cf3b44cb522f5100ba6797c3"
     },
     {
-      "bytes": 7646,
+      "bytes": 7892,
       "exists": true,
       "path": "CHANGELOG.md",
-      "sha256": "c103d4030ee5518ed1b7d4dfb73806e7b0bc25022fb62c991f6d946b560af2b2"
+      "sha256": "4c9c4ad3b24292627449cdac083ee4026f0f3c45f94d419601652927071d9884"
     },
     {
       "bytes": 7108,
@@ -118,7 +118,7 @@
       "bytes": 614,
       "exists": true,
       "path": "CITATION.cff",
-      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+      "sha256": "ecca2779c228bd623023dca5a96877d5ade4f7ff538c2c6467ccad76443e0ade"
     },
     {
       "bytes": 2730,
@@ -274,7 +274,7 @@
       "bytes": 45,
       "exists": true,
       "path": "nanoim/__init__.py",
-      "sha256": "f5cf6c9fe8927881856c8deadbdd29d7f97a102d26532760618ac08f83ddb71d"
+      "sha256": "4d3ec9499ff98b233e95d45983118d4dd118f6ba4d7ab13991464701ccaeed70"
     },
     {
       "bytes": 546,
@@ -856,7 +856,7 @@
       "bytes": 10056,
       "exists": true,
       "path": "reports/huggingface_release_manifest.json",
-      "sha256": "6be222e07435dd3f551a5263ba9bc4b4ef8f43c1f8e28d4c56e9ffe723ef618c"
+      "sha256": "79164451c183f08826c64b2853c8ece809721769623bf7dcf185e5b75c86bde7"
     },
     {
       "bytes": 3538,
@@ -865,16 +865,16 @@
       "sha256": "d2dca8687a61d6c0f14e763da30351a57a5105f4b8c70dfead18eed3b271b94d"
     },
     {
-      "bytes": 1409,
+      "bytes": 1063,
       "exists": true,
       "path": "reports/security_audit.json",
-      "sha256": "e85237dec0846c1af581568ffb423492f3e793c19803fb393afdeb7870057f10"
+      "sha256": "ca323148e10f8dcc0866b7feddfd57ccb0e34b4dffe9002bae794f426fe76368"
     },
     {
       "bytes": 5278,
       "exists": true,
       "path": "reports/package_audit.json",
-      "sha256": "588f6364668ccfc5369062f6252f9bea80569f262ef4b172588c32941fd0eae9"
+      "sha256": "ce0e4c08733fe69b94a239aacc85bac1dd0be71a5ce42125ddade0ba45b04dbb"
     },
     {
       "bytes": 2362,
@@ -944,5 +944,5 @@
     },
     "uv": "uv 0.11.17 (Homebrew 2026-05-28 aarch64-apple-darwin)"
   },
-  "generated_at": "2026-06-01T14:04:17Z"
+  "generated_at": "2026-06-01T14:45:32Z"
 }

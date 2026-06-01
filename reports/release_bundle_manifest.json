@@ -4,7 +4,7 @@
     {
       "bytes": 614,
       "path": "CITATION.cff",
-      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+      "sha256": "ecca2779c228bd623023dca5a96877d5ade4f7ff538c2c6467ccad76443e0ade"
     },
     {
       "bytes": 6806,
@@ -34,17 +34,17 @@
     {
       "bytes": 7229,
       "path": "SHA256SUMS",
-      "sha256": "ff753b320948e3771bef4f578d13e075d54931927f24c697222d44373f8eb7aa"
+      "sha256": "3863a295939af0208e84e066098bcfcf8e7fa6746d411ea9a476699c1b3e8d93"
     },
     {
-      "bytes": 97676,
-      "path": "dist/nanoim-0.1.5-py3-none-any.whl",
-      "sha256": "38906a9da4a631bdc33df0e0ca1c5b79cc78ae25af71e8a214b81ebe2c2c9887"
+      "bytes": 97678,
+      "path": "dist/nanoim-0.1.6-py3-none-any.whl",
+      "sha256": "2c6ba78d395db07d742722c4c51c59a4378b4db4367f6e9f6445a7d41fef9480"
     },
     {
-      "bytes": 117625,
-      "path": "dist/nanoim-0.1.5.tar.gz",
-      "sha256": "8e2c54c11d34a274a57c60427eca218ec04fd528b421280fe41ecd47df0bfecd"
+      "bytes": 117641,
+      "path": "dist/nanoim-0.1.6.tar.gz",
+      "sha256": "e88b877a194d52fad06a91e6d32980b63a8d6246c1e1c20b4d54f91d77354407"
     },
     {
       "bytes": 78,
@@ -54,7 +54,7 @@
     {
       "bytes": 614,
       "path": "huggingface/dataset/CITATION.cff",
-      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+      "sha256": "ecca2779c228bd623023dca5a96877d5ade4f7ff538c2c6467ccad76443e0ade"
     },
     {
       "bytes": 2730,
@@ -69,7 +69,7 @@
     {
       "bytes": 3369,
       "path": "huggingface/dataset/MANIFEST.json",
-      "sha256": "3dba8356697a2a3c86b48357c4fb82fd9a0e7c6632b22278dd8a4e67a3496d22"
+      "sha256": "78507103ea65832183f8c6b2bb54080cd93f9b54287ff84d0aa577c9e6033119"
     },
     {
       "bytes": 3175,
@@ -79,7 +79,7 @@
     {
       "bytes": 1863,
       "path": "huggingface/dataset/SHA256SUMS",
-      "sha256": "0c8da6aaa7172bd9363c22f48f8c2300327cea9016c27a09f7044d3639f83680"
+      "sha256": "06792ec5ef67683706a65c5c76f221bf07cc4fb6051eee8881c66994e88636c2"
     },
     {
       "bytes": 608744,
@@ -169,7 +169,7 @@
     {
       "bytes": 614,
       "path": "huggingface/model/CITATION.cff",
-      "sha256": "6466f4913f1d50316b5c941bafeb411a36aacd1c61340995d2ea86aa5757c915"
+      "sha256": "ecca2779c228bd623023dca5a96877d5ade4f7ff538c2c6467ccad76443e0ade"
     },
     {
       "bytes": 1069,
@@ -179,7 +179,7 @@
     {
       "bytes": 3632,
       "path": "huggingface/model/MANIFEST.json",
-      "sha256": "3ce32468d02df294b5eef047cadddc08eedced6c4c674d77a44edd90cb1fd41f"
+      "sha256": "f62e0bedefa8fdfdb61a72eca1698d862d098f7c4fa35e6c03a8426aa8764611"
     },
     {
       "bytes": 2872,
@@ -194,7 +194,7 @@
     {
       "bytes": 2079,
       "path": "huggingface/model/SHA256SUMS",
-      "sha256": "2648378bb801b6622dedaf01c010790dd633b559d9a2dbd8ba7005fc1a8dda22"
+      "sha256": "2bf51942ea6fbf572da6925d4f1f61c303f05e7307c91dbc6c1e8988358f4cc0"
     },
     {
       "bytes": 287665,
@@ -339,7 +339,7 @@
     {
       "bytes": 10056,
       "path": "reports/huggingface_release_manifest.json",
-      "sha256": "6be222e07435dd3f551a5263ba9bc4b4ef8f43c1f8e28d4c56e9ffe723ef618c"
+      "sha256": "79164451c183f08826c64b2853c8ece809721769623bf7dcf185e5b75c86bde7"
     },
     {
       "bytes": 816,
@@ -349,7 +349,7 @@
     {
       "bytes": 5278,
       "path": "reports/package_audit.json",
-      "sha256": "588f6364668ccfc5369062f6252f9bea80569f262ef4b172588c32941fd0eae9"
+      "sha256": "ce0e4c08733fe69b94a239aacc85bac1dd0be71a5ce42125ddade0ba45b04dbb"
     },
     {
       "bytes": 5642,
@@ -359,12 +359,12 @@
     {
       "bytes": 28942,
       "path": "reports/reproducibility.json",
-      "sha256": "7f605e8c68347b5cf5bf66520c2f077fb4c20be9016e9ca34969417c52e9cd29"
+      "sha256": "dc628cbe68a9f09e1e50bc896fa14197630edec49f90926984d868f32c926504"
     },
     {
-      "bytes": 1409,
+      "bytes": 1063,
       "path": "reports/security_audit.json",
-      "sha256": "e85237dec0846c1af581568ffb423492f3e793c19803fb393afdeb7870057f10"
+      "sha256": "ca323148e10f8dcc0866b7feddfd57ccb0e34b4dffe9002bae794f426fe76368"
     },
     {
       "bytes": 22845,
@@ -374,9 +374,9 @@
     {
       "bytes": 10369,
       "path": "sbom.cdx.json",
-      "sha256": "ca062d2081fb1a2c9e7d4568719f4215625dbbe60ab8796aae2ffa0cf09c1cb6"
+      "sha256": "e667afe2fc9b6075a5a27e1dd0b2da242fe8b4e7c50c73f17493cd953faddeea"
     }
   ],
-  "generated_at": "2026-06-01T14:06:01Z",
-  "version": "0.1.5"
+  "generated_at": "2026-06-01T14:45:33Z",
+  "version": "0.1.6"
 }

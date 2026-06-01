@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use nanoIM, please cite this repository."
 title: "nanoIM: A Tiny Interaction-Model Lab for Temporal Aliasing"
-version: "0.1.5"
+version: "0.1.6"
 date-released: "2026-06-01"
 authors:
   - family-names: "Lovell"

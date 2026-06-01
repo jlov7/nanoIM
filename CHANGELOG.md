@@ -4,6 +4,13 @@ All notable changes to nanoIM are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-06-01
+
+Maintenance release to mint the project's first Zenodo DOI via the GitHub-Zenodo integration. No code, evidence, data, or methodology changes from `v0.1.5`.
+
+### Added
+- Citable Zenodo DOI for stable academic reference.
+
 ## [0.1.5] - 2026-06-01
 
 Patch release for hosted-CI publication-bundle determinism after a `v0.1.4` main run exposed runner-level checkpoint jitter.
